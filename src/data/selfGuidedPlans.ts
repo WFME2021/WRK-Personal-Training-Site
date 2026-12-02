@@ -1,7 +1,9 @@
-export type PlanCategory =
-  | 'Starting Out & At Home'
-  | 'Gym Strength'
-  | 'Running & Dual-Engine';
+export type PlanGroup =
+  | 'Running'
+  | 'Home'
+  | 'Gym'
+  | 'Strength and Running'
+  | 'Over 60';
 
 export interface WeeklyRhythmDay {
   day: string;
@@ -17,16 +19,15 @@ export interface PlanFaq {
 export interface SelfGuidedPlan {
   slug: string;
   title: string;
-  category: PlanCategory;
+  group: PlanGroup;
+  price: string;
+  shortText: string;
+  imageUrl: string;
+  checkoutUrl: string;
   durationWeeks: number;
   durationBadge: string;
   equipmentTag: string;
-  summary: string;
   fitNote: string;
-  priceLabel: string;
-  stripeUrl: string;
-  statusBadge?: string;
-  qaInProgress?: boolean;
   forYouIf: string[];
   lookElsewhereIf: string[];
   weeklyRhythm: WeeklyRhythmDay[];
@@ -34,35 +35,39 @@ export interface SelfGuidedPlan {
   faqs: PlanFaq[];
 }
 
-export const PLAN_CATEGORIES: Array<'All' | PlanCategory> = [
-  'All',
-  'Starting Out & At Home',
-  'Gym Strength',
-  'Running & Dual-Engine',
+export const PLAN_GROUPS: PlanGroup[] = [
+  'Running',
+  'Home',
+  'Gym',
+  'Strength and Running',
+  'Over 60',
 ];
 
 export const SELF_GUIDED_PLANS: SelfGuidedPlan[] = [
   {
     slug: 'couch-to-5k',
     title: 'Couch to 5K',
-    category: 'Starting Out & At Home',
+    group: 'Running',
+    price: 'NZ$56 once',
+    shortText:
+      'An eight-week plan that builds from walking to running, in the WRK training app. NZ$56 once, the equivalent of NZ$1 a day.',
+    imageUrl:
+      'https://d3qcjjq30235ix.cloudfront.net/image-assets/16/e75715a4-66cf-4206-9665-e6755fc8f9d6.png',
+    checkoutUrl: 'https://wrkpersonaltraining.mypthub.net/p/242713',
     durationWeeks: 8,
     durationBadge: '8 Weeks · 3 Runs/Week',
     equipmentTag: 'Outdoors or Treadmill',
-    summary:
-      "WRK's signature run-walk entry plan to build up to running 5 kilometres comfortably without burning out.",
-    fitNote: 'Fit: True beginners or returning runners starting from zero.',
-    priceLabel: '$XX NZD',
-    stripeUrl: '#stripe-couch-to-5k-placeholder',
+    fitNote:
+      'Fit: True beginners or returning runners building gradually from walking to running 5 kilometres.',
     forYouIf: [
-      'You are starting from zero or returning after a long break from running.',
-      'You want gradual run-walk progressions capped at 3 sessions per week so your joints and lungs adapt smoothly.',
-      'You prefer clear, structured workouts inside the WRK app rather than guessing how far to push each day.',
+      'You are starting from walking or returning after a long break from running.',
+      'You want gradual run-walk progressions capped at 3 sessions per week so your joints and lungs adapt comfortably.',
+      'You prefer structured sessions inside The WRK Training App rather than guessing how far to push each day.',
     ],
     lookElsewhereIf: [
-      'You already run 5 kilometres comfortably without stopping—look at 5K to Half Marathon or Strength & Running instead.',
+      'You already run 5 kilometres comfortably without stopping—look at 5K to Half Marathon or Strength and Running instead.',
       'You need individualised injury rehabilitation or ACC-guided return-to-running care—book a 1:1 consult first.',
-      'You are looking for a guaranteed race-time outcome or 1:1 weekly coaching feedback.',
+      'You are looking for a guaranteed race-time outcome or weekly 1:1 coaching check-ins.',
     ],
     weeklyRhythm: [
       { day: 'Mon', label: 'Run-Walk 1', type: 'run' },
@@ -74,7 +79,7 @@ export const SELF_GUIDED_PLANS: SelfGuidedPlan[] = [
       { day: 'Sun', label: 'Rest & Recovery', type: 'recovery' },
     ],
     rhythmNote:
-      'Three evenly spaced run-walk sessions per week with dedicated recovery days in between to protect calves, knees, and shins.',
+      'Three evenly spaced run-walk sessions per week with dedicated recovery days in between to support calves, knees, and shins.',
     faqs: [
       {
         question: 'Can I complete this plan on a treadmill instead of outdoors?',
@@ -84,103 +89,107 @@ export const SELF_GUIDED_PLANS: SelfGuidedPlan[] = [
       {
         question: 'What if I repeat a week before moving on?',
         answer:
-          'Repeating a week whenever life gets busy or legs feel heavy is completely fine. You keep full access to the schedule inside My PT Hub so you can progress at a sustainable pace.',
+          'Repeating a week whenever life gets busy or legs feel heavy is completely fine. You keep full access inside The WRK Training App so you can progress at a sustainable pace.',
       },
       {
-        question: 'Is there any strength work or nutrition coaching included?',
+        question: 'Is nutrition guidance or 1:1 coaching included?',
         answer:
-          'This plan focuses on your 3 weekly run-walk sessions plus a general 7-day example meal plan with practical NZ food swaps and automated weekly focus notes—not bespoke 1:1 coaching or dietetic prescribing.',
+          'You receive a general 7-day example meal plan with practical NZ food swaps and automated weekly guidance notes inside the app—distinct from 1:1 coaching or dietetic prescribing.',
       },
       {
         question: 'Should I check with my doctor before starting?',
         answer:
-          'If you have cardiovascular symptoms, recent joint surgery, or medical considerations (including adjusting to GLP-1 medication), please follow your clinician or GP guidance before beginning any running programme.',
+          'If you have cardiovascular symptoms, recent joint surgery, or medical considerations, please follow your GP or prescribing clinician’s advice before starting a running programme.',
       },
     ],
   },
   {
-    slug: 'bodyweight-basics',
-    title: 'Bodyweight Basics',
-    category: 'Starting Out & At Home',
+    slug: 'home-beginner-phase-one',
+    title: 'Home Beginner Phase One',
+    group: 'Home',
+    price: 'NZ$42 once',
+    shortText:
+      'Six weeks of home strength training for beginners, in the WRK training app. NZ$42 once, the equivalent of NZ$1 a day.',
+    imageUrl:
+      'https://d3qcjjq30235ix.cloudfront.net/image-assets/16/2e3c9dd1-18fd-46c6-8ae0-6d6b06116cfd.png',
+    checkoutUrl: 'https://wrkpersonaltraining.mypthub.net/p/243188',
     durationWeeks: 6,
     durationBadge: '6 Weeks · 3 Sessions/Week',
-    equipmentTag: 'Zero Equipment',
-    statusBadge: 'Final QA in Progress',
-    qaInProgress: true,
-    summary:
-      'Low-impact, joint-friendly bodyweight foundations designed to build movement confidence and everyday strength at home.',
-    fitNote: 'Fit: Beginners wanting a manageable, non-intimidating starting point.',
-    priceLabel: '$XX NZD',
-    stripeUrl: '#stripe-bodyweight-basics-placeholder',
+    equipmentTag: 'At Home · Beginner Strength',
+    fitNote:
+      'Fit: Beginners wanting a calm, structured introduction to strength training from home without commercial gym overwhelm.',
     forYouIf: [
-      'You want to start building strength at home with zero equipment and zero gym intimidation.',
-      'You are returning to exercise after time away or prioritising muscle retention alongside medical weight loss.',
-      'You want 3 calm, joint-friendly sessions per week with clear video demonstrations.',
+      'You want to start building strength at home with a clear six-week structure.',
+      'You prefer short, manageable sessions with video exercise demonstrations inside The WRK Training App.',
+      'You are starting fresh or returning after time away and want to focus on fundamentals first.',
     ],
     lookElsewhereIf: [
-      'You already train regularly with dumbbells or resistance bands and want heavier progressive overload—look at Home Strength or Gym Strength.',
-      'You need bespoke post-injury rehabilitation, ACC support, or direct 1:1 form coaching.',
-      'You want personalised clinical nutrition prescribing rather than a general example meal template.',
+      'You already train regularly at home and are ready for Phase Two or resistance-band progressions.',
+      'You have access to a commercial gym and want barbell, cable, and machine workouts—choose Gym Beginner Phase One.',
+      'You need hands-on injury rehabilitation, ACC care, or 1:1 weekly coach feedback.',
     ],
     weeklyRhythm: [
-      { day: 'Mon', label: 'Foundations A', type: 'strength' },
-      { day: 'Tue', label: 'Rest / Light Walk', type: 'recovery' },
-      { day: 'Wed', label: 'Foundations B', type: 'strength' },
+      { day: 'Mon', label: 'Home Strength 1', type: 'strength' },
+      { day: 'Tue', label: 'Rest / Easy Walk', type: 'recovery' },
+      { day: 'Wed', label: 'Home Strength 2', type: 'strength' },
       { day: 'Thu', label: 'Rest / Mobility', type: 'recovery' },
-      { day: 'Fri', label: 'Foundations C', type: 'strength' },
+      { day: 'Fri', label: 'Home Strength 3', type: 'strength' },
       { day: 'Sat', label: 'Optional Walk', type: 'recovery' },
       { day: 'Sun', label: 'Rest & Recovery', type: 'recovery' },
     ],
     rhythmNote:
-      'Three non-consecutive bodyweight strength days per week, leaving four days for gentle walking and unhurried recovery.',
+      'Three non-consecutive home strength sessions per week, leaving four days for gentle walking and recovery.',
     faqs: [
       {
-        question: 'Why does Bodyweight Basics show Final QA in Progress?',
+        question: 'Do I need a home gym setup to start Phase One?',
         answer:
-          'We are putting the finishing touches on exercise video cues and the accompanying 7-day example meal swaps before opening checkout. You can register your interest now and Hayden will notify you as soon as it goes live.',
+          'No. Phase One is designed for everyday living-room space using accessible beginner home movements with clear video demonstrations inside The WRK Training App.',
       },
       {
-        question: 'Do I need dumbbells, bands, or a gym membership?',
+        question: 'What if I miss a session during a busy week?',
         answer:
-          'No. Bodyweight Basics uses your own bodyweight, a sturdy chair, and floor space at home.',
+          'Just pick up the next session on your next available day rather than doubling up workouts.',
       },
       {
-        question: 'Is this suitable if I am currently taking a GLP-1 medication?',
+        question: 'What comes inside The WRK Training App alongside the workouts?',
         answer:
-          'Low-impact strength work is well suited for protecting lean muscle when starting out, alongside following your prescribing doctor or clinician’s medical guidance.',
+          'Every self-guided plan includes workout tracking, video demos, automated weekly focus notes, and a general 7-day example meal plan with everyday New Zealand food swaps.',
       },
       {
-        question: 'Does this include 1:1 feedback from Hayden?',
+        question: 'What should I move to once I finish the six weeks?',
         answer:
-          'No—self-guided plans include structured app workouts, automated weekly guidance notes, and a general 7-day example meal plan with swaps. Book a 1:1 consult if you want personalised coaching check-ins.',
+          'Once you feel comfortable with the movements in Phase One, Home Beginner Phase Two continues directly as your next six-week block.',
       },
     ],
   },
   {
-    slug: 'home-strength',
-    title: 'Home Strength',
-    category: 'Starting Out & At Home',
-    durationWeeks: 12,
-    durationBadge: '12 Weeks · 3 Sessions/Week',
-    equipmentTag: 'Resistance Bands + Bodyweight',
-    summary:
-      'A progressive 12-week home strength block using tempo work, bands, and bodyweight variations.',
-    fitNote: 'Fit: Requires prior comfort with standard lunges, push-ups, and basic home workouts.',
-    priceLabel: '$XX NZD',
-    stripeUrl: '#stripe-home-strength-placeholder',
+    slug: 'home-beginner-phase-two',
+    title: 'Home Beginner Phase Two',
+    group: 'Home',
+    price: 'NZ$42 once',
+    shortText:
+      'The next six weeks of home strength training, in the WRK training app. NZ$42 once, the equivalent of NZ$1 a day.',
+    imageUrl:
+      'https://d3qcjjq30235ix.cloudfront.net/image-assets/16/108b09c6-0cb7-4496-b901-0b7621fbc516.png',
+    checkoutUrl: 'https://wrkpersonaltraining.mypthub.net/p/243189',
+    durationWeeks: 6,
+    durationBadge: '6 Weeks · 3 Sessions/Week',
+    equipmentTag: 'At Home · Phase Two Block',
+    fitNote:
+      'Fit: Home trainers who have finished Home Beginner Phase One or have basic familiarity with beginner strength patterns.',
     forYouIf: [
-      'You want a full 12-week progressive strength block from home using resistance bands and bodyweight.',
-      'You are already comfortable performing split squats/lunges, incline or floor push-ups, and basic movement patterns.',
-      'You want structured tempo, sets, and reps capped at 3 sessions per week inside My PT Hub.',
+      'You have completed Home Beginner Phase One and want a clear, logical second six-week block.',
+      'You want to build strength steadily at home with structured progressions and video cues.',
+      'You enjoy logging workouts inside The WRK Training App three days a week.',
     ],
     lookElsewhereIf: [
-      'You are brand new to lunges or push-ups—wait for Bodyweight Basics or start with 1:1 studio coaching to learn foundations.',
-      'You have access to a commercial gym and want barbell, machine, and cable progression—choose Gym Strength instead.',
-      'You need bespoke rehab programming or 1:1 coach check-ins.',
+      'You are brand new to strength exercise—begin with Home Beginner Phase One first.',
+      'You want resistance-band training straight away—check Home Beginner Phase Three once you have the basics down.',
+      'You require personalised rehab modifications or 1:1 weekly coaching.',
     ],
     weeklyRhythm: [
       { day: 'Mon', label: 'Home Strength 1', type: 'strength' },
-      { day: 'Tue', label: 'Rest / Daily Steps', type: 'recovery' },
+      { day: 'Tue', label: 'Rest / Easy Walk', type: 'recovery' },
       { day: 'Wed', label: 'Home Strength 2', type: 'strength' },
       { day: 'Thu', label: 'Rest / Mobility', type: 'recovery' },
       { day: 'Fri', label: 'Home Strength 3', type: 'strength' },
@@ -188,164 +197,349 @@ export const SELF_GUIDED_PLANS: SelfGuidedPlan[] = [
       { day: 'Sun', label: 'Rest & Recovery', type: 'recovery' },
     ],
     rhythmNote:
-      'Three progressive resistance-band and bodyweight strength sessions spaced across the week to support consistent recovery.',
+      'Three structured home sessions spaced evenly across the week to keep progress consistent without joint fatigue.',
+    faqs: [
+      {
+        question: 'Do I have to complete Phase One before starting Phase Two?',
+        answer:
+          'Phase One is recommended if you are starting completely fresh, though if you already have basic home workout experience you can step straight into Phase Two.',
+      },
+      {
+        question: 'How does Phase Two differ from Phase One?',
+        answer:
+          'Phase Two builds gradually on your Phase One movement patterns so your muscles and joints keep adapting over weeks 7 to 12.',
+      },
+      {
+        question: 'Are nutrition examples and weekly check-in notes included?',
+        answer:
+          'Yes—you get WRK’s general 7-day example meal plan with practical NZ swaps plus automated weekly app prompts (separate from 1:1 coaching or dietetic care).',
+      },
+      {
+        question: 'Where do I go after completing Phase Two?',
+        answer:
+          'Home Beginner Phase Three introduces resistance bands for your next six weeks of progression at home.',
+      },
+    ],
+  },
+  {
+    slug: 'home-beginner-phase-three',
+    title: 'Home Beginner Phase Three',
+    group: 'Home',
+    price: 'NZ$42 once',
+    shortText:
+      'Six weeks of home strength training with resistance bands, in the WRK training app. NZ$42 once, the equivalent of NZ$1 a day.',
+    imageUrl:
+      'https://d3qcjjq30235ix.cloudfront.net/image-assets/16/c1c46910-5347-4978-b422-c7a352c27cd3.png',
+    checkoutUrl: 'https://wrkpersonaltraining.mypthub.net/p/243190',
+    durationWeeks: 6,
+    durationBadge: '6 Weeks · 3 Sessions/Week',
+    equipmentTag: 'At Home · Resistance Bands',
+    fitNote:
+      'Fit: Home trainers ready to add resistance bands across a six-week strength progression in The WRK Training App.',
+    forYouIf: [
+      'You have completed Phases One and Two (or have basic movement familiarity) and want extra resistance at home.',
+      'You have access to simple resistance bands and want clear sets, reps, and video form demonstrations.',
+      'You want three reliable home strength sessions per week without buying bulky gym machines.',
+    ],
+    lookElsewhereIf: [
+      'You do not have resistance bands yet or are starting from scratch—start with Home Beginner Phase One.',
+      'You prefer training on commercial gym machines and dumbbells—explore Gym Beginner Phases 1–3.',
+      'You need bespoke post-injury programming or 1:1 personal check-ins.',
+    ],
+    weeklyRhythm: [
+      { day: 'Mon', label: 'Band Strength A', type: 'strength' },
+      { day: 'Tue', label: 'Rest / Daily Steps', type: 'recovery' },
+      { day: 'Wed', label: 'Band Strength B', type: 'strength' },
+      { day: 'Thu', label: 'Rest / Mobility', type: 'recovery' },
+      { day: 'Fri', label: 'Band Strength C', type: 'strength' },
+      { day: 'Sat', label: 'Optional Walk', type: 'recovery' },
+      { day: 'Sun', label: 'Rest & Recovery', type: 'recovery' },
+    ],
+    rhythmNote:
+      'Three progressive resistance-band sessions per week with dedicated recovery days to support consistent training.',
     faqs: [
       {
         question: 'What kind of resistance bands do I need?',
         answer:
-          'A standard set of looped power bands or tube bands with light, medium, and heavy tension gives you plenty of room to progress across all 12 weeks.',
+          'A basic set of light, medium, and heavier resistance bands gives you plenty of range across upper-body pulls, presses, and lower-body work.',
       },
       {
-        question: 'Why are lunges and push-ups listed as prerequisites?',
+        question: 'Should I do Phases One and Two first?',
         answer:
-          'Home Strength uses tempo variations and unilateral lower-body work straight from Week 1. Having baseline familiarity keeps your joints comfortable without live coaching present.',
+          'If you are new to regular home strength training, starting with Phase One and Phase Two builds great baseline control before adding band tension.',
       },
       {
-        question: 'Is nutrition included?',
+        question: 'Does this include 1:1 coaching feedback?',
         answer:
-          'Every self-guided plan comes with a general 7-day example meal plan and everyday New Zealand food swaps to help illustrate protein and portion structure—not an individual dietetic plan.',
+          'No—self-guided plans provide workouts, video demos, automated weekly guidance prompts, and a general 7-day example meal plan with NZ swaps. Book 1:1 coaching if you want personal feedback.',
       },
       {
-        question: 'What support is included inside the WRK app?',
+        question: 'Can I swap workouts around my work week?',
         answer:
-          'You receive clear sets, reps, rest targets, video exercise demos, and automated weekly guidance messages inside My PT Hub.',
+          'Yes. You can move sessions inside The WRK Training App to suit your schedule while keeping a recovery day between lifting days where practical.',
       },
     ],
   },
   {
-    slug: 'gym-strength',
-    title: 'Gym Strength',
-    category: 'Gym Strength',
-    durationWeeks: 8,
-    durationBadge: '8 Weeks · 3 Full-Body + Up to 1 Cardio/Week (Max 4)',
-    equipmentTag: 'Standard Gym Floor (Machines, Cables, Dumbbells)',
-    summary:
-      'Balanced full-body resistance training designed to build muscle and confidence on the gym floor.',
+    slug: 'gym-beginner-phase-one',
+    title: 'Gym Beginner Phase One',
+    group: 'Gym',
+    price: 'NZ$42 once',
+    shortText:
+      'Six weeks to learn to train at the gym, in the WRK training app. NZ$42 once, the equivalent of NZ$1 a day.',
+    imageUrl:
+      'https://d3qcjjq30235ix.cloudfront.net/image-assets/16/430c44a2-ef33-4afc-ac0a-5ba4e6ee48fc.png',
+    checkoutUrl: 'https://wrkpersonaltraining.mypthub.net/p/243191',
+    durationWeeks: 6,
+    durationBadge: '6 Weeks · 3 Sessions/Week',
+    equipmentTag: 'Commercial Gym Floor',
     fitNote:
-      'Fit: Great for lifters wanting structured 3-day full-body training with an optional 4th conditioning session.',
-    priceLabel: '$XX NZD',
-    stripeUrl: '#stripe-gym-strength-placeholder',
+      'Fit: First-time gym members or returners wanting six structured weeks to learn how to train confidently on the gym floor.',
     forYouIf: [
-      'You have access to a standard commercial gym with machines, cables, and dumbbells.',
-      'You want 3 reliable full-body strength sessions per week, plus the option of 1 moderate conditioning session (never exceeding 4 total sessions).',
-      'You want structured progression and video demos so you walk onto the gym floor with a clear plan.',
+      'You have joined a gym (or plan to) and want to walk in knowing exactly what exercises, sets, and reps to do.',
+      'You want clear video demonstrations inside The WRK Training App before stepping onto each machine or bench.',
+      'You want a calm three-day-per-week foundation without intimidating routines.',
     ],
     lookElsewhereIf: [
-      'You want 4 dedicated lifting days split into upper and lower sessions—choose Upper/Lower Split instead.',
-      'You prefer training exclusively at home without gym machines or dumbbells.',
-      'You require individualised injury modifications or 1:1 technique feedback.',
+      'You prefer training exclusively at home without gym access—choose Home Beginner Phase One.',
+      'You already lift consistently on a gym floor and want Phase Two or Phase Three progressions.',
+      'You want live hands-on form coaching in Christchurch or bespoke rehab support.',
     ],
     weeklyRhythm: [
-      { day: 'Mon', label: 'Full-Body A', type: 'strength' },
-      { day: 'Tue', label: 'Rest / Walk', type: 'recovery' },
-      { day: 'Wed', label: 'Full-Body B', type: 'strength' },
+      { day: 'Mon', label: 'Gym Foundations A', type: 'strength' },
+      { day: 'Tue', label: 'Rest / Easy Walk', type: 'recovery' },
+      { day: 'Wed', label: 'Gym Foundations B', type: 'strength' },
       { day: 'Thu', label: 'Rest / Mobility', type: 'recovery' },
-      { day: 'Fri', label: 'Full-Body C', type: 'strength' },
-      { day: 'Sat', label: 'Optional Cardio (Max 4)', type: 'conditioning' },
+      { day: 'Fri', label: 'Gym Foundations C', type: 'strength' },
+      { day: 'Sat', label: 'Optional Walk', type: 'recovery' },
       { day: 'Sun', label: 'Rest & Recovery', type: 'recovery' },
     ],
     rhythmNote:
-      'Three full-body gym workouts anchor the week, with an optional fourth conditioning day capped at four total sessions.',
+      'Three approachable full-body gym sessions per week so you build confidence and recovery together.',
     faqs: [
       {
-        question: 'Is the 4th conditioning session mandatory?',
+        question: 'Will I feel out of place if I am new to gym equipment?',
         answer:
-          'No. The core programme is 3 full-body strength days. The optional 4th conditioning session is there if your schedule and recovery allow—total load stays capped at 4 sessions per week.',
+          'Phase One is designed specifically for beginners—every movement comes with clear video demonstrations inside The WRK Training App so you can check setup before starting.',
       },
       {
-        question: 'Does this require advanced barbell lifts?',
+        question: 'Does this work in any standard New Zealand gym?',
         answer:
-          'The plan centres on accessible machines, cables, and dumbbells so you can load muscles safely and efficiently in any typical NZ gym.',
+          'Yes. Workouts use standard gym-floor machines, cables, and dumbbells found in everyday commercial gyms across NZ.',
       },
       {
-        question: 'Is this suitable alongside GLP-1 medication?',
+        question: 'Is a meal plan included?',
         answer:
-          'Full-body gym resistance training is well suited for supporting lean muscle retention when paired with your prescribing clinician’s medical oversight and adequate daily protein.',
+          'It includes a general 7-day example meal plan with practical NZ swaps to illustrate portions and protein alongside your training—not a personalised dietetic plan.',
       },
       {
-        question: 'How is this different from 1:1 coaching?',
+        question: 'What comes after Gym Beginner Phase One?',
         answer:
-          'Gym Strength is a self-guided template with video demos, automated weekly check-in notes, and a general 7-day example meal plan with NZ swaps. For custom edits and direct form reviews, choose 1:1 coaching.',
+          'Gym Beginner Phase Two continues directly with your second six-week gym block.',
       },
     ],
   },
   {
-    slug: 'upper-lower',
-    title: 'Upper/Lower Split',
-    category: 'Gym Strength',
-    durationWeeks: 8,
-    durationBadge: '8 Weeks · 4 Strength Sessions/Week',
-    equipmentTag: 'Standard Gym Floor',
-    summary:
-      'Two upper-body and two lower-body strength sessions per week for focused volume and structured progression.',
-    fitNote: 'Fit: Next step after full-body training for people ready to commit to 4 lifting days.',
-    priceLabel: '$XX NZD',
-    stripeUrl: '#stripe-upper-lower-placeholder',
+    slug: 'gym-beginner-phase-two',
+    title: 'Gym Beginner Phase Two',
+    group: 'Gym',
+    price: 'NZ$42 once',
+    shortText:
+      'The second six-week gym block for beginners, in the WRK training app. NZ$42 once, the equivalent of NZ$1 a day.',
+    imageUrl:
+      'https://d3qcjjq30235ix.cloudfront.net/image-assets/16/2340308f-bbbe-497e-8aee-8fe9bf78352a.png',
+    checkoutUrl: 'https://wrkpersonaltraining.mypthub.net/p/243192',
+    durationWeeks: 6,
+    durationBadge: '6 Weeks · 3 Sessions/Week',
+    equipmentTag: 'Commercial Gym Floor',
+    fitNote:
+      'Fit: Gym beginners who have completed Phase One (or know basic machines and dumbbells) and are ready for their second six-week block.',
     forYouIf: [
-      'You already have a solid base of gym lifting and can consistently commit to 4 strength days per week.',
-      'You want higher focused volume split cleanly into two upper-body and two lower-body sessions.',
-      'You track your weights inside My PT Hub and enjoy structured, repeatable progression.',
+      'You have completed Gym Beginner Phase One and want structured progression for your next six weeks.',
+      'You like tracking weights and reps cleanly inside The WRK Training App.',
+      'You want balanced gym-floor strength training capped at three sessions a week.',
     ],
     lookElsewhereIf: [
-      'You can only train 3 days most weeks—Gym Strength fits a 3-day schedule much better.',
-      'You are brand new to gym machines and free weights, or need rehab adjustments.',
-      'You want 1:1 custom programming tailored around specific injuries.',
+      'You have never trained on a gym floor before—start with Gym Beginner Phase One first.',
+      'You prefer home workouts using bodyweight or bands—look at the Home group instead.',
+      'You need 1:1 technique feedback or individual injury adjustments.',
     ],
     weeklyRhythm: [
-      { day: 'Mon', label: 'Upper Body A', type: 'strength' },
-      { day: 'Tue', label: 'Lower Body A', type: 'strength' },
-      { day: 'Wed', label: 'Rest & Recovery', type: 'recovery' },
-      { day: 'Thu', label: 'Upper Body B', type: 'strength' },
-      { day: 'Fri', label: 'Lower Body B', type: 'strength' },
-      { day: 'Sat', label: 'Rest / Easy Walk', type: 'recovery' },
+      { day: 'Mon', label: 'Gym Block A', type: 'strength' },
+      { day: 'Tue', label: 'Rest / Easy Walk', type: 'recovery' },
+      { day: 'Wed', label: 'Gym Block B', type: 'strength' },
+      { day: 'Thu', label: 'Rest / Mobility', type: 'recovery' },
+      { day: 'Fri', label: 'Gym Block C', type: 'strength' },
+      { day: 'Sat', label: 'Active Recovery', type: 'recovery' },
       { day: 'Sun', label: 'Rest & Recovery', type: 'recovery' },
     ],
     rhythmNote:
-      'Four structured gym sessions split evenly between upper and lower body with mid-week and weekend recovery.',
+      'Three structured gym-floor sessions each week with recovery spacing built around real work and family schedules.',
     faqs: [
       {
-        question: 'What if I miss a day and only get 3 sessions in one week?',
+        question: 'Do I need to complete Phase One before starting Phase Two?',
         answer:
-          'Simply pick up the next session in order inside the WRK app rather than cramming two workouts into one day.',
+          'Phase One is the ideal starting point if you are new to the gym, while returning lifters comfortable with standard gym basics can begin here.',
       },
       {
-        question: 'Are exercise substitutions available if a machine is busy?',
+        question: 'How do I know when to increase weight?',
         answer:
-          'Standard gym floor movements can easily be logged with equivalent cable or dumbbell options shown in the app.',
+          'The WRK Training App logs your weights and reps each session so you can add load gradually once your target reps feel controlled and comfortable.',
       },
       {
-        question: 'Does this include meal planning?',
+        question: 'Are weekly coaching messages automated?',
         answer:
-          'Yes—it includes WRK’s general 7-day example meal plan with practical Kiwi swaps to support protein and training energy, without bespoke clinical prescribing.',
+          'Yes. You receive scheduled weekly guidance notes in the app plus a general 7-day example meal plan with swaps—separate from 1:1 personal coaching.',
       },
       {
-        question: 'Are weekly coaching notes automated?',
+        question: 'What is the next block after Phase Two?',
         answer:
-          'Yes. You receive scheduled weekly focus reminders from Hayden inside My PT Hub, distinct from 1:1 personal check-ins.',
+          'Gym Beginner Phase Three completes the beginner progression across your third six-week block.',
       },
     ],
   },
   {
-    slug: '5k-to-half',
-    title: '5K to Half Marathon',
-    category: 'Running & Dual-Engine',
-    durationWeeks: 12,
-    durationBadge: '12 Weeks · 4 Runs/Week (3 in Taper Week)',
-    equipmentTag: 'Outdoors or Treadmill',
-    summary:
-      'Progressive endurance build taking you safely from a comfortable 5K to 21.1 kilometres.',
-    fitNote: 'Fit: Prerequisite: You can already run 5 kilometres comfortably without stopping.',
-    priceLabel: '$XX NZD',
-    stripeUrl: '#stripe-5k-to-half-placeholder',
+    slug: 'gym-beginner-phase-three',
+    title: 'Gym Beginner Phase Three',
+    group: 'Gym',
+    price: 'NZ$42 once',
+    shortText:
+      'The third six-week gym block for beginners, in the WRK training app. NZ$42 once, the equivalent of NZ$1 a day.',
+    imageUrl:
+      'https://d3qcjjq30235ix.cloudfront.net/image-assets/16/ab73b180-bb07-400d-995c-52277ca41b4b.png',
+    checkoutUrl: 'https://wrkpersonaltraining.mypthub.net/p/243193',
+    durationWeeks: 6,
+    durationBadge: '6 Weeks · 3 Sessions/Week',
+    equipmentTag: 'Commercial Gym Floor',
+    fitNote:
+      'Fit: Gym lifters moving into their third six-week beginner block to keep building strength, control, and gym-floor confidence.',
     forYouIf: [
-      'You can already run 5 kilometres comfortably without stopping and want to build toward 21.1 kilometres.',
-      'You want 4 structured runs per week (stepping down to 3 runs in the taper week) balancing easy aerobic work and gradual long runs.',
-      'You want sensible volume progression rather than copying an aggressive high-mileage internet plan.',
+      'You have finished Gym Beginner Phase Two (or have a few months of consistent gym basics) and want your next six-week plan.',
+      'You want progressive structure with video demos and easy rep tracking in The WRK Training App.',
+      'You want sustainable strength gains without living in the gym five or six days a week.',
+    ],
+    lookElsewhereIf: [
+      'You are completely new to gym machines and free weights—start with Gym Beginner Phase One.',
+      'You want to combine gym lifting with structured running days—see Strength and Running instead.',
+      'You require custom programming around specific injuries or 1:1 accountability.',
+    ],
+    weeklyRhythm: [
+      { day: 'Mon', label: 'Gym Progression A', type: 'strength' },
+      { day: 'Tue', label: 'Rest / Easy Walk', type: 'recovery' },
+      { day: 'Wed', label: 'Gym Progression B', type: 'strength' },
+      { day: 'Thu', label: 'Rest / Mobility', type: 'recovery' },
+      { day: 'Fri', label: 'Gym Progression C', type: 'strength' },
+      { day: 'Sat', label: 'Optional Walk', type: 'recovery' },
+      { day: 'Sun', label: 'Rest & Recovery', type: 'recovery' },
+    ],
+    rhythmNote:
+      'Three purposeful gym sessions a week that build cleanly on Phases One and Two while protecting recovery.',
+    faqs: [
+      {
+        question: 'Is Phase Three suitable if I have already been lifting casually for a couple of months?',
+        answer:
+          'Yes, provided you are already comfortable with standard dumbbells, cables, and gym machines. Complete beginners should start with Phase One.',
+      },
+      {
+        question: 'How long does each session take?',
+        answer:
+          'Most people complete each workout comfortably inside 45 to 60 minutes including a sensible warm-up.',
+      },
+      {
+        question: 'What nutrition and support are included?',
+        answer:
+          'You get WRK’s general 7-day example meal plan with everyday NZ swaps and automated weekly guidance notes inside The WRK Training App.',
+      },
+      {
+        question: 'Can I move to 1:1 coaching after finishing Phase Three?',
+        answer:
+          'Yes—whenever you want personalised programming or live technique eyes in Addington or online, you can transition smoothly to 1:1 coaching.',
+      },
+    ],
+  },
+  {
+    slug: 'strength-and-running',
+    title: 'Strength and Running',
+    group: 'Strength and Running',
+    price: 'NZ$84 once',
+    shortText:
+      'Twelve weeks of two strength sessions and two runs a week, in the WRK training app. NZ$84 once, the equivalent of NZ$1 a day.',
+    imageUrl:
+      'https://d3qcjjq30235ix.cloudfront.net/image-assets/16/d55b16f5-10db-4947-9c7d-ec98fc823843.png',
+    checkoutUrl: 'https://wrkpersonaltraining.mypthub.net/p/243194',
+    durationWeeks: 12,
+    durationBadge: '12 Weeks · 2 Strength + 2 Runs/Week',
+    equipmentTag: 'Gym + Running',
+    fitNote:
+      'Fit: People with an established running base and gym access who want two strength workouts and two runs a week without overtraining.',
+    forYouIf: [
+      'You want to build and maintain gym strength while keeping regular running in your week.',
+      'You already have a comfortable base of running and gym movement.',
+      'You want four total weekly sessions paced thoughtfully so heavy legs do not ruin your runs.',
+    ],
+    lookElsewhereIf: [
+      'You are aiming purely to build from 5K to half-marathon distance—choose 5K to Half Marathon instead.',
+      'You are starting running from zero—begin with Couch to 5K first.',
+      'You need bespoke coaching adjustments around injuries or personalised nutrition macros.',
+    ],
+    weeklyRhythm: [
+      { day: 'Mon', label: 'Gym Strength A', type: 'strength' },
+      { day: 'Tue', label: 'Run 1', type: 'run' },
+      { day: 'Wed', label: 'Rest & Recovery', type: 'recovery' },
+      { day: 'Thu', label: 'Gym Strength B', type: 'strength' },
+      { day: 'Fri', label: 'Rest / Mobility', type: 'recovery' },
+      { day: 'Sat', label: 'Run 2', type: 'run' },
+      { day: 'Sun', label: 'Rest & Recovery', type: 'recovery' },
+    ],
+    rhythmNote:
+      'Two gym strength workouts paired with two runs per week—four total sessions with clear recovery spacing.',
+    faqs: [
+      {
+        question: 'Is this a half-marathon or race-specific plan?',
+        answer:
+          'No. Strength and Running focuses on balanced general fitness—combining two strength sessions and two runs per week rather than chasing a specific race distance.',
+      },
+      {
+        question: 'Why two strength sessions and two runs per week?',
+        answer:
+          'Combining lifting and running creates higher total recovery demand. Four balanced sessions a week helps everyday adults stay consistent without burnout.',
+      },
+      {
+        question: 'Can I shift days to suit work and family?',
+        answer:
+          'Yes—arrange sessions inside The WRK Training App to suit your week, aiming to keep a recovery gap after heavier lower-body work where practical.',
+      },
+      {
+        question: 'Does this include 1:1 check-ins?',
+        answer:
+          'No. It includes app workouts, video demos, automated weekly focus prompts, and a general 7-day example meal plan with practical NZ swaps.',
+      },
+    ],
+  },
+  {
+    slug: '5k-to-half-marathon',
+    title: '5K to Half Marathon',
+    group: 'Strength and Running',
+    price: 'NZ$84 once',
+    shortText:
+      'A twelve-week build from 5K towards half-marathon distance, in the WRK training app. NZ$84 once, the equivalent of NZ$1 a day.',
+    imageUrl:
+      'https://d3qcjjq30235ix.cloudfront.net/image-assets/16/c472ef26-381b-4928-8866-9af533ba0bba.png',
+    checkoutUrl: 'https://wrkpersonaltraining.mypthub.net/p/243197',
+    durationWeeks: 12,
+    durationBadge: '12 Weeks · 5K to 21.1 km Build',
+    equipmentTag: 'Outdoors or Treadmill',
+    fitNote:
+      'Fit: Runners who can already run 5 kilometres comfortably and want a structured twelve-week progression towards half-marathon distance.',
+    forYouIf: [
+      'You already run 5 kilometres comfortably without stopping and want to build towards 21.1 kilometres.',
+      'You want sensible weekly volume progression inside The WRK Training App instead of copying an aggressive internet mileage plan.',
+      'You value built-in recovery spacing as weekly long runs gradually extend.',
     ],
     lookElsewhereIf: [
       'You are not yet comfortable running 5 kilometres continuously—start with Couch to 5K first.',
-      'You want concurrent heavy gym lifting alongside running—check Strength & Running instead.',
-      'You need a guaranteed finish time or personalised 1:1 race-strategy coaching.',
+      'You want two dedicated gym strength days alongside running—choose Strength and Running instead.',
+      'You are looking for a guaranteed finish time or personalised 1:1 race-strategy coaching.',
     ],
     weeklyRhythm: [
       { day: 'Mon', label: 'Rest & Recovery', type: 'recovery' },
@@ -357,149 +551,93 @@ export const SELF_GUIDED_PLANS: SelfGuidedPlan[] = [
       { day: 'Sun', label: 'Progressive Long Run', type: 'run' },
     ],
     rhythmNote:
-      'Four structured runs per week (reducing to three in Week 12 taper) with deliberate recovery days protecting total load.',
+      'Four structured runs per week across the twelve-week build with deliberate recovery days protecting total load.',
     faqs: [
       {
         question: 'Does this plan promise a specific half-marathon finish time?',
         answer:
-          'No. We focus on safe, progressive aerobic preparation so you can build toward 21.1 kilometres smoothly—no arbitrary race-time guarantees.',
+          'No. The programme focuses on sensible, progressive aerobic preparation towards half-marathon distance—no finish-time guarantees.',
       },
       {
-        question: 'Why does the schedule drop to 3 runs in the taper week?',
+        question: 'Can I train on footpaths, trails, or a treadmill?',
         answer:
-          'Reducing weekly run frequency in the final week helps shed fatigue while keeping your legs responsive ahead of 21.1 kilometres.',
+          'Yes. Sessions are guided clearly inside The WRK Training App so you can complete them outdoors on flat paths or on a treadmill.',
       },
       {
-        question: 'What if I am feeling niggles as long runs increase?',
+        question: 'What if I notice tendon or joint niggles as distance grows?',
         answer:
-          'Always listen to persistent joint or tendon pain and consult a qualified physiotherapist or clinician rather than pushing through.',
+          'Never push through persistent joint or tendon pain—check in with a qualified physiotherapist or clinician promptly.',
       },
       {
-        question: 'What nutrition guidance comes with the plan?',
+        question: 'What nutrition and app support are included?',
         answer:
-          'You get WRK’s general 7-day example meal plan and everyday NZ food swaps to illustrate carbohydrate and protein balance—not an individual sports dietitian prescription.',
+          'You get WRK’s general 7-day example meal plan with everyday NZ swaps and automated weekly guidance notes inside the app—not an individual dietitian prescription.',
       },
     ],
   },
   {
-    slug: 'strength-and-running',
-    title: 'Strength & Running',
-    category: 'Running & Dual-Engine',
-    durationWeeks: 12,
-    durationBadge: '12 Weeks · 2 Strength + 2 Runs/Week',
-    equipmentTag: 'Gym + Running',
-    summary:
-      'Concurrent training for people who want to keep lifting weights while building general running fitness—without overtraining.',
-    fitNote:
-      'Fit: Requires an established running base; built for general dual-engine fitness (no race-distance promise).',
-    priceLabel: '$XX NZD',
-    stripeUrl: '#stripe-strength-and-running-placeholder',
-    forYouIf: [
-      'You already have an established running base and access to standard gym equipment.',
-      'You want 2 strength sessions and 2 runs per week balanced thoughtfully so heavy legs do not ruin your runs.',
-      'You want general dual-engine strength and cardiovascular fitness without burnout or hidden extra sessions.',
-    ],
-    lookElsewhereIf: [
-      'You are targeting a specific race distance such as a half marathon—choose 5K to Half Marathon instead.',
-      'You are starting running from scratch—begin with Couch to 5K before combining lifting and running.',
-      'You need bespoke coaching adjustments around injuries or personalised nutrition macros.',
-    ],
-    weeklyRhythm: [
-      { day: 'Mon', label: 'Gym Strength A', type: 'strength' },
-      { day: 'Tue', label: 'Aerobic Run 1', type: 'run' },
-      { day: 'Wed', label: 'Rest & Recovery', type: 'recovery' },
-      { day: 'Thu', label: 'Gym Strength B', type: 'strength' },
-      { day: 'Fri', label: 'Rest / Mobility', type: 'recovery' },
-      { day: 'Sat', label: 'Run 2 (Aerobic / Tempo)', type: 'run' },
-      { day: 'Sun', label: 'Rest & Recovery', type: 'recovery' },
-    ],
-    rhythmNote:
-      'Two gym strength workouts paired with two purposeful runs per week—four total sessions with clear recovery spacing.',
-    faqs: [
-      {
-        question: 'Is this a marathon or half-marathon preparation plan?',
-        answer:
-          'No. Strength & Running is designed for general dual-engine capability—maintaining strength while building consistent running fitness without promising a specific race distance.',
-      },
-      {
-        question: 'Why only 2 strength sessions and 2 runs per week?',
-        answer:
-          'Combining resistance training and running creates higher total recovery demand. Capping the week at 4 balanced sessions helps everyday lifters and runners stay consistent without overtraining.',
-      },
-      {
-        question: 'Can I swap the days around to fit work and family?',
-        answer:
-          'Yes—keep at least one recovery gap where practical between heavy lower-body work and harder running efforts inside My PT Hub.',
-      },
-      {
-        question: 'Does this include 1:1 check-ins?',
-        answer:
-          'No. Self-guided plans deliver workouts, video demos, a general 7-day example meal plan with swaps, and automated weekly guidance notes.',
-      },
-    ],
-  },
-  {
-    slug: 'everyday-strength',
-    title: 'Everyday Strength',
-    category: 'Gym Strength',
+    slug: 'strong-for-life-60-plus',
+    title: 'Strong for Life 60+',
+    group: 'Over 60',
+    price: 'NZ$56 once',
+    shortText:
+      'Eight weeks of strength, balance and mobility, in the WRK training app. NZ$56 once, the equivalent of NZ$1 a day.',
+    imageUrl:
+      'https://d3qcjjq30235ix.cloudfront.net/image-assets/16/08d07e09-1664-44e3-9624-04a42e9d962f.png',
+    checkoutUrl: 'https://wrkpersonaltraining.mypthub.net/p/243196',
     durationWeeks: 8,
-    durationBadge: '8 Weeks · 3 Gym Sessions/Week',
-    equipmentTag: 'Standard Gym Floor (Dumbbells, TRX, Cables, Treadmill)',
-    summary:
-      'Capability-led strength, stability, and confidence on the gym floor for independent older adults.',
+    durationBadge: '8 Weeks · Strength, Balance & Mobility',
+    equipmentTag: 'Over 60 · WRK Training App',
     fitNote:
-      'Fit: For independent adults comfortable navigating a gym floor. Not a clinical rehabilitation or ACC programme.',
-    priceLabel: '$XX NZD',
-    stripeUrl: '#stripe-everyday-strength-placeholder',
+      'Fit: Independent adults over 60 wanting eight structured weeks of strength, balance, and mobility inside The WRK Training App.',
     forYouIf: [
-      'You are an independent older adult comfortable moving around a gym floor using dumbbells, TRX straps, cables, and a treadmill.',
-      'You want 3 calm, joint-respecting sessions per week focused on posture, balance, carrying strength, and long-term independence.',
-      'You prefer consistent progression with clear video guidance over loud, rushed group circuits.',
+      'You are an independent adult aged 60+ looking for joint-friendly strength, balance, and mobility work.',
+      'You prefer calm, purposeful sessions with clear video demonstrations rather than fast-paced group classes.',
+      'You want to support everyday capability—carrying groceries, climbing hills, and getting up and down comfortably.',
     ],
     lookElsewhereIf: [
-      'You need supervised clinical rehabilitation, fall-prevention physiotherapy, or ACC recovery—seek hands-on clinical care or book a 1:1 studio consult first.',
-      'You are unfamiliar with gym machines or cables and want live hands-on coaching—consider 1:1 Personal Training in Addington.',
-      'You want high-frequency 4-day bodybuilding splits.',
+      'You need supervised clinical rehabilitation, fall-prevention physiotherapy, or ACC care—consult a doctor or physiotherapist first.',
+      'You prefer live hands-on technique coaching in Addington or 1:1 online support.',
+      'You are looking for high-frequency bodybuilding splits or competitive endurance training.',
     ],
     weeklyRhythm: [
-      { day: 'Mon', label: 'Everyday Strength 1', type: 'strength' },
+      { day: 'Mon', label: 'Strength & Balance 1', type: 'strength' },
       { day: 'Tue', label: 'Rest / Easy Walk', type: 'recovery' },
-      { day: 'Wed', label: 'Everyday Strength 2', type: 'strength' },
+      { day: 'Wed', label: 'Strength & Mobility 2', type: 'strength' },
       { day: 'Thu', label: 'Rest / Mobility', type: 'recovery' },
-      { day: 'Fri', label: 'Everyday Strength 3', type: 'strength' },
+      { day: 'Fri', label: 'Strength & Balance 3', type: 'strength' },
       { day: 'Sat', label: 'Active Leisure', type: 'recovery' },
       { day: 'Sun', label: 'Rest & Recovery', type: 'recovery' },
     ],
     rhythmNote:
-      'Three unhurried gym sessions per week built around strength, stability, and consistent recovery for real-life capability.',
+      'Three unhurried sessions per week pairing strength, balance, and mobility with dedicated recovery days.',
     faqs: [
       {
-        question: 'Is Everyday Strength a medical or ACC rehabilitation programme?',
+        question: 'Is Strong for Life 60+ a medical or ACC rehabilitation programme?',
         answer:
-          'No. Everyday Strength is a general fitness programme for independent adults already comfortable navigating a gym floor. Always follow your doctor or physiotherapist’s advice for medical conditions or injury rehab.',
+          'No. It is a general fitness programme for independent adults over 60. Always follow your GP or physiotherapist’s advice for medical conditions or injury rehab.',
       },
       {
-        question: 'What gym equipment does the programme use?',
+        question: 'How are the exercises explained?',
         answer:
-          'Workouts use everyday gym floor tools including dumbbells, TRX suspension straps, cable machines, and gentle treadmill inclines or walks.',
+          'Every movement includes clear sets, reps, and video demonstrations inside The WRK Training App so you can move at your own pace without rushing.',
       },
       {
-        question: 'What if I prefer hands-on guidance first?',
+        question: 'What if I want hands-on coaching first?',
         answer:
-          'If you live in Christchurch and want coach-led eyes on your movement before training independently, book a free 15-minute chat to explore 1:1 studio sessions.',
+          'If you live in Christchurch and want coach-led eyes on your movement before training independently, book a free 15-minute chat to explore 1:1 sessions in Addington.',
       },
       {
-        question: 'Are meals or 1:1 coaching included?',
+        question: 'Are nutrition examples and check-ins included?',
         answer:
-          'You receive a general 7-day example meal plan with everyday NZ swaps plus automated weekly app notes—distinct from personalised 1:1 coaching or dietetic prescribing.',
+          'You receive a general 7-day example meal plan with everyday NZ swaps and automated weekly focus notes inside the app—distinct from 1:1 coaching or clinical dietetic care.',
       },
     ],
   },
 ];
 
 const PLAN_SLUG_ALIASES: Record<string, string> = {
-  'upper-lower-split': 'upper-lower',
-  '5k-to-half-marathon': '5k-to-half',
+  '5k-to-half': '5k-to-half-marathon',
 };
 
 export const getPlanBySlug = (slug: string | undefined): SelfGuidedPlan | undefined => {

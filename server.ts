@@ -13,7 +13,7 @@ import { calculateArchetype, calculateRecommendation } from "./services/assessme
 
 import { subscribeToNewsletter } from './services/newsletter.ts';
 import { ENABLE_SUMMER_MOMENTUM, ENABLE_SELF_GUIDED_PLANS } from './constants.ts';
-import { SELF_GUIDED_PLANS } from './src/data/selfGuidedPlans.ts';
+import { getPlanBySlug } from './src/data/selfGuidedPlans.ts';
 
 async function startServer() {
   const app = express();
@@ -1383,19 +1383,14 @@ Resource: 14-Day Fat Loss Foundations Guide (PDF Lead Magnet)`,
         title = "Summer Momentum | Sustainable Movement & Festive Coping Plan | WRK";
         desc = "Heading into the holidays on a GLP-1? Summer Momentum (30 Nov – 8 Jan) is a calm 6-week sustainable movement and festive coping plan for $149 NZD.";
       } else if (ENABLE_SELF_GUIDED_PLANS && pathOnly === '/plans') {
-        title = "Self-Guided Training Plans | 6–12 Week Programmes | WRK Personal Training";
-        desc = "Structured 6- to 12-week self-guided strength, home, gym, and running programmes delivered in the WRK app. Every plan is capped at 3 to 4 sessions per week.";
+        title = "Programs | WRK Personal Training";
+        desc = "Ten self-guided training packages in the WRK training app across Running, Home, Gym, Strength and Running, and Over 60.";
       } else if (ENABLE_SELF_GUIDED_PLANS && pathOnly.startsWith('/plans/')) {
         const planSlug = pathOnly.replace('/plans/', '');
-        const planAliasMap: Record<string, string> = {
-          'upper-lower-split': 'upper-lower',
-          '5k-to-half-marathon': '5k-to-half',
-        };
-        const resolvedSlug = planAliasMap[planSlug] || planSlug;
-        const planMatch = SELF_GUIDED_PLANS.find(p => p.slug === resolvedSlug);
+        const planMatch = getPlanBySlug(planSlug);
         if (planMatch) {
-          title = `${planMatch.title} | Self-Guided Training Plan | WRK Personal Training`;
-          desc = `${planMatch.summary} ${planMatch.durationBadge} delivered in the WRK app.`;
+          title = `${planMatch.title} | Programs | WRK Personal Training`;
+          desc = planMatch.shortText;
         }
       }
       

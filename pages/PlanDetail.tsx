@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -13,41 +13,41 @@ import {
 } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
 import { PageHeroBanner } from '../components/PageHeroBanner';
-import { isCheckoutUrlConfigured } from '../constants';
 import { getPlanBySlug } from '../src/data/selfGuidedPlans';
 
 export const PlanDetail: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const plan = getPlanBySlug(slug);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
-  const [showCheckoutNotice, setShowCheckoutNotice] = useState(false);
+  const [imageError, setImageError] = useState(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    setShowCheckoutNotice(false);
     setOpenFaqIndex(0);
+    setImageError(false);
   }, [slug]);
 
   if (!plan) {
     return (
-      <div className="bg-cream text-forest min-h-screen">
+      <div className="bg-cream text-forest min-h-screen font-sans selection:bg-forest selection:text-cream overflow-x-clip">
         <SeoHead
           title="Plan Not Found | WRK Personal Training"
-          description="Browse WRK Personal Training's structured 6- to 12-week self-guided training plans."
+          description="Browse WRK Personal Training's self-guided training plans in The WRK Training App."
         />
         <PageHeroBanner
+          compact
+          align="center"
           imageSrc="/images/banner-plans.jpg"
           imageAlt="Sunlit home training space with dumbbells"
-          align="center"
-          compact
           eyebrow="SELF-GUIDED TRAINING PLANS"
           title="Plan Not Found"
-          subtitle="We couldn't find the self-guided programme you were looking for. Browse all 8 plans below."
+          subtitle="We couldn't find the self-guided programme you were looking for. Browse all ten plans below."
         />
         <div className="flex items-center justify-center px-4 py-16">
           <div className="max-w-lg text-center space-y-5 bg-quiet border border-forest/15 rounded-2xl p-6 sm:p-10 shadow-sm">
             <Link
               to="/plans"
+              target="_self"
               className="inline-flex items-center justify-center bg-citron text-forest hover:brightness-95 border border-forest/20 px-6 py-3 text-xs font-semibold uppercase tracking-widest rounded-md transition-all"
             >
               <ArrowLeft className="w-4 h-4 mr-2" />
@@ -59,53 +59,34 @@ export const PlanDetail: React.FC = () => {
     );
   }
 
-  const checkoutReady = !plan.qaInProgress && isCheckoutUrlConfigured(plan.stripeUrl);
-
-  const handlePurchaseClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (!checkoutReady) {
-      e.preventDefault();
-      setShowCheckoutNotice(true);
-      const noticeEl = document.getElementById('plan-checkout-notice');
-      if (noticeEl) {
-        noticeEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-    }
-  };
-
   return (
     <div className="bg-cream text-forest min-h-screen font-sans selection:bg-forest selection:text-cream overflow-x-clip">
       <SeoHead
-        title={`${plan.title} | Self-Guided Training Plan | WRK Personal Training`}
-        description={`${plan.summary} ${plan.durationBadge} delivered in the WRK app.`}
+        title={`${plan.title} | Programs | WRK Personal Training`}
+        description={plan.shortText}
       />
 
       <PageHeroBanner
-        imageSrc="/images/banner-plans.jpg"
-        imageAlt={`${plan.title} — WRK self-guided training programme`}
         compact
         maxWidthClass="max-w-5xl"
         contentMaxWidthClass="max-w-3xl text-left"
+        imageSrc="/images/banner-plans.jpg"
+        imageAlt={`${plan.title} — WRK self-guided training programme`}
         eyebrow={
           <div className="space-y-3">
             <Link
               to="/plans"
+              target="_self"
               className="inline-flex items-center text-xs uppercase tracking-widest font-semibold text-cream/85 hover:text-citron transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5 mr-1.5" />
               All Self-Guided Plans
             </Link>
-            <div className="flex flex-wrap items-center gap-2.5">
-              <span>{plan.category}</span>
-              {plan.statusBadge && (
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-forest bg-citron px-2.5 py-0.5 rounded">
-                  {plan.statusBadge}
-                </span>
-              )}
-            </div>
+            <div>{plan.group}</div>
           </div>
         }
         title={plan.title}
-        subtitle={plan.summary}
+        subtitle={plan.shortText}
       >
         <div className="flex flex-wrap gap-2 mt-5">
           <span className="text-xs font-semibold text-cream bg-forest-deep/75 border border-cream/25 px-3 py-1.5 rounded-md backdrop-blur-sm">
@@ -117,10 +98,28 @@ export const PlanDetail: React.FC = () => {
         </div>
       </PageHeroBanner>
 
-      {/* 1. Plan Details & Primary CTA */}
+      {/* 1. Package Artwork, Built-For Note & Purchase Card */}
       <section className="pt-8 pb-10 md:pt-10 md:pb-14 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
-          <div className="lg:col-span-7 space-y-4">
+          <div className="lg:col-span-7 space-y-5">
+            <div className="bg-quiet rounded-2xl border border-forest/15 overflow-hidden shadow-sm aspect-video">
+              {imageError ? (
+                <div className="w-full h-full flex items-center justify-center bg-quiet px-6 text-center">
+                  <span className="font-serif text-2xl text-forest font-semibold">
+                    {plan.title}
+                  </span>
+                </div>
+              ) : (
+                <img
+                  src={plan.imageUrl}
+                  alt={plan.title}
+                  referrerPolicy="no-referrer"
+                  onError={() => setImageError(true)}
+                  className="w-full h-full object-contain block"
+                />
+              )}
+            </div>
+
             <div className="bg-quiet/70 border border-forest/15 rounded-2xl p-5 sm:p-6 text-sm sm:text-base text-forest/85 leading-relaxed">
               <span className="text-xs uppercase tracking-widest font-semibold text-forest block mb-2">
                 WHO THIS IS BUILT FOR
@@ -136,11 +135,11 @@ export const PlanDetail: React.FC = () => {
                   <span className="text-xs uppercase tracking-widest font-semibold text-forest/70 block">
                     SELF-GUIDED ACCESS
                   </span>
-                  <span className="font-serif text-3xl font-bold text-forest">
-                    {plan.qaInProgress ? 'QA in Progress' : plan.priceLabel}
+                  <span className="font-serif text-3xl font-bold text-forest tabular-nums">
+                    {plan.price}
                   </span>
                 </div>
-                <span className="text-xs font-medium text-forest/75 text-right">
+                <span className="text-xs font-medium text-forest/75 text-right tabular-nums">
                   {plan.durationWeeks} weeks · WRK App
                 </span>
               </div>
@@ -148,7 +147,7 @@ export const PlanDetail: React.FC = () => {
               <ul className="space-y-2.5 text-sm text-forest/85">
                 <li className="flex items-start gap-2.5">
                   <Dumbbell className="w-4 h-4 text-forest shrink-0 mt-0.5" />
-                  <span>My PT Hub workouts with sets, reps, rest notes, and video demos</span>
+                  <span>The WRK Training App workouts with sets, reps, rest notes, and video demos</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Utensils className="w-4 h-4 text-forest shrink-0 mt-0.5" />
@@ -160,53 +159,16 @@ export const PlanDetail: React.FC = () => {
                 </li>
               </ul>
 
-              {plan.qaInProgress ? (
-                <div className="space-y-3 pt-1">
-                  <Link
-                    to={`/contact?plan=${encodeURIComponent(plan.title)}`}
-                    className="w-full inline-flex items-center justify-center bg-citron text-forest hover:brightness-95 border border-forest/25 px-6 py-3.5 text-base sm:text-xs font-semibold sm:uppercase sm:tracking-widest rounded-md transition-all shadow-sm"
-                  >
-                    Join Waitlist / Notify Me
-                    <ArrowRight className="w-4 h-4 ml-2 shrink-0" />
-                  </Link>
-                  <p className="text-xs text-forest/75 leading-relaxed text-center">
-                    Final workout and nutrition QA is underway. Leave your email and Hayden will let you know as soon as checkout opens.
-                  </p>
-                </div>
-              ) : (
-                <div className="space-y-3 pt-1">
-                  <a
-                    href={checkoutReady ? plan.stripeUrl : '#plan-checkout-notice'}
-                    target={checkoutReady ? '_blank' : undefined}
-                    rel={checkoutReady ? 'noopener noreferrer' : undefined}
-                    onClick={handlePurchaseClick}
-                    className="w-full inline-flex items-center justify-center bg-citron text-forest hover:brightness-95 border border-forest/25 px-6 py-3.5 text-base sm:text-xs font-semibold sm:uppercase sm:tracking-widest rounded-md transition-all shadow-sm"
-                  >
-                    Purchase Plan — {plan.priceLabel}
-                    <ArrowRight className="w-4 h-4 ml-2 shrink-0" />
-                  </a>
-
-                  {showCheckoutNotice && (
-                    <div
-                      id="plan-checkout-notice"
-                      role="status"
-                      className="bg-cream border border-forest/20 rounded-xl p-3.5 text-xs text-forest leading-relaxed"
-                    >
-                      <p className="font-semibold mb-1">Stripe checkout is not yet live for this plan.</p>
-                      <p className="text-forest/80">
-                        You can{' '}
-                        <Link
-                          to={`/contact?plan=${encodeURIComponent(plan.title)}`}
-                          className="underline font-semibold text-forest"
-                        >
-                          register early interest with Hayden
-                        </Link>{' '}
-                        while final QA and pricing are confirmed.
-                      </p>
-                    </div>
-                  )}
-                </div>
-              )}
+              <div className="pt-1">
+                <a
+                  href={plan.checkoutUrl}
+                  target="_self"
+                  className="w-full inline-flex items-center justify-center bg-citron text-forest hover:brightness-95 border border-forest/25 px-6 py-3.5 text-base sm:text-xs font-semibold sm:uppercase sm:tracking-widest rounded-md transition-all shadow-sm whitespace-nowrap"
+                >
+                  View and buy
+                  <ArrowRight className="w-4 h-4 ml-2 shrink-0" />
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -254,12 +216,32 @@ export const PlanDetail: React.FC = () => {
                 </ul>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-forest/10">
+              <div className="mt-6 pt-4 border-t border-forest/10 space-y-2">
+                <p className="text-sm text-forest/85 leading-relaxed">
+                  If you ever want 1-on-1 coaching with WRK, it is available{' '}
+                  <Link
+                    to="/online"
+                    target="_self"
+                    className="underline font-semibold text-forest hover:opacity-75 transition-opacity"
+                  >
+                    online
+                  </Link>{' '}
+                  or{' '}
+                  <Link
+                    to="/studio"
+                    target="_self"
+                    className="underline font-semibold text-forest hover:opacity-75 transition-opacity"
+                  >
+                    in person
+                  </Link>
+                  .
+                </p>
                 <Link
                   to="/book"
+                  target="_self"
                   className="inline-flex items-center text-sm font-semibold text-forest hover:opacity-75 transition-opacity group"
                 >
-                  Want 1:1 coaching instead? Book a free 15-minute chat
+                  Book a free 15-minute chat
                   <ArrowRight className="w-4 h-4 ml-1.5 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>
@@ -311,7 +293,7 @@ export const PlanDetail: React.FC = () => {
       </section>
 
       {/* 4. Scope FAQ Accordion */}
-      <section className="bg-quiet py-12 md:py-16 px-4 sm:px-6 lg:px-8 border-t border-forest/10">
+      <section className="bg-quiet pt-12 pb-24 md:py-16 px-4 sm:px-6 lg:px-8 border-t border-forest/10">
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-8 md:mb-10">
             <span className="text-xs uppercase tracking-widest font-semibold text-forest block mb-2">
@@ -331,7 +313,7 @@ export const PlanDetail: React.FC = () => {
                     type="button"
                     onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
                     aria-expanded={isOpen}
-                    className="w-full py-4 sm:py-5 flex items-center justify-between text-left focus:outline-none group"
+                    className="w-full py-4 sm:py-5 flex items-center justify-between text-left focus:outline-none group cursor-pointer"
                   >
                     <span className="font-serif text-lg text-forest group-hover:opacity-80 transition-opacity pr-4">
                       {faq.question}
@@ -375,30 +357,19 @@ export const PlanDetail: React.FC = () => {
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
             <p className="text-xs font-semibold text-forest truncate">
-              {plan.title} · {plan.qaInProgress ? 'QA in Progress' : plan.priceLabel}
+              {plan.title} · {plan.price}
             </p>
-            <p className="text-[11px] text-forest/70">
+            <p className="text-[11px] text-forest/70 tabular-nums">
               {plan.durationWeeks} weeks · WRK App
             </p>
           </div>
-          {plan.qaInProgress ? (
-            <Link
-              to={`/contact?plan=${encodeURIComponent(plan.title)}`}
-              className="shrink-0 inline-flex items-center justify-center bg-citron text-forest border border-forest/25 px-4 py-2.5 rounded-md text-xs font-semibold uppercase tracking-wider whitespace-nowrap shadow-sm"
-            >
-              Join Waitlist →
-            </Link>
-          ) : (
-            <a
-              href={checkoutReady ? plan.stripeUrl : '#plan-checkout-notice'}
-              target={checkoutReady ? '_blank' : undefined}
-              rel={checkoutReady ? 'noopener noreferrer' : undefined}
-              onClick={handlePurchaseClick}
-              className="shrink-0 inline-flex items-center justify-center bg-citron text-forest border border-forest/25 px-4 py-2.5 rounded-md text-xs font-semibold uppercase tracking-wider whitespace-nowrap shadow-sm"
-            >
-              Join Now →
-            </a>
-          )}
+          <a
+            href={plan.checkoutUrl}
+            target="_self"
+            className="shrink-0 inline-flex items-center justify-center bg-citron text-forest border border-forest/25 px-4 py-2.5 rounded-md text-xs font-semibold uppercase tracking-wider whitespace-nowrap shadow-sm"
+          >
+            View and buy →
+          </a>
         </div>
       </div>
     </div>

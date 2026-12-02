@@ -153,14 +153,14 @@ const run = async () => {
       title = "Summer Momentum | Sustainable Movement & Festive Coping Plan | WRK";
       desc = "Heading into the holidays on a GLP-1? Summer Momentum (30 Nov – 8 Jan) is a calm 6-week sustainable movement and festive coping plan for $149 NZD.";
     } else if (url === '/plans') {
-      title = "Self-Guided Training Plans | 6–12 Week Programmes | WRK Personal Training";
-      desc = "Structured 6- to 12-week self-guided strength, home, gym, and running programmes delivered in the WRK app. Every plan is capped at 3 to 4 sessions per week.";
+      title = "Programs | WRK Personal Training";
+      desc = "Ten self-guided training packages in the WRK training app across Running, Home, Gym, Strength and Running, and Over 60.";
     } else if (url.startsWith('/plans/')) {
       const planSlug = url.replace('/plans/', '');
       const planMatch = SELF_GUIDED_PLANS.find(p => p.slug === planSlug);
       if (planMatch) {
-        title = `${planMatch.title} | Self-Guided Training Plan | WRK Personal Training`;
-        desc = `${planMatch.summary} ${planMatch.durationBadge} delivered in the WRK app.`;
+        title = `${planMatch.title} | Programs | WRK Personal Training`;
+        desc = planMatch.shortText;
       }
     }
     
