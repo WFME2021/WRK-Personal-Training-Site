@@ -11,6 +11,11 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   const [isScrolled, setIsScrolled] = useState(false);
   const [isBannerDismissed, setIsBannerDismissed] = useState(false);
   const location = useLocation();
+  const isCorporatePage =
+    location.pathname === '/corporate-wellness' ||
+    location.pathname === '/corporate-wellness/' ||
+    location.pathname === '/corporate' ||
+    location.pathname === '/corporate/';
   const isTransparentHero = !location.pathname.startsWith('/admin');
 
   // Restore banner dismissal state on client only (safe for SSR/prerender)
@@ -49,6 +54,17 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const handleDiscoveryNavClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (isCorporatePage) {
+      e.preventDefault();
+      setIsMenuOpen(false);
+      const target = document.getElementById('discovery-call');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  };
+
   const headerBgClass = isTransparentHero && !isScrolled
     ? 'bg-gradient-to-b from-forest-deep/70 to-forest-deep/20 backdrop-blur-[2px] border-b border-cream/15 text-cream'
     : 'bg-cream/95 backdrop-blur-md border-b border-forest/10 text-forest';
@@ -61,11 +77,11 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
     ? 'text-cream/90 hover:text-cream'
     : 'text-forest/80 hover:text-forest';
 
-  const contactBtnClass = isTransparentHero && !isScrolled
-    ? 'bg-citron text-forest hover:brightness-95 border border-forest/20'
+  const contactBtnClass = isCorporatePage
+    ? 'bg-[#C6E24A] text-[#18181B] hover:brightness-95 border border-[#18181B]/15'
     : 'bg-citron text-forest hover:brightness-95 border border-forest/20';
 
-  const showSummerBanner = ENABLE_SUMMER_MOMENTUM && !isBannerDismissed;
+  const showSummerBanner = ENABLE_SUMMER_MOMENTUM && !isBannerDismissed && !isCorporatePage;
 
   return (
     <div className="min-h-screen flex flex-col bg-cream text-forest transition-colors duration-300 overflow-x-clip selection:bg-forest selection:text-cream">
@@ -112,11 +128,11 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
 
       {/* Header */}
       <header className={`sticky top-0 w-full z-50 transition-all duration-300 h-14 md:h-[72px] ${isTransparentHero ? '-mb-14 md:-mb-[72px]' : ''} ${headerBgClass}`}>
-        <div className="max-w-7xl mx-auto px-4 md:px-8 h-full flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-4 md:px-8 h-full flex items-center justify-between gap-8">
           
           {/* Logo / Wordmark */}
           <Link to="/" className="block hover:opacity-80 transition-opacity flex-shrink-0" aria-label="Home">
-             <span className={`font-serif text-xl sm:text-2xl font-bold tracking-tight uppercase transition-colors ${wordmarkClass}`}>WRK</span>
+             <span className={`font-serif text-xl sm:text-2xl font-bold tracking-tight uppercase transition-colors whitespace-nowrap shrink-0 ${wordmarkClass}`}>WRK</span>
           </Link>
 
           {/* Desktop Nav */}
@@ -124,8 +140,19 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             <Link to="/coaching" className={`text-sm font-medium transition-colors whitespace-nowrap shrink-0 hover:underline underline-offset-4 ${navLinkClass}`}>Coaching</Link>
             <Link to="/plans" className={`text-sm font-medium transition-colors whitespace-nowrap shrink-0 hover:underline underline-offset-4 ${navLinkClass}`}>Plans</Link>
             <Link to="/glp-1" className={`text-sm font-medium transition-colors whitespace-nowrap shrink-0 hover:underline underline-offset-4 ${navLinkClass}`}>GLP-1</Link>
+            <Link to="/corporate-wellness" className={`text-sm font-medium transition-colors whitespace-nowrap shrink-0 hover:underline underline-offset-4 ${navLinkClass}`}>Corporate</Link>
             <Link to="/articles" className={`text-sm font-medium transition-colors whitespace-nowrap shrink-0 hover:underline underline-offset-4 ${navLinkClass}`}>Articles</Link>
-            <Link to="/book" className={`${contactBtnClass} rounded-md px-4 py-2 text-xs uppercase tracking-wider font-semibold transition-all whitespace-nowrap shrink-0 shadow-sm`}>Book a Chat</Link>
+            {isCorporatePage ? (
+              <Link
+                to="/corporate-wellness#discovery-call"
+                onClick={handleDiscoveryNavClick}
+                className={`${contactBtnClass} rounded-lg px-4 py-2 text-xs font-bold tracking-wide transition-all whitespace-nowrap shrink-0 shadow-sm`}
+              >
+                Book a Discovery Call
+              </Link>
+            ) : (
+              <Link to="/book" className={`${contactBtnClass} rounded-md px-4 py-2 text-xs uppercase tracking-wider font-semibold transition-all whitespace-nowrap shrink-0 shadow-sm`}>Book a Chat</Link>
+            )}
           </nav>
 
           {/* Mobile Menu Button */}
@@ -172,6 +199,9 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
            <Link onClick={() => setIsMenuOpen(false)} to="/glp-1" className="h-[52px] flex items-center px-6 text-lg font-serif text-forest hover:bg-quiet transition-colors">
              GLP-1
            </Link>
+           <Link onClick={() => setIsMenuOpen(false)} to="/corporate-wellness" className="h-[52px] flex items-center px-6 text-lg font-serif text-forest hover:bg-quiet transition-colors">
+             Corporate
+           </Link>
            <Link onClick={() => setIsMenuOpen(false)} to="/articles" className="h-[52px] flex items-center px-6 text-lg font-serif text-forest hover:bg-quiet transition-colors">
              Articles
            </Link>
@@ -185,9 +215,19 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
              Calculators &amp; Tools
            </Link>
            <div className="px-6 pt-4">
-             <Link onClick={() => setIsMenuOpen(false)} to="/book" className="block text-center bg-citron text-forest hover:brightness-95 border border-forest/20 rounded-md px-4 py-3 text-xs uppercase tracking-wider font-semibold transition-all shadow-sm">
-               Book a Chat
-             </Link>
+             {isCorporatePage ? (
+               <Link
+                 onClick={handleDiscoveryNavClick}
+                 to="/corporate-wellness#discovery-call"
+                 className="block text-center bg-[#C6E24A] text-[#18181B] hover:brightness-95 border border-[#18181B]/15 rounded-lg px-4 py-3 text-sm font-bold transition-all shadow-sm"
+               >
+                 Book a Discovery Call
+               </Link>
+             ) : (
+               <Link onClick={() => setIsMenuOpen(false)} to="/book" className="block text-center bg-citron text-forest hover:brightness-95 border border-forest/20 rounded-md px-4 py-3 text-xs uppercase tracking-wider font-semibold transition-all shadow-sm">
+                 Book a Chat
+               </Link>
+             )}
            </div>
          </div>
       </div>

@@ -2,8 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Calendar, ShieldCheck, BookOpen } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
+import { AppPreviewStrip } from '../components/AppPreviewStrip';
 import { ENABLE_SUMMER_MOMENTUM } from '../constants';
 import { useContent } from '../context/ContentContext';
+import { getAppScreens } from '../src/data/appScreens';
 
 interface PillarItem {
   index: string;
@@ -288,6 +290,18 @@ export const Glp1Hub: React.FC = () => {
             ))}
           </div>
         </div>
+      </section>
+
+      {/* Section C2: Inside the WRK App Visual Preview */}
+      <section className="py-12 md:py-14 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-b border-forest/10">
+        <AppPreviewStrip
+          eyebrow="INSIDE THE WRK APP"
+          title="Simple strength, protein, and habit tools in your pocket."
+          subtitle="No rigid macro spreadsheets or exhausting sessions. Just clear workouts, easy protein tracking, and everyday routine prompts."
+          items={getAppScreens(['strength-log', 'protein-nutrition-log', 'habits-macros'])}
+          columns={3}
+          variant="site"
+        />
       </section>
 
       {/* Section D: Choose Your GLP-1 Starting Point */}

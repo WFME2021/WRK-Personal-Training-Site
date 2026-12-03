@@ -52,6 +52,7 @@ const run = async () => {
     '/online',
     '/personal-training',
     '/online-coaching',
+    '/corporate-wellness',
     '/toolkit',
     '/glp1-toolkit',
     '/assessment',
@@ -162,6 +163,9 @@ const run = async () => {
         title = `${planMatch.title} | Programs | WRK Personal Training`;
         desc = planMatch.shortText;
       }
+    } else if (url === '/corporate-wellness') {
+      title = "WRK Corporate Health & Performance Program | New Zealand";
+      desc = "A personal trainer in every employee's pocket. Less sick leave, more energy. 12-week corporate wellness pilot delivered via the WRK Health App for teams of 15 to 300+ staff.";
     }
     
     let html = templateHtml.replace(

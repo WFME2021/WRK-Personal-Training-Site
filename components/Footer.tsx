@@ -60,6 +60,7 @@ export const Footer: React.FC = () => {
               <Link to="/articles" className="text-sm text-cream/80 hover:text-citron transition-colors">Articles</Link>
               <Link to="/for-referrers" className="text-sm text-cream/80 hover:text-citron transition-colors">For Referrers</Link>
               <Link to="/book" className="text-sm text-cream/80 hover:text-citron transition-colors">Book a Chat</Link>
+              <Link to="/corporate-wellness" className="text-sm text-cream/80 hover:text-citron transition-colors">Corporate</Link>
               <Link to="/about" className="text-sm text-cream/80 hover:text-citron transition-colors">About Hayden</Link>
               <Link to="/tools" className="text-sm text-cream/80 hover:text-citron transition-colors">Calculators &amp; Tools</Link>
             </div>

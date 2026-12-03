@@ -28,8 +28,8 @@ async function startServer() {
   app.get("/personal-trainer-christchurch", (req, res) => res.redirect(301, "/personal-training"));
   app.get("/online-personal-training-nz", (req, res) => res.redirect(301, "/online-coaching"));
   app.get("/personal-training-christchurch-philosophy", (req, res) => res.redirect(301, "/about"));
-  app.get("/corporate-wellness", (req, res) => res.redirect(301, "/"));
-  app.get("/workplace-wellness-program-nz", (req, res) => res.redirect(301, "/"));
+  app.get("/corporate", (req, res) => res.redirect(301, "/corporate-wellness"));
+  app.get("/workplace-wellness-program-nz", (req, res) => res.redirect(301, "/corporate-wellness"));
   app.get("/14-day-fat-loss-foundations", (req, res) => res.redirect(301, "/programs"));
   app.get("/couch-to-5km", (req, res) => res.redirect(301, "/programs"));
   app.get("/calorie-calculator", (req, res) => res.redirect(301, "/tools/tdee-calculator"));
@@ -1392,6 +1392,9 @@ Resource: 14-Day Fat Loss Foundations Guide (PDF Lead Magnet)`,
           title = `${planMatch.title} | Programs | WRK Personal Training`;
           desc = planMatch.shortText;
         }
+      } else if (pathOnly === '/corporate-wellness') {
+        title = "WRK Corporate Health & Performance Program | New Zealand";
+        desc = "A personal trainer in every employee's pocket. Less sick leave, more energy. 12-week corporate wellness pilot delivered via the WRK Health App for teams of 15 to 300+ staff.";
       }
       
       templateHtml = templateHtml.replace(

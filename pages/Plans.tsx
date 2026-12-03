@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
 import { PageHeroBanner } from '../components/PageHeroBanner';
+import { AppPreviewStrip } from '../components/AppPreviewStrip';
+import { getAppScreens } from '../src/data/appScreens';
 import {
   PLAN_GROUPS,
   SELF_GUIDED_PLANS,
@@ -117,6 +119,21 @@ export const Plans: React.FC = () => {
             </section>
           );
         })}
+
+        {/* Inside The WRK Training App Preview */}
+        <section
+          aria-label="Inside The WRK Training App"
+          className="pt-8 border-t border-forest/15"
+        >
+          <AppPreviewStrip
+            eyebrow="THE WRK TRAINING APP"
+            title="What you open after choosing a plan."
+            subtitle="Every self-guided package runs cleanly inside the WRK app with structured workouts, progress logging, and a 7-day example meal plan with swaps."
+            items={getAppScreens(['programme-library', 'strength-log', 'nutrition-plans'])}
+            columns={3}
+            variant="site"
+          />
+        </section>
 
         {/* Existing Live GLP-1 Toolkit Link + Single Coaching Line */}
         <section

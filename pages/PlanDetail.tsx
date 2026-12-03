@@ -13,6 +13,8 @@ import {
 } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
 import { PageHeroBanner } from '../components/PageHeroBanner';
+import { AppPreviewStrip } from '../components/AppPreviewStrip';
+import { getAppScreens } from '../src/data/appScreens';
 import { getPlanBySlug } from '../src/data/selfGuidedPlans';
 
 export const PlanDetail: React.FC = () => {
@@ -172,6 +174,15 @@ export const PlanDetail: React.FC = () => {
             </div>
           </div>
         </div>
+
+        <AppPreviewStrip
+          eyebrow="INSIDE THE WRK TRAINING APP"
+          title="What your sessions and meal guides look like"
+          items={getAppScreens(['strength-log', 'nutrition-plans'])}
+          columns={2}
+          variant="site"
+          className="mt-10 pt-8 border-t border-forest/10"
+        />
       </section>
 
       {/* 2. Qualification Box */}

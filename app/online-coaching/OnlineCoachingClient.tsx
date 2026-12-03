@@ -3,6 +3,8 @@
 import React, { useState } from 'react';
 import { trackEvent } from '../../utils/analytics';
 import { PageHeroBanner } from '../../components/PageHeroBanner';
+import { AppPreviewStrip } from '../../components/AppPreviewStrip';
+import { getAppScreens } from '../../src/data/appScreens';
 
 const FAQS = [
   {
@@ -173,7 +175,7 @@ export default function OnlineCoachingClient() {
       </section>
 
       {/* 4. COACHING DELIVERABLES */}
-      <section className="px-5 py-12 mx-auto max-w-4xl border-t border-forest/10">
+      <section className="px-5 py-12 mx-auto max-w-5xl border-t border-forest/10">
         <div className="text-center mb-10">
           <span className="text-xs font-semibold uppercase tracking-widest text-forest">What&apos;s Included</span>
           <h2 className="font-serif text-2xl tracking-tight text-forest sm:text-3xl mt-1">
@@ -183,6 +185,13 @@ export default function OnlineCoachingClient() {
             All the calm structure of working together in Addington, delivered cleanly through the WRK app.
           </p>
         </div>
+
+        <AppPreviewStrip
+          items={getAppScreens(['daily-hub', 'strength-log', 'habits-macros'])}
+          columns={3}
+          variant="site"
+          className="mb-8"
+        />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="p-5 bg-quiet rounded-xl border border-forest/15">

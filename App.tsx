@@ -29,6 +29,7 @@ import { SummerMomentum } from './pages/SummerMomentum';
 import { Plans } from './pages/Plans';
 import { PlanDetail } from './pages/PlanDetail';
 import { Glp1Hub } from './pages/Glp1Hub';
+import { Corporate } from './pages/Corporate';
 import { ENABLE_SUMMER_MOMENTUM, ENABLE_SELF_GUIDED_PLANS } from './constants';
 import { ContentProvider } from './context/ContentContext';
 import { ThemeProvider } from './context/ThemeContext';
@@ -102,6 +103,8 @@ console.log("App mounted, initialData length:", initialData?.blogs?.length);
             <Route path="/online" element={<OnlineCoaching />} />
             <Route path="/personal-training" element={<PersonalTraining />} />
             <Route path="/online-coaching" element={<OnlineCoaching />} />
+            <Route path="/corporate-wellness" element={<Corporate />} />
+            <Route path="/corporate" element={<Navigate to="/corporate-wellness" replace />} />
             
             <Route path="/personal-trainer-christchurch" element={<Navigate to="/services" replace />} />
             <Route path="/online-personal-training-nz" element={<Navigate to="/services" replace />} />

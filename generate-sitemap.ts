@@ -38,6 +38,7 @@ const generateSitemap = async () => {
       '/online',
       '/online-coaching',
       '/personal-training',
+      '/corporate-wellness',
       '/toolkit',
       '/glp1-toolkit',
       '/programs',
