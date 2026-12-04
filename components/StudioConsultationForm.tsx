@@ -231,7 +231,7 @@ export const StudioConsultationForm: React.FC<StudioConsultationFormProps> = ({ 
             </button>
 
             <p className="text-center text-[11px] text-forest/65 mt-3">
-              No pressure or hard sell—we'll just show you around and answer your questions.
+              No pressure or hard sell, we'll just show you around and answer your questions.
             </p>
           </form>
         )}

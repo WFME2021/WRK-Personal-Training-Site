@@ -2,10 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { SeoHead } from '../components/SeoHead';
 import { PageHeroBanner } from '../components/PageHeroBanner';
 import { CheckCircle2, ChevronDown, ChevronUp, Lock, MapPin, ArrowRight } from 'lucide-react';
-import { useSearchParams } from 'react-router-dom';
+import { useLocation, useSearchParams } from 'react-router-dom';
 import { trackEvent } from '../utils/analytics';
 
 export const Contact: React.FC = () => {
+  const { pathname } = useLocation();
+  const isBookRoute = pathname === '/book';
   const [searchParams] = useSearchParams();
   const initialPhase = searchParams.get('phase') || '';
   const initialPlan = searchParams.get('plan') || '';
@@ -69,8 +71,12 @@ export const Contact: React.FC = () => {
   const schema = {
     "@context": "https://schema.org",
     "@type": "ContactPage",
-    "name": "Book a Relaxed 15-Minute Chat | WRK Personal Training",
-    "url": "https://wrkpersonaltraining.co.nz/contact",
+    "name": isBookRoute
+      ? "Book Personal Training Intro Chat | WRK Personal Training"
+      : "Contact WRK Personal Training",
+    "url": isBookRoute
+      ? "https://wrkpersonaltraining.co.nz/book"
+      : "https://wrkpersonaltraining.co.nz/contact",
     "description": "Have a relaxed 15-minute chat with Hayden Richards at WRK Personal Training in Addington, Christchurch or online across New Zealand.",
     "mainEntity": {
       "@type": "HealthAndFitnessBusiness",
@@ -95,20 +101,43 @@ export const Contact: React.FC = () => {
 
   return (
     <div className="bg-cream text-forest min-h-screen font-sans selection:bg-forest selection:text-cream">
-      <SeoHead 
-        title="Book a Relaxed 15-Minute Chat | WRK Personal Training Christchurch"
-        description="Have a quick, zero-pressure 15-minute chat with Hayden about 1:1 studio coaching in Addington, online coaching, or where to start."
+      <SeoHead
+        title={
+          isBookRoute
+            ? "Book Personal Training Intro Chat | WRK Christchurch & Online"
+            : "Contact WRK Personal Training | Addington, Christchurch & Online"
+        }
+        description={
+          isBookRoute
+            ? "Book a free 15-minute intro chat with Hayden Richards in Addington, Christchurch or online across New Zealand. Zero sales pressure."
+            : "Contact Hayden Richards at WRK Personal Training in Addington, Christchurch or online across New Zealand. Personal replies within 24 to 48 hours."
+        }
         schema={schema}
       />
       
-      {/* 1. Masthead Header */}
+      {/* 1. Masthead Header (Strict 4 Elements) */}
       <PageHeroBanner
         imageSrc="/images/banner-coffee-chat.jpg"
         imageAlt="Warm relaxed coffee chat table inside a sunlit Christchurch setting"
         align="center"
-        eyebrow="ADDINGTON STUDIO & ONLINE · ZERO SALES PITCH"
-        title="Let's have a relaxed 15-minute chat."
-        subtitle="Think of this like grabbing a quick coffee—no sales pitch, no pressure, and no awkwardness. Tell me what you're working around, what you've tried before, and what you'd love to feel capable of doing, and I'll give you an honest steer on the smartest place to start."
+        eyebrow={isBookRoute ? "BOOK AN INTRO CHAT · ADDINGTON & ONLINE" : "ADDINGTON STUDIO & ONLINE COACHING"}
+        title={
+          isBookRoute
+            ? "Book Personal Training Intro Chat With Hayden."
+            : "Contact WRK Personal Training."
+        }
+        subtitle={
+          isBookRoute
+            ? "Have a relaxed 15-minute conversation about your goals, injuries, and best starting option."
+            : "Send Hayden a direct message about Addington studio sessions, online coaching, or where to start."
+        }
+        ctaLabel={isBookRoute ? "Book Your 15-Min Chat" : "Send a Direct Message"}
+        ctaHref="#contact-form"
+        microTrust={
+          isBookRoute
+            ? "Direct reply from Hayden within 24 to 48 hours. Zero sales pressure."
+            : "Strict confidentiality. Your details go straight to Hayden, nowhere else."
+        }
       />
 
       {/* 2. 2-Column Consultation Split */}
@@ -121,15 +150,18 @@ export const Contact: React.FC = () => {
               <span className="text-xs uppercase tracking-widest text-forest/75 font-semibold block mb-2">
                 WHAT TO EXPECT
               </span>
-              <h2 className="font-serif text-2xl text-forest leading-snug">
+              <h2 className="font-serif text-2xl text-forest leading-snug mb-3">
                 Just a normal conversation, straight to Hayden.
               </h2>
+              <p className="text-sm text-forest/85 leading-relaxed">
+                Think of this like grabbing a quick coffee. No sales pitch, no pressure, and no awkwardness. Tell me what you're working around, what you've tried before, and what you'd love to feel capable of doing, and I'll give you an honest steer on the smartest place to start.
+              </p>
             </div>
 
             <div className="space-y-6 text-sm text-forest/85">
               <div>
                 <span className="font-semibold text-forest block mb-1">
-                  Replies Within 24–48 Hours
+                  Replies Within 24 to 48 Hours
                 </span>
                 <p className="leading-relaxed">
                   I coach on the gym floor Monday to Friday from 6:00 AM to 2:00 PM (so I'm wrapped up in time for the 3:00 PM school pickup), and I read every message personally after sessions.
@@ -141,7 +173,7 @@ export const Contact: React.FC = () => {
                   You Don't Need to “Get Fit First”
                 </span>
                 <p className="leading-relaxed">
-                  Whether you haven't stepped into a gym in ten years, are looking after sore knees, or are using a GLP-1 medication and want to hang onto your muscle—we start right where you are today.
+                  Whether you haven't stepped into a gym in ten years, are looking after sore knees, or are using a GLP-1 medication and want to hang onto your muscle, we start right where you are today.
                 </p>
               </div>
 
@@ -157,7 +189,7 @@ export const Contact: React.FC = () => {
 
             <div className="border-t border-forest/15 pt-6 flex items-center gap-3 text-xs text-forest/75">
               <Lock size={15} className="text-forest shrink-0" />
-              <span>Private &amp; personal—your details go straight to Hayden and nowhere else.</span>
+              <span>Strict confidentiality. Your details go straight to Hayden and nowhere else.</span>
             </div>
 
             {/* Facility location card */}
@@ -179,7 +211,7 @@ export const Contact: React.FC = () => {
           </div>
 
           {/* Right Column: The Consultation Form (7 cols) */}
-          <div className="lg:col-span-7 bg-quiet rounded-3xl p-8 sm:p-12 border border-forest/15 shadow-sm">
+          <div id="contact-form" className="lg:col-span-7 bg-quiet rounded-3xl p-8 sm:p-12 border border-forest/15 shadow-sm scroll-mt-24">
             <div className="mb-8">
               <h3 className="font-serif text-2xl text-forest mb-2 font-bold tracking-tight">
                 Tell Me Briefly Where You're At
@@ -195,10 +227,10 @@ export const Contact: React.FC = () => {
                   <CheckCircle2 size={32} />
                 </div>
                 <h3 className="font-serif text-2xl text-forest font-bold">
-                  Message Sent — Thanks!
+                  Message Sent - Thanks!
                 </h3>
                 <p className="text-sm text-forest/80 max-w-md mx-auto leading-relaxed">
-                  Got it, thank you. I'll look over your notes after my sessions and reply to your email within 24–48 hours so we can find a time for a quick chat.
+                  Got it, thank you. I'll look over your notes after my sessions and reply to your email within 24 to 48 hours so we can find a time for a quick chat.
                 </p>
               </div>
             ) : (
@@ -316,7 +348,7 @@ export const Contact: React.FC = () => {
                 </button>
 
                 <p className="text-[11px] text-forest/65 text-center mt-4 block">
-                  No mailing list spam and zero obligation—just a direct reply from Hayden.
+                  No mailing list spam and zero obligation, just a direct reply from Hayden.
                 </p>
 
               </form>

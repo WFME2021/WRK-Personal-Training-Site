@@ -33,7 +33,7 @@ const testimonials: TestimonialItem[] = [
   {
     tag: 'Boutique Setting & Coaching',
     quote:
-      '"I’ve been training with Hayden for years and he continually brings ingenuity to our sessions, making each one unique and purposeful. The facility has an exclusive, welcoming feel—clean, modern, full of natural light, and parking is effortless."',
+      '"I’ve been training with Hayden for years and he continually brings ingenuity to our sessions, making each one unique and purposeful. The facility has an exclusive, welcoming feel: clean, modern, full of natural light, and parking is effortless."',
     name: 'Susannah Kenton',
     role: 'Long-Term Coaching Client',
   },
@@ -55,7 +55,7 @@ export const Testimonials: React.FC<{ className?: string; contextBridge?: string
             What Real Coaching Support Feels Like.
           </h2>
           <p className="text-forest/80 max-w-2xl text-base leading-relaxed">
-            In their own words—from Christchurch clients who have trained with Hayden for years in a calm, supportive space.
+            In their own words, from Christchurch clients who have trained with Hayden for years in a calm, supportive space.
           </p>
           {contextBridge && (
             <p className="mt-4 p-4 rounded-xl bg-quiet border border-forest/15 text-forest text-sm md:text-base leading-relaxed">

@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 
 interface PageHeroBannerProps {
   imageSrc: string;
@@ -8,6 +10,12 @@ interface PageHeroBannerProps {
   eyebrow?: React.ReactNode;
   title: React.ReactNode;
   subtitle?: React.ReactNode;
+  ctaLabel?: string;
+  ctaTo?: string;
+  ctaHref?: string;
+  ctaExternal?: boolean;
+  ctaOnClick?: () => void;
+  microTrust?: React.ReactNode;
   align?: 'left' | 'center';
   compact?: boolean;
   maxWidthClass?: string;
@@ -24,6 +32,12 @@ export const PageHeroBanner: React.FC<PageHeroBannerProps> = ({
   eyebrow,
   title,
   subtitle,
+  ctaLabel,
+  ctaTo,
+  ctaHref,
+  ctaExternal = false,
+  ctaOnClick,
+  microTrust,
   align = 'left',
   compact = false,
   maxWidthClass = 'max-w-6xl',
@@ -50,7 +64,7 @@ export const PageHeroBanner: React.FC<PageHeroBannerProps> = ({
   const isCentered = align === 'center' && !rightSlot;
 
   const heightAndPaddingClass = compact
-    ? 'min-h-[240px] md:min-h-[300px] pt-20 pb-10 md:pt-28 md:pb-12'
+    ? 'min-h-[300px] md:min-h-[360px] pt-24 pb-12 md:pt-28 md:pb-14'
     : 'min-h-[380px] md:min-h-[460px] pt-24 pb-12 md:pt-32 md:pb-16';
 
   const scrimClass = isCentered
@@ -60,6 +74,46 @@ export const PageHeroBanner: React.FC<PageHeroBannerProps> = ({
   const textWrapClass =
     contentMaxWidthClass ||
     (isCentered ? 'max-w-3xl mx-auto text-center' : 'max-w-2xl text-left');
+
+  const ctaButtonClass =
+    'w-full sm:w-auto inline-flex items-center justify-center bg-[#C6E24A] text-[#18181B] hover:brightness-95 border border-[#18181B]/15 px-7 py-3.5 rounded-lg text-sm font-bold tracking-tight transition-all shadow-lg whitespace-nowrap cursor-pointer';
+
+  const renderPrimaryAction = () => {
+    if (!ctaLabel && !microTrust) return null;
+
+    return (
+      <div className={`mt-6 ${isCentered ? 'flex flex-col items-center' : 'flex flex-col items-start'}`}>
+        {ctaLabel && ctaTo && (
+          <Link to={ctaTo} target="_self" className={ctaButtonClass}>
+            <span>{ctaLabel}</span>
+            <ArrowRight className="w-4 h-4 ml-2 shrink-0" />
+          </Link>
+        )}
+        {ctaLabel && !ctaTo && ctaHref && (
+          <a
+            href={ctaHref}
+            target={ctaExternal ? '_blank' : undefined}
+            rel={ctaExternal ? 'noopener noreferrer' : undefined}
+            className={ctaButtonClass}
+          >
+            <span>{ctaLabel}</span>
+            <ArrowRight className="w-4 h-4 ml-2 shrink-0" />
+          </a>
+        )}
+        {ctaLabel && !ctaTo && !ctaHref && ctaOnClick && (
+          <button type="button" onClick={ctaOnClick} className={ctaButtonClass}>
+            <span>{ctaLabel}</span>
+            <ArrowRight className="w-4 h-4 ml-2 shrink-0" />
+          </button>
+        )}
+        {microTrust && (
+          <p className="text-xs text-cream/85 mt-3 leading-snug">
+            {microTrust}
+          </p>
+        )}
+      </div>
+    );
+  };
 
   return (
     <section
@@ -84,7 +138,7 @@ export const PageHeroBanner: React.FC<PageHeroBannerProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-7 text-left">
               {eyebrow && (
-                <div className="text-cream/85 text-[11px] sm:text-xs font-semibold tracking-wider sm:tracking-[0.18em] uppercase leading-snug mb-3">
+                <div className="text-[#C6E24A] text-[11px] sm:text-xs font-semibold tracking-wider sm:tracking-[0.18em] uppercase leading-snug mb-3">
                   {eyebrow}
                 </div>
               )}
@@ -92,10 +146,11 @@ export const PageHeroBanner: React.FC<PageHeroBannerProps> = ({
                 {title}
               </h1>
               {subtitle && (
-                <div className="text-cream/90 text-sm sm:text-lg leading-relaxed max-w-2xl">
+                <p className="text-cream/90 text-sm sm:text-lg leading-relaxed max-w-xl">
                   {subtitle}
-                </div>
+                </p>
               )}
+              {renderPrimaryAction()}
               {children}
             </div>
             <div className="lg:col-span-5">{rightSlot}</div>
@@ -103,7 +158,7 @@ export const PageHeroBanner: React.FC<PageHeroBannerProps> = ({
         ) : (
           <div className={textWrapClass}>
             {eyebrow && (
-              <div className="text-cream/85 text-[11px] sm:text-xs font-semibold tracking-wider sm:tracking-[0.18em] uppercase leading-snug mb-3">
+              <div className="text-[#C6E24A] text-[11px] sm:text-xs font-semibold tracking-wider sm:tracking-[0.18em] uppercase leading-snug mb-3">
                 {eyebrow}
               </div>
             )}
@@ -111,14 +166,15 @@ export const PageHeroBanner: React.FC<PageHeroBannerProps> = ({
               {title}
             </h1>
             {subtitle && (
-              <div
+              <p
                 className={`text-cream/90 text-sm sm:text-lg leading-relaxed ${
-                  isCentered ? 'max-w-2xl mx-auto' : 'max-w-2xl'
+                  isCentered ? 'max-w-xl mx-auto' : 'max-w-xl'
                 }`}
               >
                 {subtitle}
-              </div>
+              </p>
             )}
+            {renderPrimaryAction()}
             {children}
           </div>
         )}

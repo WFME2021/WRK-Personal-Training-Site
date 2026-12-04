@@ -115,35 +115,20 @@ export const Assessment: React.FC = () => {
     return (
       <div className="bg-canvas min-h-screen font-sans selection:bg-spruce-800 selection:text-sand-50">
         <SeoHead 
-          title="GLP-1 Fitness Assessment | WRK Personal Training"
-          description="Take our free GLP-1 Fitness Assessment to evaluate your current routine, identify muscle loss risks, and receive a customised 12-week training recommendation."
+          title="GLP-1 Fitness Assessment | Free 2-Minute Check | WRK"
+          description="Take our free GLP-1 Fitness Assessment to evaluate your current lifting, protein, and recovery habits in 2 minutes."
         />
         <PageHeroBanner
           imageSrc="/images/banner-tools.jpg"
           imageAlt="Kettlebells, carafe of water, and training journal in a sunlit studio"
           align="center"
-          eyebrow="OBJECTIVE EVALUATION · 2-MINUTE DIAGNOSTIC"
-          title="The GLP-1 Fitness Assessment."
-          subtitle="Check your lifting habits, daily protein, and recovery to see exactly what you need to change to protect your muscle."
-        >
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-xs text-cream/85 font-medium">
-            <span className="flex items-center gap-1.5">⏱ Takes ~2 minutes</span>
-            <span>•</span>
-            <span className="flex items-center gap-1.5">🎯 100% Free &amp; Personalised</span>
-            <span>•</span>
-            <span className="flex items-center gap-1.5">🔒 No spam guarantee</span>
-          </div>
-
-          <div className="mt-7">
-            <button
-              onClick={() => setStep(1)}
-              className="bg-citron text-forest hover:brightness-95 border border-forest/20 w-full sm:w-auto px-8 py-4 rounded-md text-xs uppercase tracking-widest font-semibold transition-all shadow-lg inline-flex items-center justify-center group cursor-pointer"
-            >
-              Start Assessment
-              <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </button>
-          </div>
-        </PageHeroBanner>
+          eyebrow="OBJECTIVE EVALUATION · 2-MINUTE CHECK"
+          title="Free GLP-1 Fitness Assessment."
+          subtitle="Check your lifting, daily protein, and recovery habits to see how to protect your muscle."
+          ctaLabel="Start the Assessment"
+          ctaOnClick={() => setStep(1)}
+          microTrust="Free 2-minute check · No spam guarantee · Personalised 7-day plan"
+        />
 
         <div className="py-10 px-4 sm:px-6 flex justify-center">
           <div className="w-full max-w-2xl bg-white rounded-3xl p-6 sm:p-10 border border-charcoal/10 shadow-sm text-center space-y-5">
@@ -151,8 +136,13 @@ export const Assessment: React.FC = () => {
               What you'll get in two minutes
             </h2>
             <p className="text-sm sm:text-base text-charcoal/80 leading-relaxed max-w-lg mx-auto">
-              Answer a handful of straight-talking questions about how you currently move, lift, eat protein, and recover—and get an immediate Muscle Defence score plus a practical 7-day focus plan.
+              Answer a handful of straight-talking questions about how you currently move, lift, eat protein, and recover, and get an immediate Muscle Defence score plus a practical 7-day focus plan.
             </p>
+            <div className="flex flex-wrap items-center justify-center gap-3 text-xs text-charcoal/80 font-medium pt-1">
+              <span className="bg-sand-50 border border-charcoal/10 px-3 py-1.5 rounded-lg">⏱ Takes ~2 minutes</span>
+              <span className="bg-sand-50 border border-charcoal/10 px-3 py-1.5 rounded-lg">🎯 100% Free &amp; Personalised</span>
+              <span className="bg-sand-50 border border-charcoal/10 px-3 py-1.5 rounded-lg">🔒 No spam guarantee</span>
+            </div>
             <p className="text-[11px] text-charcoal/60 text-center max-w-md mx-auto leading-relaxed pt-4 border-t border-charcoal/10">
               This assessment provides evidence-informed fitness education. It is not medical advice, diagnosis, or prescription and works alongside guidance from your prescribing clinician.
             </p>
@@ -427,10 +417,10 @@ export const Assessment: React.FC = () => {
               SELECTIVE INTAKE · STRICT CAPACITY LIMITS
             </span>
             <h2 className="font-serif text-2xl sm:text-3xl font-bold text-sand-50 tracking-tight mb-3">
-              Apply for a 1-on-1 Clinical Triage with Hayden
+              Apply for a 1-on-1 Coaching Review with Hayden
             </h2>
             <p className="text-sand-100/90 text-sm max-w-2xl mx-auto mb-6 leading-relaxed">
-              Due to our semi-private studio format and direct condition-aware oversight, in-person Addington coaching and 1-on-1 remote guidance are strictly capped. We review completed assessments once daily. If an opening aligns with your goals, Hayden will reach out directly via text/email within 24 hours to coordinate a brief, unhurried 10-minute discovery conversation.
+              Due to our calm Addington studio format and direct coaching oversight, in-person coaching and 1-on-1 remote guidance are strictly capped. We review completed assessments once daily. If an opening aligns with your goals, Hayden will reach out directly via text/email within 24 hours to coordinate a brief, unhurried 10-minute discovery conversation.
             </p>
 
             {!triageSubmitted ? (

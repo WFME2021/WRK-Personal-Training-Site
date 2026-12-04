@@ -108,7 +108,7 @@ function buildBlueprint(answers: QualifierAnswers): BlueprintResult {
   if (priority === 'running') {
     weeklyRhythm =
       consistency === 'fresh'
-        ? `3 balanced sessions/week ${venuePhrase}—two brisk walk-run builds plus one joint-friendly full-body strength session.`
+        ? `3 balanced sessions/week ${venuePhrase}: two brisk walk-run builds plus one joint-friendly full-body strength session.`
         : `3–4 structured sessions/week ${venuePhrase} combining progressive aerobic runs with two focused strength sessions.`;
   } else if (priority === 'glp1') {
     weeklyRhythm =
@@ -434,7 +434,7 @@ export const FindYourFit: React.FC<FindYourFitProps> = ({ context = 'home' }) =>
                   Explore 1:1 Coaching &amp; Book a Free 15-Min Chat →
                 </Link>
                 <Link
-                  to={context === 'programs' ? '/studio' : '/coaching'}
+                  to={context === 'programs' ? '/personal-training' : '/coaching'}
                   className="w-full sm:w-auto inline-flex items-center justify-center bg-cream hover:bg-forest hover:text-cream text-forest border border-forest/25 px-5 py-3.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors"
                 >
                   {context === 'programs'
@@ -452,7 +452,7 @@ export const FindYourFit: React.FC<FindYourFitProps> = ({ context = 'home' }) =>
                       to="/summer-momentum"
                       className="w-full sm:w-auto inline-flex items-center justify-center bg-citron text-forest hover:brightness-95 border border-forest/25 px-6 py-3.5 rounded-xl text-sm font-semibold tracking-tight transition-all shadow-sm"
                     >
-                      Explore Summer Momentum (30 Nov – 8 Jan · $149 NZD) →
+                      Explore Summer Momentum (30 Nov - 8 Jan · $149 NZD) →
                     </Link>
                     <Link
                       to="/assessment"
@@ -470,7 +470,7 @@ export const FindYourFit: React.FC<FindYourFitProps> = ({ context = 'home' }) =>
                       Take the 2-Min GLP-1 Muscle &amp; Protein Score →
                     </Link>
                     <Link
-                      to="/glp1-toolkit"
+                      to="/toolkit"
                       className="w-full sm:w-auto inline-flex items-center justify-center bg-cream hover:bg-forest hover:text-cream text-forest border border-forest/25 px-5 py-3.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors"
                     >
                       Explore the $29 GLP-1 App Toolkit →

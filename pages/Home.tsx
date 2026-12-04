@@ -63,7 +63,7 @@ export const Home: React.FC = () => {
   const faqData = [
     {
       question: "Do I need to get fit first before starting?",
-      answer: "No—that is literally what coaching is for. Most people who walk into our Addington space haven't touched a dumbbell in years, or are coming back after an injury or busy season of life. We start right where you are today and build consistently from there."
+      answer: "No, that is literally what coaching is for. Most people who walk into our Addington space haven't touched a dumbbell in years, or are coming back after an injury or busy season of life. We start right where you are today and build consistently from there."
     },
     {
       question: "How many sessions a week do I actually need?",
@@ -71,31 +71,31 @@ export const Home: React.FC = () => {
     },
     {
       question: "What is the difference between 1:1 Studio, 1:1 Online, and Self-Guided plans?",
-      answer: "In 1:1 Studio Coaching, you train face-to-face with me in our quiet Addington space (Mon–Fri, 6:00 AM – 2:00 PM). 1:1 Online Coaching gives you a plan built for your gym or living room with regular check-ins via the WRK app. Self-Guided Plans let you follow structured 3- to 4-day/week programmes at your own pace in the app."
+      answer: "In 1:1 Studio Coaching, you train face-to-face with me in our quiet Addington space (Mon-Fri, 6:00 AM - 2:00 PM). 1:1 Online Coaching gives you a plan built for your gym or living room with regular check-ins via the WRK app. Self-Guided Plans let you follow structured 3- to 4-day/week programmes at your own pace in the app."
     },
     {
       question: "How does strength training help if I'm on a GLP-1 medication?",
-      answer: "When weight drops quickly, your body doesn't automatically know to only burn fat—it can also break down muscle you want to keep for energy, joints, and posture. Lifting weights 2 to 4 times a week alongside simple protein habits tells your body to hang onto that muscle while working calmly alongside your doctor's care."
+      answer: "When weight drops quickly, your body doesn't automatically know to only burn fat, as it can also break down muscle you want to keep for energy, joints, and posture. Lifting weights 2 to 4 times a week alongside simple protein habits tells your body to hang onto that muscle while working calmly alongside your doctor's care."
     },
     {
       question: "How much protein should I aim for when my appetite is low?",
-      answer: "As a rough rule of thumb, aiming for around 1.2 to 1.6 grams of protein per kilogram of target body weight across the day works well for most adults. On low-appetite days, we keep it simple—small, easy-to-digest protein anchors at each meal rather than forcing huge plates of food."
+      answer: "As a rough rule of thumb, aiming for around 1.2 to 1.6 grams of protein per kilogram of target body weight across the day works well for most adults. On low-appetite days, we keep it simple with small, easy-to-digest protein anchors at each meal rather than forcing huge plates of food."
     },
     {
       question: "Is WRK a medical clinic or dietitian service?",
-      answer: "Not at all. I'm a personal trainer with 20+ years on the gym floor—I help with strength training, everyday movement, and practical eating habits. All medical care, prescribing, and clinical nutrition decisions always stay with your doctor or qualified healthcare provider."
+      answer: "Not at all. I'm a personal trainer with 20+ years on the gym floor. I help with strength training, everyday movement, and practical eating habits. All medical care, prescribing, and clinical nutrition decisions always stay with your doctor or qualified healthcare provider."
     }
   ];
 
   return (
     <div className="bg-cream text-forest min-h-screen font-sans selection:bg-forest selection:text-cream">
       <SeoHead
-        title="WRK Personal Training | Addington Studio & Online Coaching"
-        description="Warm, practical personal training in Addington, Christchurch and online across New Zealand. Build strength, energy, and confidence for real life—no fitness-bro ego."
+        title="WRK Personal Training | Addington Christchurch & Online Coaching"
+        description="Calm, joint-friendly personal training in Addington, Christchurch and online across NZ. Build strength, energy, and lasting confidence without crowded gyms or burnout."
       />
 
-      {/* 1. Full-Bleed Hero Section */}
-      <section className="relative bg-forest min-h-[78vh] md:min-h-[88vh] flex items-center overflow-hidden pt-20 md:pt-28">
+      {/* 1. Full-Bleed Hero Section (4 strict elements, uncluttered above the fold) */}
+      <section className="relative bg-forest min-h-[72vh] md:min-h-[82vh] flex items-center overflow-hidden pt-24 pb-12 md:pt-28 md:pb-16">
         <img 
           src="https://i.postimg.cc/XvwrPd0X/Google-Cover-Photo-(1).png" 
           alt="WRK Personal Training coaching space in Addington, Christchurch"
@@ -104,37 +104,53 @@ export const Home: React.FC = () => {
         />
         <div className="absolute inset-0 bg-gradient-to-r from-forest-deep/95 via-forest/85 to-forest/50 z-10" />
 
-        <div className="relative z-20 max-w-3xl px-4 sm:px-6 md:px-12 py-8 md:py-20 text-left">
-          <p className="text-cream/85 text-[11px] sm:text-xs font-semibold tracking-wider sm:tracking-[0.18em] uppercase leading-snug mb-3">
-            WRK PERSONAL TRAINING · ADDINGTON, CHRISTCHURCH &amp; ONLINE
+        <div className="relative z-20 max-w-3xl px-4 sm:px-6 md:px-12 py-8 md:py-16 text-left">
+          <p className="text-[#C6E24A] text-[11px] sm:text-xs font-semibold tracking-wider sm:tracking-[0.18em] uppercase leading-snug mb-3">
+            ADDINGTON, CHRISTCHURCH &amp; ONLINE
           </p>
 
-          <h1 className="text-cream font-serif text-3xl sm:text-5xl md:text-[3.35rem] tracking-tight mb-4 md:mb-6 leading-[1.12] text-balance">
-            Strength, energy, and confidence for real life—explained simply and built to last.
+          <h1 className="text-cream font-serif text-3xl sm:text-5xl md:text-[3.35rem] tracking-tight mb-4 leading-[1.12] text-balance">
+            Personal Training in Christchurch Built for Real Life.
           </h1>
 
-          <p className="text-cream/90 text-sm sm:text-lg mb-6 md:mb-8 max-w-2xl leading-relaxed">
-            No fitness-bro ego, no punishing workouts, and no confusing jargon. Just 20+ years of practical coaching to help you feel strong, capable, and at home in your body—whether we train 1:1 in Addington, online, or through the WRK app.
+          <p className="text-cream/90 text-sm sm:text-lg mb-6 max-w-xl leading-relaxed">
+            Practical strength, nutrition, and habit coaching with zero gym ego, in Addington or online.
           </p>
 
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 mb-3">
-            <a
-              href="#find-your-fit"
-              onClick={scrollToFindYourFit}
-              className="w-full sm:w-auto inline-flex items-center justify-center bg-citron text-forest hover:brightness-95 border border-forest/20 px-6 py-3.5 text-sm font-semibold tracking-tight rounded-md text-center transition-all shadow-lg whitespace-nowrap"
-            >
-              Find Your Best Fit ↓
-            </a>
+          <a
+            href="#find-your-fit"
+            onClick={scrollToFindYourFit}
+            className="w-full sm:w-auto inline-flex items-center justify-center bg-[#C6E24A] text-[#18181B] hover:brightness-95 border border-[#18181B]/15 px-7 py-3.5 text-sm font-bold tracking-tight rounded-lg text-center transition-all shadow-lg whitespace-nowrap"
+          >
+            Find Your Best Fit
+            <ArrowRight className="w-4 h-4 ml-2 shrink-0" />
+          </a>
+
+          <p className="text-xs text-cream/85 mt-3">
+            20+ years coaching adults across NZ and Christchurch.
+          </p>
+        </div>
+      </section>
+
+      {/* Section 2: Relocated Hero Ethos, Studio Hours & Direct Chat Option */}
+      <section aria-label="Coaching approach and hours" className="bg-quiet border-b border-forest/10 py-8 md:py-10 px-4 md:px-8">
+        <div className="max-w-6xl mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="max-w-3xl space-y-2">
+            <p className="text-xs uppercase tracking-[0.18em] font-semibold text-forest/75">
+              THE RIGHT WORK, DONE WELL
+            </p>
+            <p className="text-sm sm:text-base text-forest/90 leading-relaxed">
+              No fitness-bro ego, no punishing workouts, and no confusing jargon. Just practical coaching to help you feel strong, capable, and at home in your body, whether we train 1:1 in Addington (Mon-Fri, 6:00 AM - 2:00 PM), online across New Zealand, or through the WRK app.
+            </p>
+          </div>
+          <div className="shrink-0">
             <Link
               to="/book"
-              className="w-full sm:w-auto inline-flex items-center justify-center bg-forest-deep/65 hover:bg-forest-deep/85 text-cream border border-cream/35 px-6 py-3.5 text-sm font-semibold tracking-tight rounded-md text-center transition-colors backdrop-blur-sm whitespace-nowrap"
+              className="w-full sm:w-auto inline-flex items-center justify-center bg-cream hover:bg-forest hover:text-cream text-forest border border-forest/25 px-5 py-3 text-xs sm:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap"
             >
               Grab a Free 15-Min Chat →
             </Link>
           </div>
-          <p className="text-xs text-cream/80 mt-3">
-            Coaching Mon–Fri (6:00 AM – 2:00 PM) in Addington · Online support across New Zealand.
-          </p>
         </div>
       </section>
 
@@ -151,7 +167,7 @@ export const Home: React.FC = () => {
                   Summer Momentum (30 Nov – 8 Jan)
                 </h2>
                 <p className="text-sm sm:text-base text-forest/85 leading-relaxed">
-                  Anxious about Christmas lunches, summer BBQs, and six weeks off routine while on a GLP-1? This isn't about chasing gains—it's a sustainable movement plan and practical coping guide so you enjoy the holidays without feeling like you're going backwards.
+                  Anxious about Christmas lunches, summer BBQs, and six weeks off routine while on a GLP-1? This isn't about chasing gains; it's a sustainable movement plan and practical coping guide so you enjoy the holidays without feeling like you're going backwards.
                 </p>
               </div>
 
@@ -177,7 +193,7 @@ export const Home: React.FC = () => {
       )}
 
       {/* Find Your Fit Interactive Qualifier (Below Hero & Summer Momentum Card) */}
-      <section aria-label="Find Your Fit Interactive Qualifier" className="bg-cream pt-4 pb-16 px-4 md:px-8">
+      <section aria-label="Find Your Fit Interactive Qualifier" className="bg-cream pt-10 pb-16 px-4 md:px-8">
         <div className="max-w-4xl mx-auto mb-6 text-center">
           <span className="text-xs uppercase tracking-[0.2em] font-semibold text-forest/75 block mb-2">
             NOT SURE WHICH PATHWAY FITS?
@@ -186,7 +202,7 @@ export const Home: React.FC = () => {
             Find Your WRK Starting Point in 30 Seconds
           </h2>
           <p className="text-sm sm:text-base text-forest/80 mt-2 max-w-2xl mx-auto">
-            Answer four quick questions and I'll point you straight to a sensible weekly rhythm—whether that's training together in Addington, working online, or trying the WRK app.
+            Answer four quick questions and I'll point you straight to a sensible weekly rhythm, whether that's training together in Addington, working online, or trying the WRK app.
           </p>
         </div>
         <FindYourFit context="home" />
@@ -214,7 +230,7 @@ export const Home: React.FC = () => {
                   “I want to protect my muscle and energy while on a GLP-1.”
                 </h3>
                 <p className="text-sm sm:text-base text-forest/85 leading-relaxed">
-                  When weight comes off quickly, your body doesn't just lose fat—it can dip into your muscle too. Together, we use sensible resistance training and simple protein habits to send a clear signal to your body: keep the muscle, lose the rest—working calmly alongside your doctor's care.
+                  When weight comes off quickly, your body doesn't just lose fat; it can dip into your muscle too. Together, we use sensible resistance training and simple protein habits to send a clear signal to your body: keep the muscle, lose the rest, working calmly alongside your doctor's care.
                 </p>
               </div>
               <div className="pt-5 mt-6 border-t border-forest/10">
@@ -292,7 +308,7 @@ export const Home: React.FC = () => {
                 Built for Real Schedules
               </h3>
               <p className="text-sm sm:text-base text-cream/85 leading-relaxed">
-                Sensible 3- to 4-session/week rhythms designed to fit around work, school runs, and actual energy levels—not take over your life.
+                Sensible 3- to 4-session/week rhythms designed to fit around work, school runs, and actual energy levels, not take over your life.
               </p>
             </div>
 
@@ -301,7 +317,7 @@ export const Home: React.FC = () => {
                 Plain English, No Medical Claims
               </h3>
               <p className="text-sm sm:text-base text-cream/85 leading-relaxed">
-                Practical personal training and everyday food habits explained clearly—no crash diets, fake countdowns, or stepping outside our lane.
+                Practical personal training and everyday food habits explained clearly, with no crash diets, fake countdowns, or stepping outside our lane.
               </p>
             </div>
 
@@ -340,7 +356,7 @@ export const Home: React.FC = () => {
                 The right work, done well.
               </h2>
               <p className="text-forest/80 text-base mt-2 max-w-xl leading-relaxed">
-                You don't need a sports science degree to get stronger. Here is what actually moves the needle—and why it feels so much better than starting a 6-week punishment boot camp.
+                You don't need a sports science degree to get stronger. Here is what actually moves the needle, and why it feels so much better than starting a 6-week punishment boot camp.
               </p>
             </div>
 
@@ -350,7 +366,7 @@ export const Home: React.FC = () => {
                   01 · STRENGTH THAT STICKS AROUND
                 </span>
                 <p className="text-sm md:text-base text-forest/85 leading-relaxed">
-                  Think of strength training like telling your body what it still needs. Challenging your muscles sensibly a few times a week keeps your strength, posture, and daily engine humming—especially as we get older or when weight is dropping.
+                  Think of strength training like telling your body what it still needs. Challenging your muscles sensibly a few times a week keeps your strength, posture, and daily engine humming, especially as we get older or when weight is dropping.
                 </p>
               </div>
 
@@ -359,7 +375,7 @@ export const Home: React.FC = () => {
                   02 · RECOVERY IS PART OF THE PLAN
                 </span>
                 <p className="text-sm md:text-base text-forest/85 leading-relaxed">
-                  You don't get stronger during the workout—you get stronger when you recover from it. We pace sessions around how you're actually sleeping and feeling that week so your knees, hips, and lower back feel supported, not worn down.
+                  You don't get stronger during the workout; you get stronger when you recover from it. We pace sessions around how you're actually sleeping and feeling that week so your knees, hips, and lower back feel supported, not worn down.
                 </p>
               </div>
 
@@ -368,7 +384,7 @@ export const Home: React.FC = () => {
                   03 · SIMPLE FOOD ANCHORS YOU CAN LIVE WITH
                 </span>
                 <p className="text-sm md:text-base text-forest/85 leading-relaxed">
-                  Forget complicated spreadsheets. We build meals around a palm-sized bit of protein, decent fibre, and water—practical habits you can stick to on a busy Tuesday or at a weekend BBQ.
+                  Forget complicated spreadsheets. We build meals around a palm-sized bit of protein, decent fibre, and water, practical habits you can stick to on a busy Tuesday or at a weekend BBQ.
                 </p>
               </div>
             </div>
@@ -398,7 +414,7 @@ export const Home: React.FC = () => {
               Hi, I'm Hayden. Let's keep this simple.
             </h2>
             <p className="text-forest/85 text-base md:text-lg leading-relaxed">
-              I've spent more than 20 years on the gym floor, and if there's one thing I've learned, it's that people rarely struggle because they lack effort—they struggle when someone hands them a generic plan designed for a full-time competitive athlete rather than a real person juggling work, family, and recovery. Between coaching in Addington (6 AM to 2 PM so I make the 3 PM school pickup) and weekends out in the Christchurch hills or kicking a ball in the park with my kids, I know what real schedules look like. My job is to take the science of getting stronger and translate it into something practical you can actually stick with three or four times a week.
+              I've spent more than 20 years on the gym floor, and if there's one thing I've learned, it's that people rarely struggle because they lack effort. They struggle when someone hands them a generic plan designed for a full-time competitive athlete rather than a real person juggling work, family, and recovery. Between coaching in Addington (6 AM to 2 PM so I make the 3 PM school pickup) and weekends out in the Christchurch hills or kicking a ball in the park with my kids, I know what real schedules look like. My job is to take the science of getting stronger and translate it into something practical you can actually stick with three or four times a week.
             </p>
             <div className="pt-2 flex flex-wrap items-center gap-6">
               <Link
@@ -419,7 +435,7 @@ export const Home: React.FC = () => {
       </section>
 
       {/* Testimonials */}
-      <Testimonials contextBridge="Over 20 years in Christchurch, the best feedback has never been about scale obsession—it's hearing someone say they carried the shopping upstairs easily, walked the Port Hills without sore knees, or finally stopped dreading exercise." />
+      <Testimonials contextBridge="Over 20 years in Christchurch, the best feedback has never been about scale obsession. It's hearing someone say they carried the shopping upstairs easily, walked the Port Hills without sore knees, or finally stopped dreading exercise." />
 
       {/* 6. FAQ Accordion */}
       <section className="py-16 md:py-20 bg-quiet px-4 md:px-8 border-t border-forest/10">

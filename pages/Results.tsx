@@ -32,7 +32,7 @@ export const Results: React.FC = () => {
     <>
       <SeoHead 
         title="Your Muscular Preservation Report | WRK"
-        description="Your diagnostic screening results and actionable movement guide for medical weight loss."
+        description="Your assessment results and actionable movement guide for muscle preservation during weight loss."
       />
       
       <div className="flex flex-col w-full min-h-screen bg-cream text-forest pb-12 relative">
@@ -42,8 +42,11 @@ export const Results: React.FC = () => {
           align="center"
           compact
           eyebrow="MUSCULAR PRESERVATION REPORT"
-          title="Diagnostic Complete"
-          subtitle={`Thank you, ${name}. Here is your customised Muscular Preservation Risk Score and protocol.`}
+          title="Assessment Complete"
+          subtitle={`Thank you, ${name}. Here is your customised Muscular Preservation guide.`}
+          ctaLabel="Explore Coaching Options"
+          ctaTo="/coaching"
+          microTrust="General exercise guidance only. Consult your doctor for medical advice."
         />
 
         <div className="max-w-[800px] w-full mx-auto px-5 md:px-12 pt-12 space-y-12">
@@ -65,7 +68,7 @@ export const Results: React.FC = () => {
               During rapid weight loss, baseline protein recommendations may be insufficient. To estimate your general daily requirement:
             </p>
             <ul className="list-disc pl-5 font-sans text-[16px] text-forest/85 space-y-2">
-              <li><strong>Target:</strong> General clinical consensus suggests 1.6g to 2.2g of protein per kilogram of your <em>target</em> body weight.</li>
+              <li><strong>Target:</strong> Published sports nutrition research suggests 1.6g to 2.2g of protein per kilogram of your <em>target</em> body weight.</li>
               <li><strong>Action:</strong> Distributing this across 3-4 meals may help support muscle protein synthesis throughout the day.</li>
               <li><strong>Why:</strong> Medication-induced appetite suppression often leads to severe under-eating, which may force the body to break down muscle for essential amino acids.</li>
             </ul>
@@ -81,7 +84,7 @@ export const Results: React.FC = () => {
               </div>
               <div>
                 <h3 className="font-bold text-forest text-[18px]">2. Auto-Regulate Intensity</h3>
-                <p>On high-fatigue days, clinical patterns suggest stimulating muscle tissue safely. Leaving a few reps in the tank can retain lean tone without unnecessarily exhausting your central nervous system.</p>
+                <p>On high-fatigue days, sports science guidance suggests stimulating muscle tissue safely. Leaving a few reps in the tank can retain lean tone without unnecessarily exhausting your central nervous system.</p>
               </div>
               <div>
                 <h3 className="font-bold text-forest text-[18px]">3. Implement Progressive Overload Safely</h3>
@@ -94,10 +97,10 @@ export const Results: React.FC = () => {
           <div className="text-center bg-forest text-cream rounded-[24px] p-10 border border-forest-deep shadow-lg">
             <h2 className="font-display text-[32px] md:text-[40px] uppercase mb-4 text-cream">Continue With Support</h2>
             <p className="font-sans text-[16px] text-cream/85 mb-8 max-w-[600px] mx-auto">
-              If you want a structured, evidence-based programme that handles the programming, progressive overload, and side-effect management for you—let's work together.
+              If you want a structured, evidence-based programme that handles the programming, progressive overload, and weekly pacing for you, let's work together.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link to="/services">
+              <Link to="/coaching">
                 <Button size="lg" className="w-full sm:w-auto">Explore Coaching Services</Button>
               </Link>
               <Link to="/contact">

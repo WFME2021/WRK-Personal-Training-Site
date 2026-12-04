@@ -105,7 +105,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                 </Link>
               </span>
               <span className="hidden sm:inline">
-                Summer Momentum (30 Nov – 8 Jan): A sustainable movement &amp; festive coping plan for GLP-1 users — $149 NZD.{' '}
+                Summer Momentum (30 Nov - 8 Jan): A sustainable movement &amp; festive coping plan for GLP-1 users, $149 NZD.{' '}
                 <Link
                   to="/summer-momentum"
                   className="inline-flex items-center font-semibold text-citron underline underline-offset-4 whitespace-nowrap ml-1"
@@ -141,7 +141,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             <Link to="/plans" className={`text-sm font-medium transition-colors whitespace-nowrap shrink-0 hover:underline underline-offset-4 ${navLinkClass}`}>Plans</Link>
             <Link to="/glp-1" className={`text-sm font-medium transition-colors whitespace-nowrap shrink-0 hover:underline underline-offset-4 ${navLinkClass}`}>GLP-1</Link>
             <Link to="/corporate-wellness" className={`text-sm font-medium transition-colors whitespace-nowrap shrink-0 hover:underline underline-offset-4 ${navLinkClass}`}>Corporate</Link>
-            <Link to="/articles" className={`text-sm font-medium transition-colors whitespace-nowrap shrink-0 hover:underline underline-offset-4 ${navLinkClass}`}>Articles</Link>
+            <Link to="/blog" className={`text-sm font-medium transition-colors whitespace-nowrap shrink-0 hover:underline underline-offset-4 ${navLinkClass}`}>Articles</Link>
             {isCorporatePage ? (
               <Link
                 to="/corporate-wellness#discovery-call"
@@ -202,7 +202,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
            <Link onClick={() => setIsMenuOpen(false)} to="/corporate-wellness" className="h-[52px] flex items-center px-6 text-lg font-serif text-forest hover:bg-quiet transition-colors">
              Corporate
            </Link>
-           <Link onClick={() => setIsMenuOpen(false)} to="/articles" className="h-[52px] flex items-center px-6 text-lg font-serif text-forest hover:bg-quiet transition-colors">
+           <Link onClick={() => setIsMenuOpen(false)} to="/blog" className="h-[52px] flex items-center px-6 text-lg font-serif text-forest hover:bg-quiet transition-colors">
              Articles
            </Link>
            <Link onClick={() => setIsMenuOpen(false)} to="/for-referrers" className="h-[48px] flex items-center px-6 text-base text-forest/80 hover:bg-quiet transition-colors border-t border-forest/10 mt-2">

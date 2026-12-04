@@ -26,11 +26,11 @@ export const PersonalTraining: React.FC = () => {
     },
     {
       q: "Do you help with food and everyday habits too?",
-      a: "Yes. We keep food practical—helping you hit simple protein, fibre, and hydration targets that suit your appetite and busy weekdays without rigid meal plans or calorie obsession."
+      a: "Yes. We keep food practical, helping you hit simple protein, fibre, and hydration targets that suit your appetite and busy weekdays without rigid meal plans or calorie obsession."
     },
     {
       q: "Do you coach clients on GLP-1 medications or in their 40s and 50s?",
-      a: "Yes—both make up a big part of who I work with. We focus on joint-friendly resistance training so you keep hold of strength, muscle, and consistent energy while staying within a safe personal training lane alongside your doctor."
+      a: "Yes, both make up a big part of who I work with. We focus on joint-friendly resistance training so you keep hold of strength, muscle, and consistent energy while staying within a safe personal training lane alongside your doctor."
     },
     {
       q: "I haven't lifted weights in years. Will I feel out of place?",
@@ -48,7 +48,7 @@ export const PersonalTraining: React.FC = () => {
       "@type": "ExerciseGym",
       "name": "WRK Personal Training",
       "image": "https://www.wrkpersonaltraining.co.nz/logo.png",
-      "url": "https://www.wrkpersonaltraining.co.nz/studio",
+      "url": "https://www.wrkpersonaltraining.co.nz/personal-training",
       "telephone": "+64-21-393-160",
       "email": "info@wrkpersonaltraining.co.nz",
       "address": {
@@ -142,53 +142,28 @@ export const PersonalTraining: React.FC = () => {
   return (
     <>
       <SeoHead 
-        title="Personal Trainer Christchurch | Semi-Private Coaching | WRK"
-        description="Skip crowded Christchurch gyms. Train in our quiet Addington studio with joint-safe, coach-led strength training. Free on-site parking. Book a consult."
+        title="Personal Trainer Christchurch | Quiet Addington Coaching | WRK"
+        description="Work 1-on-1 with an experienced personal trainer in Addington, Christchurch. Quiet coaching space, joint-friendly strength work, and free parking outside."
         schema={schema}
       />
       <div className="bg-cream text-forest min-h-screen font-sans selection:bg-forest selection:text-cream">
         
-        {/* 1. Hero Section */}
+        {/* 1. Hero Section (4 strict elements) */}
         <PageHeroBanner
           imageSrc="/images/wrk-strength-studio.jpg"
           fallbackImageSrc="/images/banner-coaching.jpg"
           imageAlt="WRK Personal Training quiet strength coaching studio in Addington, Christchurch"
           align="center"
-          eyebrow="1/12 SHOW PLACE · ADDINGTON, CHRISTCHURCH"
-          title={
-            <>
-              1:1 Studio Coaching <span className="block sm:inline italic text-cream/95">in Addington.</span>
-            </>
-          }
-          subtitle="Skip the noisy commercial gyms. Train face-to-face with Hayden in a quiet Addington space—Mon–Fri, 6:00 AM to 2:00 PM—with free parking right outside the door."
-        >
-          <div className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a
-              href="#book-consult"
-              className="w-full sm:w-auto bg-citron text-forest hover:brightness-95 border border-forest/20 px-6 py-3.5 rounded-md text-xs uppercase tracking-widest font-semibold inline-block transition-all shadow-lg"
-            >
-              Come Have a Look Around →
-            </a>
-            <a
-              href="#location"
-              className="w-full sm:w-auto bg-forest-deep/65 hover:bg-forest-deep/85 text-cream border border-cream/35 px-6 py-3.5 rounded-md text-xs uppercase tracking-widest font-semibold inline-block transition-colors backdrop-blur-sm"
-            >
-              See Addington Location
-            </a>
-          </div>
+          eyebrow="1/12 SHOW PLACE, ADDINGTON"
+          title="Personal Trainer in Addington, Christchurch."
+          subtitle="Quiet, 1-on-1 strength coaching tailored to your joints and schedule, with zero gym crowds."
+          ctaLabel="Book a Studio Look-Around"
+          ctaHref="#book-consult"
+          microTrust="Free parking outside. Mon to Fri, 6am - 2pm."
+        />
 
-          {/* Clean Trust Strip */}
-          <div className="flex flex-row justify-center flex-wrap gap-4 sm:gap-6 mt-7 text-xs text-cream/85">
-            <span>✓ Quiet space (no crowds or mirrors)</span>
-            <span className="hidden sm:inline text-cream/35">·</span>
-            <span>✓ Joint-friendly coaching with Hayden</span>
-            <span className="hidden sm:inline text-cream/35">·</span>
-            <span>✓ Easy parking outside the door</span>
-          </div>
-        </PageHeroBanner>
-
-        {/* Feature Lifestyle Banner */}
-        <div className="pt-12 mb-14 max-w-5xl mx-auto px-6">
+        {/* Feature Lifestyle Banner + Relocated Studio Trust Strip (Section 2) */}
+        <section className="pt-12 pb-12 max-w-5xl mx-auto px-6 space-y-6">
           <div className="rounded-3xl overflow-hidden shadow-sm border border-forest/15 aspect-[16/9] md:aspect-[21/9] relative bg-forest">
             <img 
               src="https://i.postimg.cc/kMshn8rN/Screen-Shot-2026-06-23-at-2-10-37-PM.png" 
@@ -206,7 +181,21 @@ export const PersonalTraining: React.FC = () => {
               </p>
             </div>
           </div>
-        </div>
+
+          <div className="bg-quiet rounded-2xl border border-forest/15 px-5 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs sm:text-sm text-forest">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-medium">
+              <span>✓ Quiet space (no crowds or mirrors)</span>
+              <span>✓ Joint-friendly coaching with Hayden</span>
+              <span>✓ Easy parking outside 1/12 Show Place</span>
+            </div>
+            <a
+              href="#location"
+              className="font-semibold underline underline-offset-4 hover:opacity-75 whitespace-nowrap shrink-0"
+            >
+              See Addington Location →
+            </a>
+          </div>
+        </section>
 
         {/* 2. The Environment Split Band */}
         <section className="bg-quiet py-16 px-6 border-y border-forest/10">
@@ -231,7 +220,7 @@ export const PersonalTraining: React.FC = () => {
                     A Low-Key, Friendly Room
                   </h3>
                   <p className="text-sm text-forest/85 leading-relaxed">
-                    Just normal adults getting on with their week—no blaring music, no gym posturing, and no waiting around for gear while we focus on your session.
+                    Just normal adults getting on with their week, with no blaring music, no gym posturing, and no waiting around for gear while we focus on your session.
                   </p>
                 </div>
                 <div className="mt-6 pt-4 border-t border-forest/10 text-xs text-forest/65">
@@ -267,7 +256,7 @@ export const PersonalTraining: React.FC = () => {
                     Paced to How You're Feeling
                   </h3>
                   <p className="text-sm text-forest/85 leading-relaxed">
-                    Whether you're managing low appetite on a GLP-1 or coming off a tiring work week, we scale the session so you walk out feeling energised—not flattened.
+                    Whether you're managing low appetite on a GLP-1 or coming off a tiring work week, we scale the session so you walk out feeling energised, not flattened.
                   </p>
                 </div>
                 <div className="mt-6 pt-4 border-t border-forest/10 text-xs text-forest/65">
@@ -385,7 +374,7 @@ export const PersonalTraining: React.FC = () => {
               </li>
               <li className="flex items-start gap-3">
                 <Check className="w-4 h-4 text-citron shrink-0 mt-0.5" />
-                <span><strong>Easy Access &amp; Free Parking:</strong> Dedicated spaces right outside the door—zero CBD parking hassle.</span>
+                <span><strong>Easy Access &amp; Free Parking:</strong> Dedicated spaces right outside the door, with zero CBD parking hassle.</span>
               </li>
             </ul>
 
@@ -436,7 +425,7 @@ export const PersonalTraining: React.FC = () => {
                   <span className="text-xs font-bold uppercase tracking-wider">Getting Here</span>
                 </div>
                 <p className="text-sm text-forest/80 leading-relaxed">
-                  Minutes from Riccarton, Spreydon, Cashmere, Halswell, and central Christchurch—handy for a morning or early afternoon session.
+                  Minutes from Riccarton, Spreydon, Cashmere, Halswell, and central Christchurch, handy for a morning or early afternoon session.
                 </p>
               </div>
 

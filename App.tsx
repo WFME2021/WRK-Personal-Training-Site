@@ -1,5 +1,5 @@
 import React from 'react';
-import { Routes, Route, useLocation, Navigate } from 'react-router-dom';
+import { Routes, Route, useLocation, useParams, Navigate } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { Home } from './pages/Home';
 import { Assessment } from './pages/Assessment';
@@ -52,6 +52,11 @@ export const ScrollToTop = () => {
   return null;
 };
 
+const RedirectArticleToBlog: React.FC = () => {
+  const { slug } = useParams<{ slug: string }>();
+  return <Navigate to={slug ? `/blog/${slug}` : '/blog'} replace />;
+};
+
 const App: React.FC<{ initialData?: any }> = ({ initialData }) => {
 console.log("App mounted, initialData length:", initialData?.blogs?.length);
   return (
@@ -79,7 +84,7 @@ console.log("App mounted, initialData length:", initialData?.blogs?.length);
             <Route path="/tools/protein-calculator" element={<ProteinTargeter />} />
             <Route path="/tools/hydration-calculator" element={<HydrationCalculator />} />
             
-            {/* Redirects for old tool URLs if needed */}
+            {/* Redirects for old tool URLs */}
             <Route path="/tdee-calculator" element={<Navigate to="/tools/tdee-calculator" replace />} />
             <Route path="/protein-calculator" element={<Navigate to="/tools/protein-calculator" replace />} />
             <Route path="/hydration-calculator" element={<Navigate to="/tools/hydration-calculator" replace />} />
@@ -99,25 +104,25 @@ console.log("App mounted, initialData length:", initialData?.blogs?.length);
               element={ENABLE_SELF_GUIDED_PLANS ? <PlanDetail /> : <Navigate to="/" replace />}
             />
             
-            <Route path="/studio" element={<PersonalTraining />} />
-            <Route path="/online" element={<OnlineCoaching />} />
+            {/* Canonical service & content routes + duplicate redirects */}
             <Route path="/personal-training" element={<PersonalTraining />} />
             <Route path="/online-coaching" element={<OnlineCoaching />} />
+            <Route path="/studio" element={<Navigate to="/personal-training" replace />} />
+            <Route path="/online" element={<Navigate to="/online-coaching" replace />} />
             <Route path="/corporate-wellness" element={<Corporate />} />
             <Route path="/corporate" element={<Navigate to="/corporate-wellness" replace />} />
             
-            <Route path="/personal-trainer-christchurch" element={<Navigate to="/services" replace />} />
-            <Route path="/online-personal-training-nz" element={<Navigate to="/services" replace />} />
+            <Route path="/personal-trainer-christchurch" element={<Navigate to="/personal-training" replace />} />
+            <Route path="/online-personal-training-nz" element={<Navigate to="/online-coaching" replace />} />
             <Route path="/personal-training-christchurch-philosophy" element={<Navigate to="/about" replace />} />
             <Route path="/services" element={<Services />} />
             <Route path="/toolkit" element={<Toolkit />} />
-            <Route path="/glp1-toolkit" element={<Toolkit />} />
+            <Route path="/glp1-toolkit" element={<Navigate to="/toolkit" replace />} />
             
-            
-            <Route path="/articles" element={<Blog />} />
-            <Route path="/articles/:slug" element={<BlogPost />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:slug" element={<BlogPost />} />
+            <Route path="/articles" element={<Navigate to="/blog" replace />} />
+            <Route path="/articles/:slug" element={<RedirectArticleToBlog />} />
             
             
             <Route path="/terms" element={<Terms />} />

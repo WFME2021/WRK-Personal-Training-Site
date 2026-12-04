@@ -24,41 +24,41 @@ export const ProteinTargeter: React.FC = () => {
   return (
     <div className="bg-cream text-forest min-h-screen font-sans selection:bg-forest selection:text-cream pb-12">
       <SeoHead 
-        title="GLP-1 Protein Calculator | WRK Personal Training"
-        description="Use our GLP-1 Protein Calculator to find your precise daily protein targets to support muscle retention and strength during your medical weight loss journey."
+        title="GLP-1 Protein Calculator | Daily Muscle Targets | WRK"
+        description="Use our GLP-1 protein calculator to estimate daily protein targets and protect muscle and strength during weight loss."
       />
       
       <PageHeroBanner
         imageSrc="/images/banner-tools.jpg"
         imageAlt="Kettlebells and training notebook in a calm sunlit studio"
         align="center"
-        compact
-        eyebrow={
-          <nav className="inline-flex items-center justify-center text-[12px] font-medium text-cream/85">
-            <Link to="/" className="hover:text-citron transition-colors">Home</Link>
-            <span className="mx-2">/</span>
-            <Link to="/tools" className="hover:text-citron transition-colors">Tools</Link>
-            <span className="mx-2">/</span>
-            <span className="text-citron">Protein Calculator</span>
-          </nav>
-        }
-        title={
-          <>
-            GLP-1 <span className="wrk-highlight-dark">Protein</span> Calculator
-          </>
-        }
-        subtitle="How much protein should you eat while losing weight? Get a practical starting range based on your target bodyweight and training routine."
+        eyebrow="NUTRITION & MUSCLE · FREE TOOL"
+        title="GLP-1 Protein Calculator for Daily Targets."
+        subtitle="Find a practical daily protein range based on target bodyweight and weekly strength sessions."
+        ctaLabel="Calculate My Protein Target"
+        ctaHref="#protein-form"
+        microTrust="Educational starting estimates, never a medical or dietetic prescription."
       />
 
-      <div className="max-w-7xl mx-auto px-4 md:px-8 pt-10">
-        <div className="max-w-3xl mx-auto text-center text-[15px] md:text-[17px] leading-relaxed text-forest/80 space-y-3 mb-12">
+      <div className="max-w-7xl mx-auto px-4 md:px-8 pt-8">
+        <div className="max-w-4xl mx-auto mb-6">
+          <nav className="inline-flex items-center text-[12px] font-medium text-forest/75" aria-label="Breadcrumb">
+            <Link to="/" className="hover:text-forest transition-colors">Home</Link>
+            <span className="mx-2">/</span>
+            <Link to="/tools" className="hover:text-forest transition-colors">Tools</Link>
+            <span className="mx-2">/</span>
+            <span className="text-forest font-semibold">Protein Calculator</span>
+          </nav>
+        </div>
+
+        <div className="max-w-3xl mx-auto text-center text-[15px] md:text-[17px] leading-relaxed text-forest/80 space-y-3 mb-10">
           <p>
-            When you're using a GLP-1 medication, reduced appetite can make it harder to eat enough food—including enough protein to support muscle and strength during weight loss.
+            When you're using a GLP-1 medication, reduced appetite can make it harder to eat enough food, including enough protein to support muscle and strength during weight loss.
           </p>
         </div>
 
         {/* Calculator Interface */}
-        <div className="max-w-4xl mx-auto mb-24 flex flex-col md:flex-row gap-8">
+        <div id="protein-form" className="max-w-4xl mx-auto mb-24 flex flex-col md:flex-row gap-8 scroll-mt-24">
           
           {/* Input Panel */}
           <div className="flex-1 bg-quiet p-8 md:p-10 rounded-3xl border border-forest/15 shadow-sm flex flex-col">

@@ -83,7 +83,7 @@ export const FatLossFoundationsLeadMagnet: React.FC = () => {
         </h3>
         
         <p style={{ margin: '0 0 20px 0', fontSize: '0.95rem', color: 'rgba(245, 240, 231, 0.85)', lineHeight: 1.6 }}>
-          Fat loss doesn't require a perfect diet—it requires a simple structure you can repeat. Download our <strong>14-Day Fat Loss Foundations: Nutrition Basics Guide (PDF)</strong>. Learn the 30/40/30 plate-building template, easy whole-food swaps, and the 6 daily habits that actually move the needle.
+          Fat loss doesn't require a perfect diet, it requires a simple structure you can repeat. Download our <strong>14-Day Fat Loss Foundations: Nutrition Basics Guide (PDF)</strong>. Learn the 30/40/30 plate-building template, easy whole-food swaps, and the 6 daily habits that actually move the needle.
         </p>
 
         {/* Email Capture Form / Instant Success State */}

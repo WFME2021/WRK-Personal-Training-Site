@@ -26,16 +26,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.wrkpersonaltraining.co.nz/studio</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.wrkpersonaltraining.co.nz/online</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://www.wrkpersonaltraining.co.nz/online-coaching</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -52,11 +42,6 @@
   </url>
   <url>
     <loc>https://www.wrkpersonaltraining.co.nz/toolkit</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.wrkpersonaltraining.co.nz/glp1-toolkit</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -97,11 +82,6 @@
   </url>
   <url>
     <loc>https://www.wrkpersonaltraining.co.nz/contact</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.wrkpersonaltraining.co.nz/articles</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

@@ -8,8 +8,53 @@
       "permanent": true
     },
     {
+      "source": "/studio",
+      "destination": "/personal-training",
+      "permanent": true
+    },
+    {
+      "source": "/online",
+      "destination": "/online-coaching",
+      "permanent": true
+    },
+    {
+      "source": "/glp1-toolkit",
+      "destination": "/toolkit",
+      "permanent": true
+    },
+    {
+      "source": "/articles",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/articles/:slug",
+      "destination": "/blog/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/glp1",
+      "destination": "/glp-1",
+      "permanent": true
+    },
+    {
+      "source": "/corporate",
+      "destination": "/corporate-wellness",
+      "permanent": true
+    },
+    {
+      "source": "/workplace-wellness-program-nz",
+      "destination": "/corporate-wellness",
+      "permanent": true
+    },
+    {
       "source": "/personal-trainer-christchurch",
       "destination": "/personal-training",
+      "permanent": true
+    },
+    {
+      "source": "/online-personal-training-nz",
+      "destination": "/online-coaching",
       "permanent": true
     },
     {
@@ -23,18 +68,8 @@
       "permanent": true
     },
     {
-      "source": "/corporate-wellness",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/workplace-wellness-program-nz",
-      "destination": "/",
-      "permanent": true
-    },
-    {
       "source": "/calorie-calculator",
-      "destination": "/tools",
+      "destination": "/tools/tdee-calculator",
       "permanent": true
     },
     {

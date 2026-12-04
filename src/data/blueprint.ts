@@ -4,7 +4,7 @@ export const GOAL_PROTOCOLS: Record<GoalType, { title: string; description: stri
   [GoalType.STRENGTH]: {
     title: "The 'Progressive Overload' Protocol",
     description: "Strength isn't built by sweating; it's built by resting and lifting heavier. Your priority is intensity, not fatigue.",
-    bullet: "Track every lift. If you aren't adding weight or reps every week, you aren't training—you're just exercising."
+    bullet: "Track every lift. If you aren't adding weight or reps every week, you aren't training, you're just exercising."
   },
   [GoalType.PHYSIQUE]: {
     title: "Hypertrophy & Volume",

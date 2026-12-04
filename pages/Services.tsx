@@ -13,7 +13,7 @@ export const Services: React.FC = () => {
     <div className="bg-cream text-forest min-h-screen font-sans selection:bg-citron selection:text-forest pb-12">
       <SeoHead
         title="Coaching & Programmes | WRK Personal Training"
-        description="Compare how we work together at WRK Personal Training—in-person coaching in Addington, Christchurch or 1:1 online coaching wherever you train."
+        description="Compare how we work together at WRK Personal Training: in-person coaching in Addington, Christchurch or 1:1 online coaching wherever you train."
       />
       
       <PageHeroBanner
@@ -21,12 +21,11 @@ export const Services: React.FC = () => {
         imageAlt="Personal trainer coaching a client in Christchurch studio"
         align="center"
         eyebrow="WRK PERSONAL TRAINING · CHRISTCHURCH & ONLINE"
-        title={
-          <>
-            Coaching &amp; <span className="wrk-highlight-dark">Programmes</span>
-          </>
-        }
-        subtitle="Choose the level of support that fits your real week—face-to-face in Addington, online from home, or a straightforward self-guided plan."
+        title="Coaching and Training Programmes."
+        subtitle="Choose the level of support that fits your real week, in Addington or online."
+        ctaLabel="Book a 15-Min Intro Chat"
+        ctaTo="/book"
+        microTrust="No pressure. No hard sell. Clear options for every starting point."
       />
 
       <div className="max-w-7xl mx-auto px-4 md:px-8 pt-12">
@@ -35,7 +34,7 @@ export const Services: React.FC = () => {
             You do not need more fitness noise. You need consistent support that fits around work, family, and how your body actually feels.
           </p>
           <p>
-            Every WRK programme is built around <strong className="text-forest">lasting strength, everyday energy, joint-friendly movement, and habits you can keep up</strong>—including dedicated support if you are on a GLP-1 medication.
+            Every WRK programme is built around <strong className="text-forest">lasting strength, everyday energy, joint-friendly movement, and habits you can keep up</strong>, including dedicated support if you are on a GLP-1 medication.
           </p>
         </div>
 
@@ -88,7 +87,7 @@ export const Services: React.FC = () => {
                 </p>
               </div>
               <Link 
-                to="/online"
+                to="/online-coaching"
                 className="inline-flex items-center justify-center w-full bg-forest hover:bg-forest-deep text-cream px-6 py-4 rounded-xl font-medium transition-colors text-[16px]"
               >
                 Explore 1:1 Online Coaching
@@ -142,7 +141,7 @@ export const Services: React.FC = () => {
                 </p>
               </div>
               <Link 
-                to="/studio"
+                to="/personal-training"
                 className="inline-flex items-center justify-center w-full bg-forest hover:bg-forest-deep text-cream px-6 py-4 rounded-xl font-medium transition-colors text-[16px]"
               >
                 Explore Addington Studio Coaching
@@ -200,7 +199,7 @@ export const Services: React.FC = () => {
               </p>
             </div>
             <Link 
-              to="/contact?interest=toolkit"
+              to="/toolkit"
               className="inline-flex items-center justify-center w-full bg-cream hover:bg-forest hover:text-cream text-forest border border-forest/25 px-6 py-4 rounded-xl font-medium transition-colors text-[16px]"
             >
               Get the GLP-1 Toolkit

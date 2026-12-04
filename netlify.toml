@@ -1,4 +1,39 @@
 [[redirects]]
+  from = "/studio"
+  to = "/personal-training"
+  status = 301
+
+[[redirects]]
+  from = "/online"
+  to = "/online-coaching"
+  status = 301
+
+[[redirects]]
+  from = "/glp1-toolkit"
+  to = "/toolkit"
+  status = 301
+
+[[redirects]]
+  from = "/articles"
+  to = "/blog"
+  status = 301
+
+[[redirects]]
+  from = "/articles/*"
+  to = "/blog/:splat"
+  status = 301
+
+[[redirects]]
+  from = "/glp1"
+  to = "/glp-1"
+  status = 301
+
+[[redirects]]
+  from = "/corporate"
+  to = "/corporate-wellness"
+  status = 301
+
+[[redirects]]
   from = "/api/*"
   to = "/.netlify/functions/:splat"
   status = 200

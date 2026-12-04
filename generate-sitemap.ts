@@ -28,19 +28,16 @@ const generateSitemap = async () => {
     }
 
     const baseUrl = 'https://www.wrkpersonaltraining.co.nz';
-        const staticPages = [
+    const staticPages = [
       '',
       '/about',
       '/for-referrers',
       '/glp-1',
       '/coaching',
-      '/studio',
-      '/online',
       '/online-coaching',
       '/personal-training',
       '/corporate-wellness',
       '/toolkit',
-      '/glp1-toolkit',
       '/programs',
       '/assessment',
       '/tools',
@@ -49,7 +46,6 @@ const generateSitemap = async () => {
       '/tools/hydration-calculator',
       '/book',
       '/contact',
-      '/articles',
       '/blog',
       ...(ENABLE_SUMMER_MOMENTUM ? ['/summer-momentum'] : []),
       ...(ENABLE_SELF_GUIDED_PLANS ? ['/plans', ...SELF_GUIDED_PLANS.map(p => `/plans/${p.slug}`)] : [])

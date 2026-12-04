@@ -1,0 +1,88 @@
+# WRK Personal Training - SEO, Hero Banner & Copy Rules (`wrkpersonaltraining.co.nz`)
+
+This document is the single source of truth for hero architecture, semantic HTML, SEO metadata, URL canonicalisation, and brand/legal copy standards across all 30 routes on `wrkpersonaltraining.co.nz`.
+
+---
+
+## 1. Strict Hero Banner Architecture (All Pages)
+
+Every page hero above the fold must be uncluttered, scannable, and capped at **35 to 45 words total**. Multi-paragraph explanations, secondary buttons, check-bullet lists, stat cards, and floating pills belong in **Section 2** below the fold, never inside the hero.
+
+Every hero must render **strictly these 4 elements**:
+1. **Eyebrow Tag**: Uppercase, wide letter-spacing, Citron/Lime `#C6E24A` accent styling (`text-[#C6E24A]`).
+2. **Single Semantic `<h1>` Tag**: One `<h1>` per page containing the assigned target keyword naturally.
+3. **Subheadline**: Clean sans-serif, maximum 20 words, concise enough to wrap cleanly to at most 2 lines on mobile.
+4. **Primary Action + Micro-Trust**: Exactly one high-contrast Primary CTA button (`#C6E24A` Citron fill with dark forest ink) plus one single-line micro-trust statement underneath.
+
+---
+
+## 2. Brand, Legal & Tone Rules
+
+- **New Zealand English Only**: Always use NZ spelling (`optimise`, `personalised`, `individualised`, `fibre`, `kilograms`, `programmes`, `practice` vs `practise` accurately).
+- **Zero Em Dashes (`—`)**: Never use em dashes anywhere in copy, titles, meta descriptions, FAQs, or schema descriptions. Use commas `,` or standard hyphens `-` instead.
+- **Strictly Non-Clinical Coaching Scope**:
+  - WRK Personal Training provides exercise coaching, strength conditioning, and practical everyday food and habit guidance.
+  - Never imply medical care, clinical diagnosis, prescribing, or clinical nutrition/dietetic therapy.
+  - Remove clinical-sounding labels (e.g., use `strict confidentiality` instead of `clinical privacy`, `1-on-1 Coaching Review` instead of `Clinical Triage`, `Fit & Coaching Scope` instead of `Fit & Clinical Scope`).
+  - Keep clear non-medical disclaimers alongside calculators, assessments, and healthcare referrer pages stating that all medical decisions remain with the client's GP or prescribing clinician.
+- **No Public 1:1 Pricing**: Never publish per-session pricing for 1-on-1 studio or online coaching anywhere on the website. (Fixed-price digital app toolkits, cohort intakes, self-guided plans, and corporate pilot tiers are priced transparently.)
+
+---
+
+## 3. Canonical URLs & 301 Redirects
+
+Do not duplicate pages under two URLs or index deprecated aliases in `sitemap.xml` or `prerender.ts`. All internal `<Link>` targets across navigation, footer, cards, and interactive tools must point directly to the canonical URLs:
+
+| Deprecated Alias | 301 Redirect Target (Canonical) |
+| :--- | :--- |
+| `/studio` | `/personal-training` |
+| `/online` | `/online-coaching` |
+| `/glp1-toolkit` | `/toolkit` |
+| `/articles` | `/blog` |
+| `/articles/:slug` | `/blog/:slug` |
+| `/glp1` | `/glp-1` |
+| `/corporate` | `/corporate-wellness` |
+| `/workplace-wellness-program-nz` | `/corporate-wellness` |
+| `/referrers`, `/clinicians`, `/healthcare` | `/for-referrers` |
+
+---
+
+## 4. Target Keyword & Route Matrix (30 Canonical Routes)
+
+### Primary Pages (20 Routes)
+
+| Route | Component File | Target Keyword | Meta Title |
+| :--- | :--- | :--- | :--- |
+| `/` | `pages/Home.tsx` | Personal Training Christchurch | `WRK Personal Training \| Addington Christchurch & Online Coaching` |
+| `/personal-training` | `pages/PersonalTraining.tsx` | Personal Trainer Christchurch | `Personal Trainer Christchurch \| Quiet Addington Coaching \| WRK` |
+| `/online-coaching` | `pages/OnlineCoaching.tsx` + `OnlineCoachingClient.tsx` | Online Personal Training NZ | `Online Personal Training NZ \| 1:1 Strength Coaching \| WRK` |
+| `/coaching` | `pages/Programs.tsx` | 1:1 Personal Coaching | `1:1 Personal Coaching \| Studio & Online \| WRK Personal Training` |
+| `/programs` | `pages/Programs.tsx` | WRK Training Programmes | `Training Programmes \| 1:1 & App Plans \| WRK Personal Training` |
+| `/glp-1` | `pages/Glp1Hub.tsx` | GLP-1 Strength Training | `GLP-1 Strength Training & Muscle Support \| WRK Personal Training` |
+| `/toolkit` | `pages/Toolkit.tsx` | GLP-1 Workout Toolkit | `GLP-1 Workout Toolkit ($29 NZD) \| WRK Training App` |
+| `/corporate-wellness` | `pages/Corporate.tsx` | Corporate Wellness NZ | `Corporate Wellness NZ \| WRK Workplace Health & Performance` |
+| `/for-referrers` | `pages/ForReferrers.tsx` | Exercise Referral Partner | `Exercise Referral Partner for Clinicians \| WRK Personal Training` |
+| `/summer-momentum` | `pages/SummerMomentum.tsx` | GLP-1 Summer Training Plan | `GLP-1 Summer Training Plan \| 6-Week Intake \| WRK` |
+| `/book` | `pages/Contact.tsx` | Book Personal Training Intro Chat | `Book Personal Training Intro Chat \| WRK Christchurch & Online` |
+| `/contact` | `pages/Contact.tsx` | Contact WRK Personal Training | `Contact WRK Personal Training \| Addington, Christchurch & Online` |
+| `/about` | `pages/About.tsx` | Hayden Richards Personal Trainer | `About Hayden Richards Personal Trainer \| WRK Christchurch` |
+| `/assessment` | `pages/Assessment.tsx` | GLP-1 Fitness Assessment | `GLP-1 Fitness Assessment \| Free 2-Minute Check \| WRK` |
+| `/tools` | `pages/ToolsIndex.tsx` | GLP-1 Nutrition Calculators | `GLP-1 Nutrition & TDEE Calculators \| WRK Personal Training` |
+| `/tools/tdee-calculator` | `pages/TdeeCalculator.tsx` | GLP-1 Calorie Calculator | `GLP-1 Calorie & Macro Calculator \| WRK Personal Training` |
+| `/tools/protein-calculator` | `pages/ProteinTargeter.tsx` | GLP-1 Protein Calculator | `GLP-1 Protein Calculator \| Daily Muscle Targets \| WRK` |
+| `/tools/hydration-calculator` | `pages/HydrationCalculator.tsx` | GLP-1 Hydration Calculator | `GLP-1 Hydration Calculator \| Daily Fluid Guide \| WRK` |
+| `/blog` | `pages/Blog.tsx` | WRK Fitness Articles | `Strength, Nutrition & GLP-1 Articles \| WRK Personal Training` |
+| `/plans` | `pages/Plans.tsx` | Self-Guided Training Plans | `Self-Guided Training Plans \| WRK Training App NZ` |
+
+### Self-Guided Plan Pages (10 Routes via `pages/PlanDetail.tsx` & `src/data/selfGuidedPlans.ts`)
+
+1. `/plans/couch-to-5k` - `Couch to 5K Training Plan`
+2. `/plans/home-beginner-phase-one` - `Home Beginner Phase One Training Plan`
+3. `/plans/home-beginner-phase-two` - `Home Beginner Phase Two Training Plan`
+4. `/plans/home-beginner-phase-three` - `Home Beginner Phase Three Training Plan`
+5. `/plans/gym-beginner-phase-one` - `Gym Beginner Phase One Training Plan`
+6. `/plans/gym-beginner-phase-two` - `Gym Beginner Phase Two Training Plan`
+7. `/plans/gym-beginner-phase-three` - `Gym Beginner Phase Three Training Plan`
+8. `/plans/strength-and-running` - `Strength and Running Training Plan`
+9. `/plans/5k-to-half-marathon` - `5K to Half Marathon Training Plan`
+10. `/plans/strong-for-life-60-plus` - `Strong for Life 60+ Training Plan`

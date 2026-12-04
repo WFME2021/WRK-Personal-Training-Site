@@ -22,8 +22,8 @@ export const OnlineCoaching: React.FC = () => {
   return (
     <>
       <SeoHead
-        title="1:1 Online Coaching | WRK Personal Training NZ"
-        description="Personalised 1:1 online strength and habit coaching built around your real week, equipment, and energy—whether you are getting back into routine or protecting muscle on a GLP-1."
+        title="Online Personal Training NZ | 1:1 Strength Coaching | WRK"
+        description="Personalised online personal training across NZ. Custom strength plans built around your home or gym gear, energy, and weekly check-ins via the WRK app."
         schema={schema}
       />
       <OnlineCoachingClient />

@@ -32,34 +32,24 @@ export const About: React.FC = () => {
   return (
     <>
       <SeoHead
-        title="About Hayden Richards | WRK Personal Training Christchurch"
-        description="Meet Hayden Richards—20+ years on the gym floor in Christchurch, helping adults build strength, energy, and confidence without burnout or gym-bro hype."
+        title="About Hayden Richards Personal Trainer | WRK Christchurch"
+        description="Meet Hayden Richards, personal trainer in Addington, Christchurch with 20+ years on the gym floor coaching everyday adults and GLP-1 clients."
         schema={schema}
       />
       <div className="bg-cream text-forest min-h-screen font-sans selection:bg-forest selection:text-cream">
         
-        {/* 1. Hero Header */}
+        {/* 1. Hero Header (Strict 4 Elements) */}
         <PageHeroBanner
           imageSrc="/images/banner-coffee-chat.jpg"
           imageAlt="Warm timber coffee table with natural light and greenery"
           align="center"
           eyebrow="THE RIGHT WORK, DONE WELL"
-          title={
-            <>
-              Coaching built for real schedules, <span className="block sm:inline italic text-cream/95">not full-time athletes.</span>
-            </>
-          }
-          subtitle="Whether you are building strength in your 40s or 50s, getting back into a rhythm after a long break, or protecting your muscle while using a GLP-1 medication—my job is to make getting stronger feel calm, understandable, and genuinely doable."
-        >
-          {/* Clean Unboxed Trust Line */}
-          <div className="flex flex-row justify-center flex-wrap gap-4 sm:gap-6 text-xs text-cream/85 mt-7">
-            <span>✓ Joint-friendly strength training</span>
-            <span className="hidden sm:inline text-cream/35">·</span>
-            <span>✓ Plain-English food habits</span>
-            <span className="hidden sm:inline text-cream/35">·</span>
-            <span className="font-semibold text-citron">✓ 20+ years on the gym floor</span>
-          </div>
-        </PageHeroBanner>
+          title="Hayden Richards, Personal Trainer in Christchurch."
+          subtitle="Over 20 years helping everyday adults build joint-friendly strength without burnout or commercial gym hype."
+          ctaLabel="Book a Free 15-Min Chat"
+          ctaTo="/book"
+          microTrust="20+ years on the gym floor. Addington studio and online NZ-wide."
+        />
 
         {/* 2. Founder & Coach Story (2-Column Editorial Split) */}
         <section className="py-14 md:py-16 px-6 max-w-5xl mx-auto items-center grid grid-cols-1 md:grid-cols-2 gap-12 border-t border-forest/10">
@@ -86,8 +76,12 @@ export const About: React.FC = () => {
               MEET YOUR COACH
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl text-forest tracking-tight">
-              Hi, I'm Hayden.
+              Coaching built for real schedules, not full-time athletes.
             </h2>
+
+            <p className="text-forest/85 text-base leading-relaxed">
+              Whether you are building strength in your 40s or 50s, getting back into a rhythm after a long break, or protecting your muscle while using a GLP-1 medication, my job is to make getting stronger feel calm, understandable, and genuinely doable.
+            </p>
             
             <p className="text-forest/85 text-base leading-relaxed">
               I've spent more than 20 years coaching everyday adults in Christchurch, and if there's one thing I know for sure, it's that most people don't quit exercise because they lack willpower. They quit because someone handed them an extreme, exhausting routine that didn't respect their joints, their sleep, or their real-life week.
@@ -96,6 +90,12 @@ export const About: React.FC = () => {
             <p className="text-forest/85 text-base leading-relaxed">
               I coach in our quiet Addington space Monday to Friday from 6:00 AM to 2:00 PM so I'm wrapped up in time for the 3:00 PM school pickup. On weekends, you'll usually find me walking the hills, down at the beach, or kicking a ball in the park with my kids. That same common-sense balance is exactly how I coach: 3 to 4 focused sessions a week that build strength without wrecking the rest of your day.
             </p>
+
+            <div className="flex flex-wrap gap-3 text-xs font-medium text-forest pt-1">
+              <span className="bg-quiet px-3 py-1.5 rounded-lg border border-forest/15">✓ Joint-friendly strength training</span>
+              <span className="bg-quiet px-3 py-1.5 rounded-lg border border-forest/15">✓ Plain-English food habits</span>
+              <span className="bg-quiet px-3 py-1.5 rounded-lg border border-forest/15">✓ 20+ years on the gym floor</span>
+            </div>
 
             <div className="p-4 rounded-xl bg-quiet border border-forest/15 font-serif text-base italic text-forest leading-snug">
               “Good coaching takes the physiology of getting stronger and turns it into something normal people actually enjoy turning up for.”
@@ -165,7 +165,7 @@ export const About: React.FC = () => {
                     Practical Habits, Clear Boundaries
                   </h3>
                   <p className="text-sm text-forest/85 leading-relaxed">
-                    I help with strength programmes and everyday food habits—protein anchors, fibre, and water. Anything medical or clinical always stays strictly with your doctor or qualified clinician.
+                    I help with strength programmes and everyday food habits: protein anchors, fibre, and water. Anything medical or clinical always stays strictly with your doctor or qualified clinician.
                   </p>
                 </div>
                 <div className="mt-6 pt-4 border-t border-forest/10 text-xs text-forest/70">
@@ -190,10 +190,10 @@ export const About: React.FC = () => {
 
             <div className="border-t md:border-t-0 md:border-l border-forest/15 p-4">
               <div className="font-serif text-2xl font-bold text-forest mb-1">
-                Mon–Fri, 6 AM – 2 PM
+                Mon-Fri, 6 AM - 2 PM
               </div>
               <p className="text-xs sm:text-sm text-forest/80 leading-relaxed">
-                Consistent morning and midday studio hours in Addington—home in time for the 3 PM school run.
+                Consistent morning and midday studio hours in Addington, home in time for the 3 PM school run.
               </p>
             </div>
 
@@ -202,7 +202,7 @@ export const About: React.FC = () => {
                 Quiet Addington Space
               </div>
               <p className="text-xs sm:text-sm text-forest/80 leading-relaxed">
-                Located at 1/12 Show Place inside Get Me Fitter—free parking right outside and zero gym ego.
+                Located at 1/12 Show Place inside Get Me Fitter, with free parking right outside and zero gym ego.
               </p>
             </div>
           </div>
@@ -220,7 +220,7 @@ export const About: React.FC = () => {
             </h2>
             
             <p className="text-cream/85 max-w-xl mx-auto mb-8 text-sm sm:text-base leading-relaxed">
-              Tell me what you're working around and what you'd love to feel capable of doing—whether that leads to training together in Addington, coaching online, or trying a self-guided plan in the WRK app.
+              Tell me what you're working around and what you'd love to feel capable of doing, whether that leads to training together in Addington, coaching online, or trying a self-guided plan in the WRK app.
             </p>
 
             <div className="flex flex-col sm:flex-row justify-center gap-4 max-w-md mx-auto">

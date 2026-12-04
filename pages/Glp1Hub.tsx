@@ -42,7 +42,7 @@ const GLP1_PILLARS: PillarItem[] = [
   {
     index: '02',
     title: 'Keep Everyday Nutrition Simple',
-    body: 'When your appetite is lower, every meal counts a bit more. No macro spreadsheets—just practical ways to anchor meals with protein and stay hydrated without feeling overwhelmed.',
+    body: 'When your appetite is lower, every meal counts a bit more. No macro spreadsheets, just practical ways to anchor meals with protein and stay hydrated without feeling overwhelmed.',
   },
   {
     index: '03',
@@ -57,7 +57,7 @@ const STARTING_POINTS: StartingPointCard[] = [
     tag: 'FREE DIAGNOSTIC · INSTANT SCORE',
     title: 'Free 2-Minute GLP-1 Fitness Assessment',
     description:
-      'Answer a few quick questions on your current movement, protein baseline, and recovery to see where your muscle-protection habits stand—plus a simple 7-day focus plan.',
+      'Answer a few quick questions on your current movement, protein baseline, and recovery to see where your muscle-protection habits stand, plus a simple 7-day focus plan.',
     ctaLabel: 'Start the 2-Min Assessment →',
     to: '/assessment',
     highlight: true,
@@ -67,9 +67,9 @@ const STARTING_POINTS: StartingPointCard[] = [
     tag: 'SELF-GUIDED · ONE-OFF ACCESS',
     title: 'The WRK GLP-1 App Toolkit ($29 NZD)',
     description:
-      'A practical starter toolkit inside the WRK app with structured strength sessions, video demos, and everyday food guidance—less than the cost of one takeaway lunch.',
+      'A practical starter toolkit inside the WRK app with structured strength sessions, video demos, and everyday food guidance, less than the cost of one takeaway lunch.',
     ctaLabel: 'View the $29 App Toolkit →',
-    to: '/glp1-toolkit',
+    to: '/toolkit',
   },
   {
     id: 'coaching',
@@ -183,12 +183,12 @@ export const Glp1Hub: React.FC = () => {
   return (
     <div className="bg-cream text-forest min-h-screen font-sans selection:bg-forest selection:text-cream">
       <SeoHead
-        title="GLP-1 Strength & Lifestyle Support | Christchurch & Online | WRK Personal Training"
-        description="Practical strength training, simple protein habits, and joint-friendly coaching for adults on GLP-1 medications in Christchurch and online across New Zealand."
+        title="GLP-1 Strength Training & Muscle Support | WRK Personal Training"
+        description="Protect lean muscle and daily energy during GLP-1 weight loss. Practical strength coaching and simple protein habits in Christchurch and online across NZ."
       />
 
-      {/* Section A: Full-Bleed Editorial Hero Banner */}
-      <section className="relative bg-forest min-h-[72vh] md:min-h-[82vh] flex items-center overflow-hidden pt-20 pb-12 md:pt-28 md:pb-16">
+      {/* Section A: Full-Bleed Editorial Hero Banner (4 strict elements) */}
+      <section className="relative bg-forest min-h-[70vh] md:min-h-[80vh] flex items-center overflow-hidden pt-24 pb-12 md:pt-28 md:pb-16">
         {!heroImageError && (
           <img
             src="/images/glp1-hub-hero.jpg"
@@ -202,31 +202,43 @@ export const Glp1Hub: React.FC = () => {
 
         <div className="relative z-20 max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl text-left">
-            <p className="text-cream/85 text-[11px] sm:text-xs font-semibold tracking-wider sm:tracking-[0.18em] uppercase leading-snug mb-3">
-              GLP-1 STRENGTH &amp; LIFESTYLE SUPPORT · CHRISTCHURCH &amp; ONLINE
+            <p className="text-[#C6E24A] text-[11px] sm:text-xs font-semibold tracking-wider sm:tracking-[0.18em] uppercase leading-snug mb-3">
+              GLP-1 MUSCLE &amp; ENERGY SUPPORT
             </p>
-            <h1 className="text-cream font-serif text-3xl sm:text-5xl md:text-[3.25rem] tracking-tight leading-[1.12] text-balance mb-4 md:mb-5">
-              Losing weight on a <span className="whitespace-nowrap">GLP-1?</span> Let's make sure you keep your strength and energy too.
+            <h1 className="text-cream font-serif text-3xl sm:text-5xl md:text-[3.25rem] tracking-tight leading-[1.12] text-balance mb-4">
+              GLP-1 Strength Training to Protect Muscle.
             </h1>
-            <p className="text-cream/90 text-sm sm:text-lg leading-relaxed max-w-xl mb-6 md:mb-8">
-              When weight drops quickly, your body can lose muscle alongside fat. Here is how practical strength training and simple everyday protein habits help you feel strong, capable, and in control—working calmly alongside your prescribing doctor.
+            <p className="text-cream/90 text-sm sm:text-lg leading-relaxed max-w-xl mb-6">
+              Keep strength and everyday energy while losing weight, with practical lifting and protein habits.
             </p>
 
-            <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-              <Link
-                to="/assessment"
-                className="w-full sm:w-auto inline-flex items-center justify-center bg-citron text-forest hover:brightness-95 border border-forest/20 rounded-xl px-6 py-3.5 text-sm font-semibold tracking-tight transition-all shadow-lg whitespace-nowrap"
-              >
-                Take the 2-Min GLP-1 Fitness Check →
-              </Link>
-              <Link
-                to="/book"
-                className="inline-flex items-center justify-center sm:justify-start text-sm font-semibold text-cream underline underline-offset-4 hover:text-citron transition-colors whitespace-nowrap py-1"
-              >
-                Or book a free 15-min chat with Hayden →
-              </Link>
-            </div>
+            <Link
+              to="/assessment"
+              className="w-full sm:w-auto inline-flex items-center justify-center bg-[#C6E24A] text-[#18181B] hover:brightness-95 border border-[#18181B]/15 rounded-lg px-7 py-3.5 text-sm font-bold tracking-tight transition-all shadow-lg whitespace-nowrap"
+            >
+              <span>Take the 2-Min Assessment</span>
+              <ArrowRight className="w-4 h-4 ml-2 shrink-0" />
+            </Link>
+
+            <p className="text-xs text-cream/85 mt-3">
+              Works alongside your prescribing GP across NZ.
+            </p>
           </div>
+        </div>
+      </section>
+
+      {/* Section 2: Relocated Context & Direct Chat Option */}
+      <section aria-label="Strength support alongside GLP-1 medications" className="bg-quiet border-b border-forest/10 py-8 md:py-10 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <p className="text-sm sm:text-base text-forest/90 leading-relaxed max-w-3xl">
+            When weight drops quickly, your body can lose muscle alongside fat. Practical strength training and simple everyday protein habits help you feel strong, capable, and in control while working calmly alongside your prescribing doctor.
+          </p>
+          <Link
+            to="/book"
+            className="shrink-0 inline-flex items-center justify-center bg-cream hover:bg-forest hover:text-cream text-forest border border-forest/25 rounded-lg px-5 py-3 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap"
+          >
+            Or book a free 15-min chat with Hayden →
+          </Link>
         </div>
       </section>
 
@@ -240,7 +252,7 @@ export const Glp1Hub: React.FC = () => {
                 <span>STARTS MONDAY 30 NOVEMBER · 6-WEEK INTAKE</span>
               </div>
               <h2 className="font-serif text-2xl sm:text-3xl text-cream tracking-tight text-balance">
-                Summer Momentum (30 Nov – 8 Jan) — $149 NZD
+                Summer Momentum (30 Nov - 8 Jan), $149 NZD
               </h2>
               <p className="text-sm sm:text-base text-cream/85 leading-relaxed">
                 Heading into Christmas and summer BBQs on a GLP-1? Six weeks of manageable movement, travel workouts, and our Festive Food &amp; Social Coping Guide so you enjoy the holidays without worrying about going backwards.
@@ -366,7 +378,7 @@ export const Glp1Hub: React.FC = () => {
           </div>
 
           <Link
-            to="/articles"
+            to="/blog"
             className="inline-flex items-center text-sm font-semibold text-forest hover:opacity-75 transition-opacity whitespace-nowrap shrink-0"
           >
             Read All Articles →
@@ -379,7 +391,7 @@ export const Glp1Hub: React.FC = () => {
               key={guide.slug}
               className="group bg-quiet/70 rounded-2xl border border-forest/15 overflow-hidden shadow-sm flex flex-col justify-between h-full hover:border-forest/30 transition-colors"
             >
-              <Link to={`/articles/${guide.slug}`} className="block aspect-[16/10] overflow-hidden bg-quiet relative">
+              <Link to={`/blog/${guide.slug}`} className="block aspect-[16/10] overflow-hidden bg-quiet relative">
                 <ArticleCardImage
                   src={guide.imageUrl}
                   alt={guide.imageAlt}
@@ -394,7 +406,7 @@ export const Glp1Hub: React.FC = () => {
                     <span aria-hidden="true">·</span>
                     <span className="tabular-nums">{guide.readTime}</span>
                   </div>
-                  <Link to={`/articles/${guide.slug}`} className="block">
+                  <Link to={`/blog/${guide.slug}`} className="block">
                     <h3 className="font-serif text-xl text-forest font-semibold tracking-tight mb-2.5 leading-snug group-hover:opacity-80 transition-opacity">
                       {guide.title}
                     </h3>
@@ -406,7 +418,7 @@ export const Glp1Hub: React.FC = () => {
 
                 <div className="pt-4 border-t border-forest/10 mt-auto">
                   <Link
-                    to={`/articles/${guide.slug}`}
+                    to={`/blog/${guide.slug}`}
                     className="inline-flex items-center text-xs sm:text-sm font-semibold text-forest hover:opacity-75 transition-opacity whitespace-nowrap"
                   >
                     <BookOpen className="w-4 h-4 mr-1.5 shrink-0" />
@@ -432,7 +444,7 @@ export const Glp1Hub: React.FC = () => {
                 Supporting your patients alongside medical care.
               </h2>
               <p className="text-sm sm:text-base text-forest/85 leading-relaxed">
-                WRK Personal Training provides practical, non-clinical strength and lifestyle coaching for adults prescribed GLP-1 medications—helping patients preserve lean muscle, physical function, and sustainable habits while remaining strictly within personal training scope.
+                WRK Personal Training provides practical, non-clinical strength and lifestyle coaching for adults prescribed GLP-1 medications, helping patients preserve lean muscle, physical function, and sustainable habits while remaining strictly within personal training scope.
               </p>
             </div>
 
@@ -449,7 +461,7 @@ export const Glp1Hub: React.FC = () => {
           <div className="mt-6 pt-5 border-t border-forest/15 flex items-start gap-3 text-xs text-forest/75 leading-relaxed">
             <ShieldCheck className="w-4 h-4 text-forest shrink-0 mt-0.5" />
             <p>
-              <strong>Scope clarity:</strong> Hayden Richards is a personal trainer with 20+ years on the gym floor—not a medical clinician, prescriber, physiotherapist, or clinical dietitian. Always follow your prescribing clinician's guidance regarding GLP-1 medication, dosing, and medical care.
+              <strong>Scope clarity:</strong> Hayden Richards is a personal trainer with 20+ years on the gym floor, not a medical clinician, prescriber, physiotherapist, or clinical dietitian. Always follow your prescribing clinician's guidance regarding GLP-1 medication, dosing, and medical care.
             </p>
           </div>
         </div>

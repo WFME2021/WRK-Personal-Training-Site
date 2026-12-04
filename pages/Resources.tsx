@@ -23,8 +23,8 @@ export const Resources: React.FC = () => {
   return (
     <>
       <SeoHead 
-        title="Clinical Evidence & Resources | WRK Personal Training"
-        description="Review the Clinical Evidence & Resources backing our GLP-1 training methodologies. Explore medical studies on muscle preservation and metabolic support."
+        title="Research Evidence & Scientific Resources | WRK Personal Training"
+        description="Review the published sports science research backing our GLP-1 strength training and muscle preservation coaching methods."
       />
       
       <div className="flex flex-col w-full min-h-screen bg-cream text-forest pb-24 selection:bg-citron selection:text-forest">
@@ -32,8 +32,11 @@ export const Resources: React.FC = () => {
           imageSrc="/images/banner-articles.jpg"
           imageAlt="Calm study desk with notebook, coffee, and natural light"
           eyebrow="PEER-REVIEWED SPORTS SCIENCE"
-          title="Clinical Evidence & Scientific Resources"
-          subtitle="At WRK Personal Training, our frameworks are entirely built on peer-reviewed sports science, clinical nutrition guidelines, and medical weight loss research."
+          title="Research Evidence and Scientific Resources."
+          subtitle="Published sports science and nutrition studies backing our strength and muscle preservation methods."
+          ctaLabel="Take the Free Assessment"
+          ctaTo="/assessment"
+          microTrust="Educational research references only. Not medical advice."
           maxWidthClass="max-w-4xl"
         />
 
@@ -62,7 +65,7 @@ export const Resources: React.FC = () => {
                     <em>Incretin-Based Weight Loss Pharmacotherapy: Can Resistance Exercise Interventions Counteract Lean Mass Loss?</em> (2024). Published in <strong>PubMed / Sports Medicine</strong>. This landmark review examines how GLP-1 treatments elicit significant lean mass drops (averaging up to 6kg) and outlines why a structured resistance training programme is a mandatory adjunct to optimise body composition.
                   </li>
                   <li className="pl-4 border-l-2 border-forest">
-                    <em>Strategies for Minimising Muscle Loss During Use of Incretin-Mimetic Drugs for the Treatment of Obesity</em> (2024). Published in <strong>PMC / Obesity Journals</strong>. This clinical paper highlights the essential role of progressive resistance workloads combined with clinical lifestyle interventions to avoid rapid metabolic drop-offs.
+                    <em>Strategies for Minimising Muscle Loss During Use of Incretin-Mimetic Drugs for the Treatment of Obesity</em> (2024). Published in <strong>PMC / Obesity Journals</strong>. This paper highlights the essential role of progressive resistance workloads combined with lifestyle interventions to avoid rapid metabolic drop-offs.
                   </li>
                 </ul>
               </div>
@@ -94,7 +97,7 @@ export const Resources: React.FC = () => {
           {/* Protein */}
           <section id="protein" className="space-y-6 scroll-mt-24">
             <div className="space-y-2">
-              <h2 className="font-display text-[28px] md:text-[32px] uppercase text-forest">🍳 Target Protein Thresholds Under Clinical Suppression</h2>
+              <h2 className="font-display text-[28px] md:text-[32px] uppercase text-forest">🍳 Target Protein Thresholds During Appetite Suppression</h2>
             </div>
             
             <div className="space-y-4 font-sans text-[16px] text-forest/85 leading-[1.6]">
@@ -106,10 +109,10 @@ export const Resources: React.FC = () => {
                 <h3 className="font-bold text-forest text-[18px]">Supporting Literature:</h3>
                 <ul className="space-y-4">
                   <li className="pl-4 border-l-2 border-forest">
-                    <em>The Role of Whey Protein in Maintaining Fat-Free Mass and Improving Body Composition After GLP-1 therapy</em> (2025). Published in <strong>MDPI / Interventional Studies</strong>. A double-blind, placebo-controlled clinical trial illustrating that targeted whey protein supplementation directly mitigates lean mass wasting during rapid physical transformations.
+                    <em>The Role of Whey Protein in Maintaining Fat-Free Mass and Improving Body Composition After GLP-1 therapy</em> (2025). Published in <strong>MDPI / Interventional Studies</strong>. A double-blind, placebo-controlled trial illustrating that targeted whey protein supplementation directly mitigates lean mass wasting during rapid physical transformations.
                   </li>
                   <li className="pl-4 border-l-2 border-forest">
-                    <em>Inadequate Protein Intake after GLP-1 therapy: Effects on Body Composition</em> (2018). Published in <strong>Clinical Nutrition</strong>. This nursing review establishes that prescription GLP-1 volumes struggle to exceed 60g of protein from food alone, cementing the requirement for clinical tracking models.
+                    <em>Inadequate Protein Intake after GLP-1 therapy: Effects on Body Composition</em> (2018). Published in <strong>Clinical Nutrition</strong>. This review establishes that reduced food volumes struggle to exceed 60g of protein from food alone, highlighting the value of structured protein tracking.
                   </li>
                 </ul>
               </div>
@@ -125,7 +128,7 @@ export const Resources: React.FC = () => {
             
             <div className="space-y-4 font-sans text-[16px] text-forest/85 leading-[1.6]">
               <p>
-                <strong>The Science:</strong> While long-duration cardio supports aerobic pathways, it fails to trigger the neurological and physical signals required to preserve muscle tissue during a clinical calorie deficit. Short, high-intensity, low-fatigue strength work safely counteracts lean tissue drop.
+                <strong>The Science:</strong> While long-duration cardio supports aerobic pathways, it fails to trigger the neurological and physical signals required to preserve muscle tissue during a large calorie deficit. Short, high-intensity, low-fatigue strength work safely counteracts lean tissue drop.
               </p>
               
               <div className="space-y-3 bg-quiet p-6 rounded-[16px] border border-forest/15">
@@ -187,10 +190,10 @@ export const Resources: React.FC = () => {
           {/* Closing Dual-Track CTA Banner */}
           <section className="bg-forest border border-forest-deep text-cream rounded-[20px] p-8 md:p-10 text-center space-y-6 mt-12">
             <h2 className="font-display text-[26px] md:text-[34px] uppercase text-cream tracking-tight">
-              Put the Clinical Research Into Practice.
+              Put the Research Into Practice.
             </h2>
             <p className="font-sans text-[15px] md:text-[16px] text-cream/85 max-w-2xl mx-auto leading-relaxed">
-              Whether managing patients on GLP-1 therapy or navigating medical weight loss yourself, we turn these clinical trials into safe, minimum-effective-dose strength training.
+              Whether referring patients on GLP-1 therapy or training yourself, we turn published exercise science into safe, minimum-effective-dose strength routines.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
               <Link

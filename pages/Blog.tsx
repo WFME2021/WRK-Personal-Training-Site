@@ -69,9 +69,9 @@ export const Blog: React.FC = () => {
   const schema = {
     "@context": "https://schema.org",
     "@type": "Blog",
-    "name": "WRK GLP-1 Fitness Library",
+    "name": "WRK Fitness Articles",
     "url": "https://www.wrkpersonaltraining.co.nz/blog",
-    "description": "Evidence-informed guides and essays on strength training, lean muscle preservation, protein fuelling, and sustainable habits alongside medical weight loss.",
+    "description": "Evidence-informed WRK fitness articles on strength training, lean muscle preservation, protein pacing, and sustainable habits.",
     "publisher": {
       "@type": "HealthAndFitnessBusiness",
       "name": "WRK Personal Training"
@@ -81,28 +81,27 @@ export const Blog: React.FC = () => {
   return (
     <>
       <SeoHead
-        title="GLP-1 Fitness Library | Training, Nutrition & Weight Loss | WRK"
-        description="Read the WRK GLP-1 Fitness Library for evidence-informed guidance on strength training, muscle preservation, nutrition, and sustainable habits after weight loss."
+        title="Strength, Nutrition & GLP-1 Articles | WRK Personal Training"
+        description="Evidence-informed WRK fitness articles on strength training, protein pacing, hydration, and everyday habits."
         schema={schema}
       />
       <div className="bg-canvas text-charcoal min-h-screen font-sans selection:bg-spruce-800 selection:text-sand-50">
         
-        {/* 1. Masthead Header */}
+        {/* 1. Masthead Header (Strict 4 Elements) */}
         <PageHeroBanner
           imageSrc="/images/banner-articles.jpg"
           imageAlt="Sunlit oak study table with a notebook and ceramic coffee mug"
           align="center"
-          eyebrow="EVIDENCE-BASED GUIDES & ESSAYS"
-          title={
-            <>
-              The GLP-1 Fitness <span className="italic text-citron">Library.</span>
-            </>
-          }
-          subtitle="Practical guidance for training, low-appetite fuelling, and long-term capability alongside medical weight loss."
+          eyebrow="WRK FITNESS ARTICLES · PLAIN ENGLISH"
+          title="Strength, Protein, and GLP-1 Articles."
+          subtitle="Practical guides for strength training, low-appetite fuelling, and long-term capability."
+          ctaLabel="Browse Latest Guides"
+          ctaHref="#article-library"
+          microTrust="Evidence-informed training and nutrition notes by Hayden Richards."
         />
 
         {/* 2. Horizontal Category Filter Bar */}
-        <div className="max-w-6xl mx-auto px-6 pt-10 mb-12">
+        <div id="article-library" className="max-w-6xl mx-auto px-6 pt-10 mb-12 scroll-mt-24">
           <div className="flex items-center justify-start md:justify-center gap-2 overflow-x-auto pb-2 scrollbar-none">
             {CATEGORIES.map(category => {
               const isActive = activeCategory === category;

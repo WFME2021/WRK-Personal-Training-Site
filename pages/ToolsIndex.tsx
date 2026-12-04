@@ -20,31 +20,35 @@ export const ToolsIndex: React.FC = () => {
   return (
     <>
       <SeoHead
-        title="GLP-1 Tools & Calculators | Protein, Hydration & TDEE | WRK"
-        description="Free, evidence-based GLP-1 Tools & Calculators: calculate your daily protein targets, estimate hydration and electrolyte needs, and determine your baseline TDEE."
+        title="GLP-1 Nutrition & TDEE Calculators | WRK Personal Training"
+        description="Free GLP-1 nutrition calculators to estimate daily protein targets, hydration needs, and baseline calories and macros."
       />
       <div className="bg-cream text-forest min-h-screen font-sans selection:bg-forest selection:text-cream">
         
-        {/* 1. Hero Header */}
+        {/* 1. Hero Header (Strict 4 Elements) */}
         <PageHeroBanner
           imageSrc="/images/banner-tools.jpg"
           imageAlt="Kettlebells, carafe of water, and notebook in a calm sunlit studio"
           align="center"
-          eyebrow="PRACTICAL RESOURCES · EVIDENCE-BASED UTILITY"
-          title={
-            <>
-              GLP-1 Tools &amp; <span className="italic text-citron">Calculators.</span>
-            </>
-          }
-          subtitle="Simple, objective starting points to help you safeguard lean muscle, resting metabolic rate, and physical capability alongside medical weight management while your appetite and routine change."
-        >
-          <div className="mt-6 inline-block bg-forest-deep/75 border border-cream/25 rounded-full px-4 py-1.5 text-xs text-cream/90 font-medium backdrop-blur-sm">
-            Note: These tools provide evidence-based starting estimates, not medical prescriptions.
-          </div>
-        </PageHeroBanner>
+          eyebrow="PRACTICAL TOOLS · STARTING TARGETS"
+          title="GLP-1 Nutrition and Energy Calculators."
+          subtitle="Simple starting estimates for daily protein, hydration, and calories while your appetite and routine shift."
+          ctaLabel="Choose a Calculator"
+          ctaHref="#calculator-suite"
+          microTrust="Free tools · Evidence-informed starting points, not medical prescriptions."
+        />
 
         {/* 2. The 3 Core Calculators */}
-        <section className="py-16 px-6 max-w-6xl mx-auto">
+        <section id="calculator-suite" className="py-14 px-6 max-w-6xl mx-auto scroll-mt-24">
+          <div className="max-w-3xl mx-auto text-center mb-10 space-y-3">
+            <p className="text-sm sm:text-base text-forest/80 leading-relaxed">
+              Objective starting points to help you safeguard lean muscle, resting metabolic rate, and physical capability while your appetite and weekly routine adjust.
+            </p>
+            <p className="inline-block bg-quiet border border-forest/15 rounded-lg px-4 py-2 text-xs text-forest/80 font-medium">
+              Note: These calculators provide evidence-informed starting estimates, not medical prescriptions.
+            </p>
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             
             {/* Card 1: Protein Target Calculator */}

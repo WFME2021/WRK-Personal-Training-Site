@@ -65,8 +65,8 @@ export const SELF_GUIDED_PLANS: SelfGuidedPlan[] = [
       'You prefer structured sessions inside The WRK Training App rather than guessing how far to push each day.',
     ],
     lookElsewhereIf: [
-      'You already run 5 kilometres comfortably without stopping—look at 5K to Half Marathon or Strength and Running instead.',
-      'You need individualised injury rehabilitation or ACC-guided return-to-running care—book a 1:1 consult first.',
+      'You already run 5 kilometres comfortably without stopping. Look at 5K to Half Marathon or Strength and Running instead.',
+      'You need individualised injury rehabilitation or ACC-guided return-to-running care. Book a 1:1 consult first.',
       'You are looking for a guaranteed race-time outcome or weekly 1:1 coaching check-ins.',
     ],
     weeklyRhythm: [
@@ -94,7 +94,7 @@ export const SELF_GUIDED_PLANS: SelfGuidedPlan[] = [
       {
         question: 'Is nutrition guidance or 1:1 coaching included?',
         answer:
-          'You receive a general 7-day example meal plan with practical NZ food swaps and automated weekly guidance notes inside the app—distinct from 1:1 coaching or dietetic prescribing.',
+          'You receive a general 7-day example meal plan with practical NZ food swaps and automated weekly guidance notes inside the app, separate from 1:1 coaching or dietetic prescribing.',
       },
       {
         question: 'Should I check with my doctor before starting?',
@@ -125,7 +125,7 @@ export const SELF_GUIDED_PLANS: SelfGuidedPlan[] = [
     ],
     lookElsewhereIf: [
       'You already train regularly at home and are ready for Phase Two or resistance-band progressions.',
-      'You have access to a commercial gym and want barbell, cable, and machine workouts—choose Gym Beginner Phase One.',
+      'You have access to a commercial gym and want barbell, cable, and machine workouts. Choose Gym Beginner Phase One.',
       'You need hands-on injury rehabilitation, ACC care, or 1:1 weekly coach feedback.',
     ],
     weeklyRhythm: [
@@ -183,8 +183,8 @@ export const SELF_GUIDED_PLANS: SelfGuidedPlan[] = [
       'You enjoy logging workouts inside The WRK Training App three days a week.',
     ],
     lookElsewhereIf: [
-      'You are brand new to strength exercise—begin with Home Beginner Phase One first.',
-      'You want resistance-band training straight away—check Home Beginner Phase Three once you have the basics down.',
+      'You are brand new to strength exercise. Begin with Home Beginner Phase One first.',
+      'You want resistance-band training straight away. Check Home Beginner Phase Three once you have the basics down.',
       'You require personalised rehab modifications or 1:1 weekly coaching.',
     ],
     weeklyRhythm: [
@@ -212,7 +212,7 @@ export const SELF_GUIDED_PLANS: SelfGuidedPlan[] = [
       {
         question: 'Are nutrition examples and weekly check-in notes included?',
         answer:
-          'Yes—you get WRK’s general 7-day example meal plan with practical NZ swaps plus automated weekly app prompts (separate from 1:1 coaching or dietetic care).',
+          'Yes, you get WRK’s general 7-day example meal plan with practical NZ swaps plus automated weekly app prompts (separate from 1:1 coaching or dietetic care).',
       },
       {
         question: 'Where do I go after completing Phase Two?',
@@ -242,8 +242,8 @@ export const SELF_GUIDED_PLANS: SelfGuidedPlan[] = [
       'You want three reliable home strength sessions per week without buying bulky gym machines.',
     ],
     lookElsewhereIf: [
-      'You do not have resistance bands yet or are starting from scratch—start with Home Beginner Phase One.',
-      'You prefer training on commercial gym machines and dumbbells—explore Gym Beginner Phases 1–3.',
+      'You do not have resistance bands yet or are starting from scratch. Start with Home Beginner Phase One.',
+      'You prefer training on commercial gym machines and dumbbells. Explore Gym Beginner Phases 1-3.',
       'You need bespoke post-injury programming or 1:1 personal check-ins.',
     ],
     weeklyRhythm: [
@@ -271,7 +271,7 @@ export const SELF_GUIDED_PLANS: SelfGuidedPlan[] = [
       {
         question: 'Does this include 1:1 coaching feedback?',
         answer:
-          'No—self-guided plans provide workouts, video demos, automated weekly guidance prompts, and a general 7-day example meal plan with NZ swaps. Book 1:1 coaching if you want personal feedback.',
+          'No. Self-guided plans provide workouts, video demos, automated weekly guidance prompts, and a general 7-day example meal plan with NZ swaps. Book 1:1 coaching if you want personal feedback.',
       },
       {
         question: 'Can I swap workouts around my work week?',
@@ -301,7 +301,7 @@ export const SELF_GUIDED_PLANS: SelfGuidedPlan[] = [
       'You want a calm three-day-per-week foundation without intimidating routines.',
     ],
     lookElsewhereIf: [
-      'You prefer training exclusively at home without gym access—choose Home Beginner Phase One.',
+      'You prefer training exclusively at home without gym access. Choose Home Beginner Phase One.',
       'You already lift consistently on a gym floor and want Phase Two or Phase Three progressions.',
       'You want live hands-on form coaching in Christchurch or bespoke rehab support.',
     ],
@@ -320,7 +320,7 @@ export const SELF_GUIDED_PLANS: SelfGuidedPlan[] = [
       {
         question: 'Will I feel out of place if I am new to gym equipment?',
         answer:
-          'Phase One is designed specifically for beginners—every movement comes with clear video demonstrations inside The WRK Training App so you can check setup before starting.',
+          'Phase One is designed specifically for beginners: every movement comes with clear video demonstrations inside The WRK Training App so you can check setup before starting.',
       },
       {
         question: 'Does this work in any standard New Zealand gym?',
@@ -330,7 +330,7 @@ export const SELF_GUIDED_PLANS: SelfGuidedPlan[] = [
       {
         question: 'Is a meal plan included?',
         answer:
-          'It includes a general 7-day example meal plan with practical NZ swaps to illustrate portions and protein alongside your training—not a personalised dietetic plan.',
+          'It includes a general 7-day example meal plan with practical NZ swaps to illustrate portions and protein alongside your training, rather than a personalised dietetic plan.',
       },
       {
         question: 'What comes after Gym Beginner Phase One?',
@@ -360,8 +360,8 @@ export const SELF_GUIDED_PLANS: SelfGuidedPlan[] = [
       'You want balanced gym-floor strength training capped at three sessions a week.',
     ],
     lookElsewhereIf: [
-      'You have never trained on a gym floor before—start with Gym Beginner Phase One first.',
-      'You prefer home workouts using bodyweight or bands—look at the Home group instead.',
+      'You have never trained on a gym floor before. Start with Gym Beginner Phase One first.',
+      'You prefer home workouts using bodyweight or bands. Look at the Home group instead.',
       'You need 1:1 technique feedback or individual injury adjustments.',
     ],
     weeklyRhythm: [
@@ -389,7 +389,7 @@ export const SELF_GUIDED_PLANS: SelfGuidedPlan[] = [
       {
         question: 'Are weekly coaching messages automated?',
         answer:
-          'Yes. You receive scheduled weekly guidance notes in the app plus a general 7-day example meal plan with swaps—separate from 1:1 personal coaching.',
+          'Yes. You receive scheduled weekly guidance notes in the app plus a general 7-day example meal plan with swaps, separate from 1:1 personal coaching.',
       },
       {
         question: 'What is the next block after Phase Two?',
@@ -419,8 +419,8 @@ export const SELF_GUIDED_PLANS: SelfGuidedPlan[] = [
       'You want sustainable strength gains without living in the gym five or six days a week.',
     ],
     lookElsewhereIf: [
-      'You are completely new to gym machines and free weights—start with Gym Beginner Phase One.',
-      'You want to combine gym lifting with structured running days—see Strength and Running instead.',
+      'You are completely new to gym machines and free weights. Start with Gym Beginner Phase One.',
+      'You want to combine gym lifting with structured running days. See Strength and Running instead.',
       'You require custom programming around specific injuries or 1:1 accountability.',
     ],
     weeklyRhythm: [
@@ -453,7 +453,7 @@ export const SELF_GUIDED_PLANS: SelfGuidedPlan[] = [
       {
         question: 'Can I move to 1:1 coaching after finishing Phase Three?',
         answer:
-          'Yes—whenever you want personalised programming or live technique eyes in Addington or online, you can transition smoothly to 1:1 coaching.',
+          'Yes. Whenever you want personalised programming or live technique eyes in Addington or online, you can transition smoothly to 1:1 coaching.',
       },
     ],
   },
@@ -478,8 +478,8 @@ export const SELF_GUIDED_PLANS: SelfGuidedPlan[] = [
       'You want four total weekly sessions paced thoughtfully so heavy legs do not ruin your runs.',
     ],
     lookElsewhereIf: [
-      'You are aiming purely to build from 5K to half-marathon distance—choose 5K to Half Marathon instead.',
-      'You are starting running from zero—begin with Couch to 5K first.',
+      'You are aiming purely to build from 5K to half-marathon distance. Choose 5K to Half Marathon instead.',
+      'You are starting running from zero. Begin with Couch to 5K first.',
       'You need bespoke coaching adjustments around injuries or personalised nutrition macros.',
     ],
     weeklyRhythm: [
@@ -492,12 +492,12 @@ export const SELF_GUIDED_PLANS: SelfGuidedPlan[] = [
       { day: 'Sun', label: 'Rest & Recovery', type: 'recovery' },
     ],
     rhythmNote:
-      'Two gym strength workouts paired with two runs per week—four total sessions with clear recovery spacing.',
+      'Two gym strength workouts paired with two runs per week, keeping four total sessions with clear recovery spacing.',
     faqs: [
       {
         question: 'Is this a half-marathon or race-specific plan?',
         answer:
-          'No. Strength and Running focuses on balanced general fitness—combining two strength sessions and two runs per week rather than chasing a specific race distance.',
+          'No. Strength and Running focuses on balanced general fitness, combining two strength sessions and two runs per week rather than chasing a specific race distance.',
       },
       {
         question: 'Why two strength sessions and two runs per week?',
@@ -507,7 +507,7 @@ export const SELF_GUIDED_PLANS: SelfGuidedPlan[] = [
       {
         question: 'Can I shift days to suit work and family?',
         answer:
-          'Yes—arrange sessions inside The WRK Training App to suit your week, aiming to keep a recovery gap after heavier lower-body work where practical.',
+          'Yes. Arrange sessions inside The WRK Training App to suit your week, aiming to keep a recovery gap after heavier lower-body work where practical.',
       },
       {
         question: 'Does this include 1:1 check-ins?',
@@ -537,8 +537,8 @@ export const SELF_GUIDED_PLANS: SelfGuidedPlan[] = [
       'You value built-in recovery spacing as weekly long runs gradually extend.',
     ],
     lookElsewhereIf: [
-      'You are not yet comfortable running 5 kilometres continuously—start with Couch to 5K first.',
-      'You want two dedicated gym strength days alongside running—choose Strength and Running instead.',
+      'You are not yet comfortable running 5 kilometres continuously. Start with Couch to 5K first.',
+      'You want two dedicated gym strength days alongside running. Choose Strength and Running instead.',
       'You are looking for a guaranteed finish time or personalised 1:1 race-strategy coaching.',
     ],
     weeklyRhythm: [
@@ -556,7 +556,7 @@ export const SELF_GUIDED_PLANS: SelfGuidedPlan[] = [
       {
         question: 'Does this plan promise a specific half-marathon finish time?',
         answer:
-          'No. The programme focuses on sensible, progressive aerobic preparation towards half-marathon distance—no finish-time guarantees.',
+          'No. The programme focuses on sensible, progressive aerobic preparation towards half-marathon distance, with no finish-time guarantees.',
       },
       {
         question: 'Can I train on footpaths, trails, or a treadmill?',
@@ -566,12 +566,12 @@ export const SELF_GUIDED_PLANS: SelfGuidedPlan[] = [
       {
         question: 'What if I notice tendon or joint niggles as distance grows?',
         answer:
-          'Never push through persistent joint or tendon pain—check in with a qualified physiotherapist or clinician promptly.',
+          'Never push through persistent joint or tendon pain. Check in with a qualified physiotherapist or clinician promptly.',
       },
       {
         question: 'What nutrition and app support are included?',
         answer:
-          'You get WRK’s general 7-day example meal plan with everyday NZ swaps and automated weekly guidance notes inside the app—not an individual dietitian prescription.',
+          'You get WRK’s general 7-day example meal plan with everyday NZ swaps and automated weekly guidance notes inside the app, rather than an individual dietitian prescription.',
       },
     ],
   },
@@ -593,10 +593,10 @@ export const SELF_GUIDED_PLANS: SelfGuidedPlan[] = [
     forYouIf: [
       'You are an independent adult aged 60+ looking for joint-friendly strength, balance, and mobility work.',
       'You prefer calm, purposeful sessions with clear video demonstrations rather than fast-paced group classes.',
-      'You want to support everyday capability—carrying groceries, climbing hills, and getting up and down comfortably.',
+      'You want to support everyday capability: carrying groceries, climbing hills, and getting up and down comfortably.',
     ],
     lookElsewhereIf: [
-      'You need supervised clinical rehabilitation, fall-prevention physiotherapy, or ACC care—consult a doctor or physiotherapist first.',
+      'You need supervised physiotherapy rehabilitation, fall-prevention care, or ACC treatment. Consult a doctor or physiotherapist first.',
       'You prefer live hands-on technique coaching in Addington or 1:1 online support.',
       'You are looking for high-frequency bodybuilding splits or competitive endurance training.',
     ],
@@ -630,7 +630,7 @@ export const SELF_GUIDED_PLANS: SelfGuidedPlan[] = [
       {
         question: 'Are nutrition examples and check-ins included?',
         answer:
-          'You receive a general 7-day example meal plan with everyday NZ swaps and automated weekly focus notes inside the app—distinct from 1:1 coaching or clinical dietetic care.',
+          'You receive a general 7-day example meal plan with everyday NZ swaps and automated weekly focus notes inside the app, separate from 1:1 coaching or dietitian care.',
       },
     ],
   },

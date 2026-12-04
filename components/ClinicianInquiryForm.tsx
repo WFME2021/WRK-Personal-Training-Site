@@ -65,7 +65,7 @@ Medical Centre & Suburb: ${formData.medicalCentre.trim()}
 Clinic Email: ${formData.clinicEmail.trim()}
 Request Type: ${formData.requestType}
 
-Delivery Address / Clinical Note:
+Delivery Address / Practice Note:
 ${formData.clinicalNote.trim() || '(No additional note provided)'}`,
         }),
       });
@@ -221,10 +221,10 @@ ${formData.clinicalNote.trim() || '(No additional note provided)'}`,
             </div>
           </div>
 
-          {/* Delivery Address / Clinical Note */}
+          {/* Delivery Address / Practice Note */}
           <div>
             <label htmlFor="clinical-note" className="block text-xs uppercase tracking-wider font-semibold text-forest/85 mb-2">
-              Delivery Address / Clinical Note
+              Delivery Address / Practice Note
             </label>
             <textarea
               id="clinical-note"

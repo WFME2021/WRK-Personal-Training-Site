@@ -22,7 +22,13 @@ async function startServer() {
   // Parse JSON bodies
   app.use(express.json({ limit: '50mb' }));
 
-  // SEO 301 Redirects for old URLs
+  // SEO 301 Redirects for duplicate & legacy URLs
+  app.get("/studio", (req, res) => res.redirect(301, "/personal-training"));
+  app.get("/online", (req, res) => res.redirect(301, "/online-coaching"));
+  app.get("/glp1-toolkit", (req, res) => res.redirect(301, "/toolkit"));
+  app.get("/articles", (req, res) => res.redirect(301, "/blog"));
+  app.get("/articles/:slug", (req, res) => res.redirect(301, `/blog/${req.params.slug}`));
+  app.get("/glp1", (req, res) => res.redirect(301, "/glp-1"));
   app.get("/42-day-reset", (req, res) => res.redirect(301, "/programs"));
   app.get("/fitness-challenge-nz", (req, res) => res.redirect(301, "/programs"));
   app.get("/personal-trainer-christchurch", (req, res) => res.redirect(301, "/personal-training"));
@@ -31,7 +37,7 @@ async function startServer() {
   app.get("/corporate", (req, res) => res.redirect(301, "/corporate-wellness"));
   app.get("/workplace-wellness-program-nz", (req, res) => res.redirect(301, "/corporate-wellness"));
   app.get("/14-day-fat-loss-foundations", (req, res) => res.redirect(301, "/programs"));
-  app.get("/couch-to-5km", (req, res) => res.redirect(301, "/programs"));
+  app.get("/couch-to-5km", (req, res) => res.redirect(301, "/plans/couch-to-5k"));
   app.get("/calorie-calculator", (req, res) => res.redirect(301, "/tools/tdee-calculator"));
   app.get("/tools/1rm-estimator", (req, res) => res.redirect(301, "/tools"));
 
@@ -792,7 +798,7 @@ Submitted from /online-coaching via WRK Coaching Engine
             from: process.env.SMTP_FROM || process.env.SMTP_USER || '"WRK Website" <info@wrkpersonaltraining.co.nz>',
             to: `${process.env.CONTACT_EMAIL || 'wfme2021@gmail.com'}, info@wrkpersonaltraining.co.nz`,
             replyTo: email,
-            subject: `New GLP-1 Fitness Assessment — ${name ? `${name} (` : ''}${overallScore}/100${name ? ')' : ''}`,
+            subject: `New GLP-1 Fitness Assessment - ${name ? `${name} (` : ''}${overallScore}/100${name ? ')' : ''}`,
             text: `=== New GLP-1 Assessment Unlocked ===
 Name: ${name || 'N/A'}
 Email: ${email}
@@ -1145,7 +1151,7 @@ Resource: 14-Day Fat Loss Foundations Guide (PDF Lead Magnet)`,
                 <ol style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.8;">
                   <li><strong>3 Solid Meals Per Day:</strong> Build regular eating intervals that eliminate perpetual snacking and provide stable blood glucose.</li>
                   <li><strong>Protein at Every Meal (30/40/30 Balance):</strong> Aim for a balanced plate of roughly 30% high-quality protein, 40% unrefined carbohydrates, and 30% healthy fats to maintain muscle protein synthesis.</li>
-                  <li><strong>High-Fibre Fruits & Vegetables:</strong> Prioritise whole vegetables and fruits to optimize gut motility, micronutrient intake, and fullness.</li>
+                  <li><strong>High-Fibre Fruits & Vegetables:</strong> Prioritise whole vegetables and fruits to optimise gut motility, micronutrient intake, and fullness.</li>
                   <li><strong>Planned Snacks Over Grazing:</strong> If snacking, choose intentional protein anchors (cottage cheese, Greek yoghurt, boiled eggs) rather than impulsive grazing.</li>
                   <li><strong>Eliminating Liquid Calories:</strong> Replace sweetened drinks, commercial fruit juices, and syrup-laden coffees with water, black coffee, or unsweetened tea.</li>
                   <li><strong>Whole-Food Swaps Over Ultra-Processed Foods:</strong> Prioritise single-ingredient, minimally processed pantry and fridge staples over hyper-palatable packaged items.</li>
@@ -1313,62 +1319,71 @@ Resource: 14-Day Fat Loss Foundations Guide (PDF Lead Magnet)`,
       
       // Inject SEO tags based on route
       const initialBlogs = await getCachedBlogs();
-      let title = "WRK Personal Training | Strength & Fitness Coaching Christchurch";
-      let desc = "Calm, consistent 1:1 personal training in Addington, Christchurch and online across New Zealand—built around real life, 40s/50s+ returners, and GLP-1 muscle protection.";
+      let title = "WRK Personal Training | Addington Christchurch & Online Coaching";
+      let desc = "Calm, joint-friendly personal training in Addington, Christchurch and online across NZ. Build strength, energy, and lasting confidence without crowded gyms or burnout.";
       
       const pathOnly = url.split('?')[0];
 
-      if (pathOnly === '/coaching' || pathOnly === '/programs') {
-        title = "1:1 Coaching | Studio & Online | WRK Personal Training";
-        desc = "Hands-on 1:1 coaching in Addington, Christchurch or online through the WRK app—built around your body, your schedule, and real life.";
+      if (pathOnly === '/coaching') {
+        title = "1:1 Personal Coaching | Studio & Online | WRK Personal Training";
+        desc = "Choose 1:1 personal coaching in our quiet Addington studio or online via the WRK app. Individualised strength and habit support built for real life.";
+      } else if (pathOnly === '/programs') {
+        title = "Training Programmes | 1:1 & App Plans | WRK Personal Training";
+        desc = "Explore WRK training programmes: 1:1 coaching in Christchurch, remote online support, and self-guided strength plans inside the WRK Training App.";
       } else if (pathOnly === '/services') {
         title = "Coaching & Programmes | WRK Personal Training";
-        desc = "Compare how we work together at WRK Personal Training—in-person coaching in Addington, Christchurch or 1:1 online coaching wherever you train.";
-      } else if (pathOnly === '/online-coaching' || pathOnly === '/online') {
-        title = "1:1 Online Coaching | WRK Personal Training NZ";
-        desc = "Personalised 1:1 online strength and habit coaching built around your real week, equipment, and energy—whether you are getting back into routine or protecting muscle on a GLP-1.";
-      } else if (pathOnly === '/personal-training' || pathOnly === '/studio') {
-        title = "Addington Studio 1:1 Personal Training | WRK Christchurch";
-        desc = "Skip crowded Christchurch gyms. Train 1:1 with Hayden in a quiet Addington space Mon–Fri 6 AM – 2 PM with free parking outside the door.";
-      } else if (pathOnly === '/glp-1' || pathOnly === '/glp1') {
-        title = "GLP-1 Strength & Lifestyle Support | Christchurch & Online | WRK Personal Training";
-        desc = "Practical strength training, simple protein habits, and joint-friendly coaching for adults on GLP-1 medications in Christchurch and online across New Zealand.";
-      } else if (pathOnly === '/glp1-toolkit' || pathOnly === '/toolkit') {
-        title = "The WRK GLP-1 App Toolkit ($29 NZD) | WRK Personal Training";
-        desc = "A practical starter toolkit inside the WRK app with structured strength sessions, video demos, and everyday food guidance—one-off $29 NZD access.";
+        desc = "Compare how we work together at WRK Personal Training, with in-person coaching in Addington, Christchurch or 1:1 online coaching wherever you train.";
+      } else if (pathOnly === '/online-coaching') {
+        title = "Online Personal Training NZ | 1:1 Strength Coaching | WRK";
+        desc = "Personalised online personal training across NZ. Custom strength plans built around your home or gym gear, energy, and weekly check-ins via the WRK app.";
+      } else if (pathOnly === '/personal-training') {
+        title = "Personal Trainer Christchurch | Quiet Addington Coaching | WRK";
+        desc = "Work 1-on-1 with an experienced personal trainer in Addington, Christchurch. Quiet coaching space, joint-friendly strength work, and free parking outside.";
+      } else if (pathOnly === '/glp-1') {
+        title = "GLP-1 Strength Training & Muscle Support | WRK Personal Training";
+        desc = "Protect lean muscle and daily energy during GLP-1 weight loss. Practical strength coaching and simple protein habits in Christchurch and online across NZ.";
+      } else if (pathOnly === '/toolkit') {
+        title = "GLP-1 Workout Toolkit ($29 NZD) | WRK Training App";
+        desc = "Download the $29 NZD GLP-1 Workout Toolkit inside the WRK app. Home and gym strength sessions, HD demos, and simple low-appetite protein guides.";
+      } else if (pathOnly === '/for-referrers') {
+        title = "Exercise Referral Partner for Clinicians | WRK Personal Training";
+        desc = "Practical, joint-friendly resistance coaching and everyday protein habits for your patients on weight management plans in Christchurch and online across NZ.";
       } else if (pathOnly === '/assessment') {
-        title = "GLP-1 Fitness Assessment | WRK Personal Training";
-        desc = "Take our free GLP-1 Fitness Assessment to evaluate your current routine, identify muscle loss risks, and receive a personalised 12-week training recommendation.";
-      } else if (pathOnly === '/contact' || pathOnly === '/book') {
-        title = "Book a Relaxed 15-Minute Chat | WRK Personal Training Christchurch";
-        desc = "Have a quick, zero-pressure 15-minute chat with Hayden about 1:1 studio coaching in Addington, online coaching, or where to start.";
+        title = "GLP-1 Fitness Assessment | Free 2-Minute Check | WRK";
+        desc = "Take the free 2-minute GLP-1 Fitness Assessment to check your lifting habits, protein baseline, and recovery, plus get a practical 7-day focus plan.";
+      } else if (pathOnly === '/book') {
+        title = "Book Personal Training Intro Chat | WRK Christchurch & Online";
+        desc = "Book a free 15-minute personal training intro chat with Hayden in Christchurch or online. Honest advice on studio, online, or app options with zero sales pitch.";
+      } else if (pathOnly === '/contact') {
+        title = "Contact WRK Personal Training | Addington, Christchurch & Online";
+        desc = "Get in touch with WRK Personal Training in Addington, Christchurch or online across NZ. Message Hayden directly about coaching, hours, or getting started.";
       } else if (pathOnly === '/about') {
-        title = "About Hayden Richards | WRK Personal Training Christchurch";
-        desc = "Meet Hayden Richards—20+ years coaching real people in Christchurch. Calm, plain-English strength and fitness coaching in Addington and online.";
+        title = "About Hayden Richards Personal Trainer | WRK Christchurch";
+        desc = "Meet Hayden Richards, Christchurch personal trainer with 20+ years on the gym floor helping adults build strength, energy, and confidence without hype.";
       } else if (pathOnly === '/resources') {
-        title = "Clinical Evidence & Resources | WRK Personal Training";
-        desc = "Review the Clinical Evidence & Resources backing our GLP-1 training methodologies. Explore medical studies on muscle preservation and metabolic support.";
+        title = "Strength & Nutrition Research Sources | WRK Personal Training";
+        desc = "Review the peer-reviewed sports science and nutrition studies behind WRK Personal Training's strength and protein guidance.";
       } else if (pathOnly === '/tools') {
-        title = "GLP-1 Tools & Calculators | WRK Personal Training";
-        desc = "Access our free GLP-1 Tools & Calculators, including hydration, protein, and macro estimators designed specifically for patients on weight loss medication.";
+        title = "GLP-1 Nutrition & TDEE Calculators | WRK Personal Training";
+        desc = "Free GLP-1 nutrition calculators for daily protein, hydration, and baseline calorie needs. Practical starting estimates to help protect muscle and energy.";
       } else if (pathOnly.includes('/tdee-calculator')) {
         title = "GLP-1 Calorie & Macro Calculator | WRK Personal Training";
-        desc = "Use our GLP-1 Calorie & Macro Calculator to estimate your daily energy needs and personalize your protein, carbohydrate, and fat targets during weight loss.";
+        desc = "Calculate your daily calorie and macro targets on a GLP-1. Practical energy and protein starting points built around muscle protection and sustainable fat loss.";
       } else if (pathOnly.includes('/protein-calculator')) {
-        title = "GLP-1 Protein Calculator | WRK Personal Training";
-        desc = "Use our GLP-1 Protein Calculator to find your precise daily protein targets to support muscle retention and strength during your medical weight loss journey.";
+        title = "GLP-1 Protein Calculator | Daily Muscle Targets | WRK";
+        desc = "Use the free WRK GLP-1 Protein Calculator to estimate daily protein targets in grams based on your target bodyweight and resistance training routine.";
       } else if (pathOnly.includes('/hydration-calculator')) {
-        title = "GLP-1 Hydration Calculator: Estimate Your Daily Fluid Needs | WRK";
-        desc = "Use the WRK GLP-1 Hydration Calculator to estimate your daily fluid needs and enhance your medical weight loss results with proper water intake.";
+        title = "GLP-1 Hydration Calculator | Daily Fluid Guide | WRK";
+        desc = "Estimate your daily fluid needs on a GLP-1 with our hydration calculator. Practical water and electrolyte benchmarks for training, appetite shifts, and recovery.";
       } else if (pathOnly.includes('/results') || pathOnly.includes('/assessment/result')) {
-        title = "Your Muscular Preservation Report | WRK";
-        desc = "Review your GLP-1 Fitness Assessment results. Access your personalized 12-week strength training recommendation to protect muscle during medical weight loss.";
-      } else if (pathOnly.match(/\/(blog|articles)\/([^\/]+)/)) {
-        const slug = pathOnly.match(/\/(blog|articles)\/([^\/]+)/)![2];
+        title = "Your Muscle Protection Report | WRK Personal Training";
+        desc = "Review your GLP-1 Fitness Assessment results and personalised training recommendation to protect lean muscle and strength.";
+      } else if (pathOnly.match(/\/blog\/([^\/]+)/)) {
+        const slug = pathOnly.match(/\/blog\/([^\/]+)/)![1];
         const post = initialBlogs.find(p => p.slug === slug);
         if (slug === 'glp-1-strength-training') {
           title = "GLP-1 Strength Training: Stop Sarcopenia & Fatigue | WRK";
-          desc = "Up to 40% of GLP-1 weight loss comes from muscle. Protect your metabolic rate with sensible compound lifting. Start lifting smarter today.";
+          desc = "Protect your strength and lean muscle alongside weight loss with sensible compound lifting. Practical guidance from WRK Personal Training.";
         } else if (post) {
           title = post.seoTitle || post.title || (slug.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase()) + " | WRK");
           desc = post.seoDescription || post.excerpt || ("Read our latest insights on " + title + " from WRK Personal Training.");
@@ -1376,25 +1391,25 @@ Resource: 14-Day Fat Loss Foundations Guide (PDF Lead Magnet)`,
           title = slug.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase()) + " | WRK";
           desc = "Read our latest insights on " + title + " from WRK Personal Training.";
         }
-      } else if (pathOnly === '/blog' || pathOnly === '/articles') {
-        title = "Articles & Guides | Training, Nutrition & Strength | WRK";
-        desc = "Read WRK Personal Training articles for plain-English guidance on strength training, muscle preservation, nutrition, and sustainable habits.";
+      } else if (pathOnly === '/blog') {
+        title = "Strength, Nutrition & GLP-1 Articles | WRK Personal Training";
+        desc = "Read plain-English guides from WRK Personal Training on strength training, lean muscle preservation, everyday protein habits, and sustainable weight loss.";
       } else if (ENABLE_SUMMER_MOMENTUM && pathOnly === '/summer-momentum') {
-        title = "Summer Momentum | Sustainable Movement & Festive Coping Plan | WRK";
-        desc = "Heading into the holidays on a GLP-1? Summer Momentum (30 Nov – 8 Jan) is a calm 6-week sustainable movement and festive coping plan for $149 NZD.";
+        title = "GLP-1 Summer Training Plan | 6-Week Intake | WRK";
+        desc = "A calm 6-week GLP-1 summer training plan from 30 Nov to 8 Jan. Maintain strength, manage holiday BBQs, and stay steady for $149 NZD.";
       } else if (ENABLE_SELF_GUIDED_PLANS && pathOnly === '/plans') {
-        title = "Programs | WRK Personal Training";
-        desc = "Ten self-guided training packages in the WRK training app across Running, Home, Gym, Strength and Running, and Over 60.";
+        title = "Self-Guided Training Plans | WRK Training App NZ";
+        desc = "Browse 10 self-guided strength and running plans in the WRK Training App. Structured 6 to 12 week programmes for home, gym, and adults over 60.";
       } else if (ENABLE_SELF_GUIDED_PLANS && pathOnly.startsWith('/plans/')) {
         const planSlug = pathOnly.replace('/plans/', '');
         const planMatch = getPlanBySlug(planSlug);
         if (planMatch) {
-          title = `${planMatch.title} | Programs | WRK Personal Training`;
+          title = `${planMatch.title} Training Plan | WRK Training App NZ`;
           desc = planMatch.shortText;
         }
       } else if (pathOnly === '/corporate-wellness') {
-        title = "WRK Corporate Health & Performance Program | New Zealand";
-        desc = "A personal trainer in every employee's pocket. Less sick leave, more energy. 12-week corporate wellness pilot delivered via the WRK Health App for teams of 15 to 300+ staff.";
+        title = "Corporate Wellness NZ | WRK Workplace Health & Performance";
+        desc = "Practical corporate wellness for NZ teams of 15 to 300+ staff. Strength plans, weekly Q&A, and private team hubs in the WRK Health App to reduce sick leave.";
       }
       
       templateHtml = templateHtml.replace(
@@ -1408,22 +1423,22 @@ Resource: 14-Day Fat Loss Foundations Guide (PDF Lead Magnet)`,
       
       // Open graph tags
       let ogTags = `
-        <link rel="canonical" href="https://www.wrkpersonaltraining.co.nz${url === '/' ? '' : url}" />
+        <link rel="canonical" href="https://www.wrkpersonaltraining.co.nz${pathOnly === '/' ? '' : pathOnly}" />
         <meta property="og:title" content="${title}" />
         <meta property="og:description" content="${desc}" />
-        <meta property="og:url" content="https://www.wrkpersonaltraining.co.nz${url}" />
+        <meta property="og:url" content="https://www.wrkpersonaltraining.co.nz${pathOnly}" />
         <meta property="og:image" content="https://www.wrkpersonaltraining.co.nz/images/wrk-social-preview.jpg" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="${title}" />
         <meta name="twitter:description" content="${desc}" />
       `;
-      if (pathOnly === '/personal-training' || pathOnly === '/studio') {
+      if (pathOnly === '/personal-training') {
         const localGymSchema = {
           "@context": "https://schema.org",
           "@type": "ExerciseGym",
           "name": "WRK Personal Training",
-          "image": "https://wrkpersonaltraining.co.nz/logo.png",
-          "url": "https://wrkpersonaltraining.co.nz/personal-training",
+          "image": "https://www.wrkpersonaltraining.co.nz/logo.png",
+          "url": "https://www.wrkpersonaltraining.co.nz/personal-training",
           "telephone": "+64-21-393-160",
           "email": "info@wrkpersonaltraining.co.nz",
           "priceRange": "$$",
@@ -1445,13 +1460,7 @@ Resource: 14-Day Fat Loss Foundations Guide (PDF Lead Magnet)`,
               "@type": "OpeningHoursSpecification",
               "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
               "opens": "06:00",
-              "closes": "20:00"
-            },
-            {
-              "@type": "OpeningHoursSpecification",
-              "dayOfWeek": ["Saturday"],
-              "opens": "07:00",
-              "closes": "13:00"
+              "closes": "14:00"
             }
           ],
           "areaServed": [
@@ -1506,7 +1515,7 @@ Resource: 14-Day Fat Loss Foundations Guide (PDF Lead Magnet)`,
               "name": "Do you support clients on GLP-1 medications or navigating menopause?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes. We specialize in evidence-based resistance training and high-protein nutrition strategies designed to preserve lean muscle tissue, enhance metabolic rate, and improve strength for clients on GLP-1s or managing midlife hormonal shifts."
+                "text": "Yes. We specialise in sensible resistance training and high-protein nutrition habits designed to preserve lean muscle tissue, support metabolic health, and improve strength for clients on GLP-1s or managing midlife transitions."
               }
             },
             {
@@ -1514,7 +1523,7 @@ Resource: 14-Day Fat Loss Foundations Guide (PDF Lead Magnet)`,
               "name": "I'm completely new to lifting weights. Is this suitable for beginners?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Absolutely. Most of our clients are not gym veterans. Because our facility is semi-private, you learn the foundations of movement and lifting mechanics in a calm, zero-judgment space at your own pace."
+                "text": "Absolutely. Most of our clients are not gym veterans. Because our Addington training space is quiet and coach-led, you learn the foundations of movement and lifting mechanics in a calm, supportive environment at your own pace."
               }
             },
             {
@@ -1522,7 +1531,7 @@ Resource: 14-Day Fat Loss Foundations Guide (PDF Lead Magnet)`,
               "name": "What happens during the initial consultation?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "We meet at the Addington facility for a relaxed, 20-minute chat. We discuss your background, health goals, take a quick look at movement mechanics, and decide together if the setup is the right fit for you."
+                "text": "We meet at the Addington studio for a relaxed, 15-minute chat. We discuss your background, health goals, take a quick look at movement mechanics, and decide together if the setup is the right fit for you."
               }
             }
           ]

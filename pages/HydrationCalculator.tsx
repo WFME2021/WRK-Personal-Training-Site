@@ -91,41 +91,41 @@ export const HydrationCalculator: React.FC = () => {
   return (
     <div className="bg-[#FAFAF9] text-[#2C3539] min-h-screen font-sans selection:bg-[#8A9A86] selection:text-white pb-12">
       <SeoHead 
-        title="GLP-1 Hydration Calculator: Estimate Your Daily Fluid Needs | WRK"
-        description="Use the WRK GLP-1 Hydration Calculator to estimate your daily fluid needs and enhance your medical weight loss results with proper water intake."
+        title="GLP-1 Hydration Calculator | Daily Fluid Guide | WRK"
+        description="Use the WRK GLP-1 Hydration Calculator to estimate your daily fluid needs and support your weight loss routine with steady hydration."
       />
       
       <PageHeroBanner
         imageSrc="/images/banner-tools.jpg"
         imageAlt="Water carafe and kettlebells in a calm sunlit studio"
         align="center"
-        compact
-        eyebrow={
-          <nav className="inline-flex items-center justify-center text-[12px] font-medium text-cream/85">
-            <Link to="/" className="hover:text-citron transition-colors">Home</Link>
-            <span className="mx-2">/</span>
-            <Link to="/tools" className="hover:text-citron transition-colors">Tools</Link>
-            <span className="mx-2">/</span>
-            <span className="text-citron">Hydration Calculator</span>
-          </nav>
-        }
-        title={
-          <>
-            GLP-1 <span className="wrk-highlight-dark">Hydration</span> Calculator
-          </>
-        }
-        subtitle="Estimate your daily fluid needs and understand when you may need to pay more attention to hydration."
+        eyebrow="DIGESTION & FLUIDS · FREE TOOL"
+        title="GLP-1 Hydration Calculator for Daily Fluids."
+        subtitle="Estimate daily fluid needs and understand when hydration deserves extra attention."
+        ctaLabel="Check Hydration Needs"
+        ctaHref="#hydration-form"
+        microTrust="Practical daily fluid estimate, not a medical prescription."
       />
 
-      <div className="max-w-7xl mx-auto px-4 md:px-8 pt-10">
-        <div className="max-w-3xl mx-auto text-center text-[15px] md:text-[17px] leading-relaxed text-[#2C3539]/80 space-y-3 mb-12">
+      <div className="max-w-7xl mx-auto px-4 md:px-8 pt-8">
+        <div className="max-w-4xl mx-auto mb-6">
+          <nav className="inline-flex items-center text-[12px] font-medium text-forest/75" aria-label="Breadcrumb">
+            <Link to="/" className="hover:text-forest transition-colors">Home</Link>
+            <span className="mx-2">/</span>
+            <Link to="/tools" className="hover:text-forest transition-colors">Tools</Link>
+            <span className="mx-2">/</span>
+            <span className="text-forest font-semibold">Hydration Calculator</span>
+          </nav>
+        </div>
+
+        <div className="max-w-3xl mx-auto text-center text-[15px] md:text-[17px] leading-relaxed text-[#2C3539]/80 space-y-3 mb-10">
           <p>
-            Reduced appetite, changes in eating and drinking habits, exercise, heat, nausea, vomiting and diarrhoea can all affect hydration. This calculator gives you a <strong className="font-medium text-[#2C3539]">practical starting estimate</strong>—not a medical prescription.
+            Reduced appetite, changes in eating and drinking habits, exercise, heat, nausea, vomiting and diarrhoea can all affect hydration. This calculator gives you a <strong className="font-medium text-[#2C3539]">practical starting estimate</strong>, not a medical prescription.
           </p>
         </div>
 
         {/* Calculator Interface */}
-        <div className="max-w-4xl mx-auto mb-24 flex flex-col md:flex-row gap-8">
+        <div id="hydration-form" className="max-w-4xl mx-auto mb-24 flex flex-col md:flex-row gap-8 scroll-mt-24">
           
           {/* Input Panel */}
           <div className="flex-1 bg-white p-8 md:p-10 rounded-3xl border border-neutral-200 shadow-sm flex flex-col">
@@ -185,9 +185,9 @@ export const HydrationCalculator: React.FC = () => {
                     }}
                     className="w-full h-14 pl-5 pr-12 bg-[#FAFAF9] border border-neutral-200 rounded-xl focus:ring-2 focus:ring-[#8A9A86] focus:border-transparent outline-none transition-all text-[#2C3539] text-[15px] appearance-none"
                   >
-                    <option value="low">Low — Mostly sedentary with little structured exercise</option>
-                    <option value="moderate">Moderate — Regular walking / ~30-60 min exercise most days</option>
-                    <option value="high">High — Longer sessions, physically demanding work, frequent training</option>
+                    <option value="low">Low: Mostly sedentary with little structured exercise</option>
+                    <option value="moderate">Moderate: Regular walking / ~30-60 min exercise most days</option>
+                    <option value="high">High: Longer sessions, physically demanding work, frequent training</option>
                   </select>
                   <div className="absolute inset-y-0 right-5 flex items-center pointer-events-none text-[#2C3539]/50">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="m6 9 6 6 6-6"/></svg>
@@ -210,9 +210,9 @@ export const HydrationCalculator: React.FC = () => {
                     }}
                     className="w-full h-14 pl-5 pr-12 bg-[#FAFAF9] border border-neutral-200 rounded-xl focus:ring-2 focus:ring-[#8A9A86] focus:border-transparent outline-none transition-all text-[#2C3539] text-[15px] appearance-none"
                   >
-                    <option value="low">Low — I rarely sweat heavily</option>
-                    <option value="moderate">Moderate — I sweat noticeably</option>
-                    <option value="high">High — I sweat heavily / my clothing is often soaked</option>
+                    <option value="low">Low: I rarely sweat heavily</option>
+                    <option value="moderate">Moderate: I sweat noticeably</option>
+                    <option value="high">High: I sweat heavily / my clothing is often soaked</option>
                   </select>
                   <div className="absolute inset-y-0 right-5 flex items-center pointer-events-none text-[#2C3539]/50">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="m6 9 6 6 6-6"/></svg>
@@ -237,7 +237,7 @@ export const HydrationCalculator: React.FC = () => {
                   >
                     <option value="no">No</option>
                     <option value="occasionally">Occasionally</option>
-                    <option value="yes">Yes — regularly</option>
+                    <option value="yes">Yes, regularly</option>
                   </select>
                   <div className="absolute inset-y-0 right-5 flex items-center pointer-events-none text-[#2C3539]/50">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="m6 9 6 6 6-6"/></svg>
@@ -421,7 +421,7 @@ export const HydrationCalculator: React.FC = () => {
             <div className="text-[16px] text-[#2C3539]/80 leading-relaxed space-y-4">
               <p>GLP-1 medications can be associated with gastrointestinal side effects such as nausea, vomiting and diarrhoea. These symptoms can make it harder to maintain normal fluid intake and can increase the risk of dehydration.</p>
               <p>That doesn't mean everyone taking a GLP-1 needs to drink a fixed amount of extra water or use electrolyte supplements.</p>
-              <p>Your hydration needs depend on the bigger picture — including your body size, activity, environment, food and fluid intake, and whether you're experiencing significant fluid losses.</p>
+              <p>Your hydration needs depend on the bigger picture, including your body size, activity, environment, food and fluid intake, and whether you're experiencing significant fluid losses.</p>
               <p className="font-medium text-[#2C3539] text-[18px] pt-4">The goal is to build a hydration routine that works for your actual life.</p>
             </div>
           </div>
@@ -502,7 +502,7 @@ export const HydrationCalculator: React.FC = () => {
               <div className="bg-[#1A1C1D] text-white p-6 rounded-2xl mt-8">
                 <h4 className="font-serif text-[22px] mb-3">More water isn't always better.</h4>
                 <p className="text-[15px] text-neutral-300">
-                  Avoid encouraging yourself to force excessive amounts of fluid simply to reach a target. Very large amounts of water consumed quickly can be dangerous. The goal is to maintain appropriate hydration — not to drink as much water as possible.
+                  Avoid encouraging yourself to force excessive amounts of fluid simply to reach a target. Very large amounts of water consumed quickly can be dangerous. The goal is to maintain appropriate hydration, not to drink as much water as possible.
                 </p>
               </div>
             </div>
@@ -589,9 +589,9 @@ export const HydrationCalculator: React.FC = () => {
           <div>
             <h3 className="font-serif text-[22px] text-[#2C3539] mb-6">Sources & Further Reading</h3>
             <ul className="space-y-4 text-[13px] text-[#2C3539]/70">
-              <li>Health New Zealand — Drinking enough fluids</li>
-              <li>Health New Zealand — Dehydration</li>
-              <li>American College of Sports Medicine — Hydration & Electrolytes</li>
+              <li>Health New Zealand: Drinking enough fluids</li>
+              <li>Health New Zealand: Dehydration</li>
+              <li>American College of Sports Medicine: Hydration &amp; Electrolytes</li>
               <li>Relevant official GLP-1 prescribing information</li>
               <li>WHO information on oral rehydration solutions</li>
             </ul>

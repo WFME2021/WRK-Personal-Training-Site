@@ -6,9 +6,9 @@ import { ClinicianInquiryForm } from '../components/ClinicianInquiryForm';
 export const ForReferrers: React.FC = () => {
   const [copiedOption, setCopiedOption] = useState<'A' | 'B' | null>(null);
 
-  const snippetOptionA = `Hi [Name], to protect your muscle mass and metabolic rate while on your medication, I recommend pairing treatment with supervised resistance training. You can review the lifestyle and strength coaching from Hayden at WRK and arrange a consult here: wrkpersonaltraining.co.nz/glp1`;
+  const snippetOptionA = `Hi [Name], to protect your muscle mass and strength while on your medication, I recommend pairing treatment with guided resistance training. You can review the lifestyle and strength coaching from Hayden at WRK and arrange an intro chat here: wrkpersonaltraining.co.nz/glp-1`;
 
-  const snippetOptionB = `Hi [Name], following up on our consultation regarding muscle preservation and nutrition habits alongside your GLP-1 therapy. Here is the patient guidance resource from WRK: wrkpersonaltraining.co.nz/glp1`;
+  const snippetOptionB = `Hi [Name], following up on our consultation regarding muscle preservation and nutrition habits alongside your GLP-1 therapy. Here is the patient guidance resource from WRK: wrkpersonaltraining.co.nz/glp-1`;
 
   const handleCopy = (text: string, option: 'A' | 'B') => {
     if (typeof window !== 'undefined' && navigator.clipboard && window.isSecureContext) {
@@ -34,10 +34,10 @@ export const ForReferrers: React.FC = () => {
 
   const schema = {
     "@context": "https://schema.org",
-    "@type": "MedicalWebPage",
-    "name": "WRK Personal Training — Exercise Referral & Healthcare Provider Overview",
+    "@type": "WebPage",
+    "name": "WRK Personal Training - Exercise Referral Partner Overview",
     "url": "https://wrkpersonaltraining.co.nz/for-referrers",
-    "description": "Safe, joint-friendly resistance coaching and high-protein habit support in Christchurch and nationwide online. A practical exercise partner for your medical weight loss patients.",
+    "description": "Safe, joint-friendly resistance coaching and high-protein habit support in Christchurch and nationwide online. An exercise referral partner for patients on GLP-1 therapy.",
     "publisher": {
       "@type": "HealthAndFitnessBusiness",
       "name": "WRK Personal Training",
@@ -54,64 +54,72 @@ export const ForReferrers: React.FC = () => {
   return (
     <>
       <SeoHead 
-        title="Exercise Referral & Healthcare Provider Overview | WRK Personal Training"
-        description="Safe, joint-friendly resistance coaching and high-protein habit support in Christchurch and nationwide online. A practical exercise partner for your medical weight loss patients."
+        title="Exercise Referral Partner for Clinicians | WRK Personal Training"
+        description="Safe, joint-friendly resistance coaching and high-protein habit support in Christchurch and nationwide online. An exercise referral partner for patients on GLP-1 therapy."
         schema={schema}
       />
 
       <div className="bg-cream text-forest min-h-screen font-sans selection:bg-forest selection:text-cream pb-24">
         
         {/* Full-Bleed Hero Masthead */}
-        <section className="relative bg-forest min-h-[520px] md:min-h-[580px] flex items-center justify-center pt-28 pb-16 px-6 overflow-hidden">
+        <section className="relative bg-forest min-h-[460px] md:min-h-[520px] flex items-center justify-center pt-28 pb-16 px-6 overflow-hidden">
           <img 
             src="https://i.postimg.cc/cJpTZjWZ/pexels-uriel-mont-6271691.jpg"
-            alt="Exercise Referral and Healthcare Provider Overview"
+            alt="Exercise Referral Partner and Healthcare Provider Overview"
             className="absolute inset-0 w-full h-full object-cover object-center z-0"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-forest-deep/95 via-forest/80 to-forest-deep/80 z-0" />
 
-          {/* Hero Content Layer */}
+          {/* Hero Content Layer (Strict 4 Elements) */}
           <div className="relative z-10 max-w-4xl mx-auto text-center">
-            <span className="text-xs uppercase tracking-[0.25em] font-sans text-citron font-semibold mb-4 block">
-              EXERCISE REFERRAL & LIFESTYLE PARTNERSHIP
+            <span className="text-xs uppercase tracking-[0.25em] font-sans text-[#C6E24A] font-semibold mb-4 block">
+              EXERCISE REFERRAL PARTNER · CHRISTCHURCH &amp; ONLINE
             </span>
-            <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl text-cream font-bold tracking-tight leading-tight mb-6">
-              Supervised Strength & Muscle Preservation for Patients on GLP-1 Therapy
+            <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl text-cream font-bold tracking-tight leading-tight mb-5">
+              Exercise Referral Partner for GLP-1 Patients.
             </h1>
             <p className="text-cream/90 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-8">
-              Safe, joint-friendly resistance coaching and high-protein habit support in Christchurch and nationwide online. A practical exercise partner for your medical weight loss patients.
+              Joint-friendly resistance coaching and protein habit support in Addington and online across New Zealand.
             </p>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <div className="flex flex-col items-center gap-3">
               <a
                 href="/docs/Protecting%20Muscle%20on%20GLP-1%20-%20Patient%20Guide%20_%20WRK%20Personal%20Training.pdf"
                 download="Protecting Muscle on GLP-1 - Patient Guide _ WRK Personal Training.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-cream hover:bg-quiet text-forest px-6 py-3.5 rounded-md text-xs uppercase tracking-widest font-semibold inline-flex items-center gap-2 transition-colors shadow-sm w-full sm:w-auto justify-center"
+                className="bg-[#C6E24A] hover:brightness-95 text-[#18181B] px-7 py-3.5 rounded-md text-xs uppercase tracking-widest font-semibold inline-flex items-center gap-2 transition-all shadow-sm justify-center"
               >
                 <Download size={14} />
-                <span>Download Patient Handout (A4 PDF)</span>
+                <span>Download Patient Handout (PDF)</span>
               </a>
-              <a
-                href="#clinician-inquiry"
-                className="border border-cream/35 text-cream hover:bg-forest-deep/60 px-6 py-3.5 rounded-md text-xs uppercase tracking-widest font-semibold inline-flex items-center gap-2 transition-colors w-full sm:w-auto justify-center"
-              >
-                <span>Request DLE Cards for Clinic</span>
-              </a>
+              <p className="text-xs text-cream/85">
+                Non-clinical strength coaching supporting your prescribing care.
+              </p>
             </div>
           </div>
         </section>
 
         {/* Executive Scope & Collaboration Model Banner */}
         <section className="px-6 max-w-4xl mx-auto -mt-8 md:-mt-10 relative z-20">
-          <div className="bg-forest text-cream rounded-2xl p-6 sm:p-8 shadow-xl border border-forest-deep">
-            <span className="text-xs uppercase tracking-widest text-citron block mb-2 font-semibold">
-              OUR SCOPE & COLLABORATION MODEL
+          <div className="bg-forest text-cream rounded-2xl p-6 sm:p-8 shadow-xl border border-forest-deep space-y-4">
+            <span className="text-xs uppercase tracking-widest text-[#C6E24A] block font-semibold">
+              OUR SCOPE &amp; COLLABORATION MODEL
             </span>
             <blockquote className="font-serif text-lg sm:text-xl text-cream italic leading-relaxed m-0">
-              “You manage pharmacotherapy, dose titration, and medical oversight. WRK provides the coaching, lifting mechanics, and uncrowded environment to ensure patients preserve lean muscle and physical capability while the weight comes off.”
+              "You manage pharmacotherapy, dose titration, and medical oversight. WRK provides the coaching, lifting mechanics, and uncrowded environment to ensure patients preserve lean muscle and physical capability while the weight comes off."
             </blockquote>
+            <div className="pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-t border-cream/15">
+              <p className="text-xs sm:text-sm text-cream/85 leading-relaxed">
+                Safe, joint-friendly resistance coaching and high-protein habit support in Christchurch and nationwide online.
+              </p>
+              <a
+                href="#clinician-inquiry"
+                className="border border-cream/35 text-cream hover:bg-forest-deep/60 px-5 py-2.5 rounded-md text-xs uppercase tracking-widest font-semibold inline-flex items-center gap-2 transition-colors shrink-0 justify-center"
+              >
+                <span>Request DLE Cards for Clinic</span>
+              </a>
+            </div>
           </div>
         </section>
 
@@ -128,7 +136,7 @@ export const ForReferrers: React.FC = () => {
             </h2>
             <div className="space-y-4 text-forest/80 text-base leading-relaxed">
               <p>
-                Clinical trial DXA substudies demonstrate that without progressive resistance stimulus and adequate protein, lean tissue loss (skeletal muscle and bone mineral density) can account for <strong>25% to 40% of total mass reduced</strong> <em>(e.g., Wilding et al., STEP 1 trial DXA sub-analysis)</em>.
+                Published DXA research demonstrates that without progressive resistance stimulus and adequate protein, lean tissue loss (skeletal muscle and bone mineral density) can account for <strong>25% to 40% of total mass reduced</strong> <em>(e.g., Wilding et al., STEP 1 DXA sub-analysis)</em>.
               </p>
               <p>
                 In a standard 15-minute consultation, guiding a patient through safe resistance training, protein pacing, and hydration habits is impractical. Most patients are intimidated by commercial gyms and unsure how to lift safely. WRK serves as your reliable exercise coaching partner in Addington and nationwide online.
@@ -345,7 +353,7 @@ export const ForReferrers: React.FC = () => {
               20+ Years of Condition-Aware Coaching Experience
             </h2>
             <p className="text-forest/80 text-base leading-relaxed">
-              Your patients are supported by an experienced, certified coach with over 20 years on the gym floor—not an unvetted commercial gym trainer. Led by <strong>Hayden Richards</strong>, operating strictly within the fitness coaching scope, using PAR-Q+ pre-screening, joint-friendly progressions, and open communication with your practice.
+              Your patients are supported by an experienced, certified coach with over 20 years on the gym floor, not an unvetted commercial gym trainer. Led by <strong>Hayden Richards</strong>, operating strictly within the fitness coaching scope, using PAR-Q+ pre-screening, joint-friendly progressions, and open communication with your practice.
             </p>
 
             <div className="pt-2">
@@ -366,8 +374,8 @@ export const ForReferrers: React.FC = () => {
                   Joint alignment, range of motion, and closed-chain strength rebuilding.
                 </div>
                 <div className="p-4 bg-cream rounded-xl border border-forest/15 text-sm text-forest/80">
-                  <span className="font-bold text-forest block mb-1">Post-Cardiac Rehabilitation:</span>
-                  Monitored exertion, measured pacing, and graded movement progressions.
+                  <span className="font-bold text-forest block mb-1">Post-Cardiac Recovery (Following Medical Clearance):</span>
+                  Paced exertion, measured movement progressions, and steady fitness rebuilding.
                 </div>
               </div>
             </div>
@@ -401,7 +409,7 @@ export const ForReferrers: React.FC = () => {
                   <span>Boutique Private Studio (12 Show Place, Addington)</span>
                 </div>
                 <p className="text-sm text-forest/80 leading-relaxed">
-                  A calm, uncrowded training space shared with only a few members at any time—ideal for patients who feel intimidated or overwhelmed in standard commercial gyms.
+                  A calm, uncrowded training space shared with only a few members at any time, ideal for patients who feel intimidated or overwhelmed in standard commercial gyms.
                 </p>
               </div>
 

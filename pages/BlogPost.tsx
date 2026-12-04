@@ -126,7 +126,7 @@ export const BlogPost: React.FC = () => {
           eyebrow={
             <div className="flex flex-wrap items-center justify-center gap-3">
               <Link
-                to="/articles"
+                to="/blog"
                 className="inline-flex items-center text-xs font-semibold uppercase tracking-wider text-cream/85 hover:text-citron transition-colors group"
               >
                 <ArrowLeft size={14} className="mr-1.5 transition-transform group-hover:-translate-x-1" />
@@ -182,7 +182,7 @@ export const BlogPost: React.FC = () => {
           {post.references && (
             <div className="mt-12 bg-quiet p-6 sm:p-8 rounded-2xl border border-forest/15">
               <h3 className="text-xs font-bold uppercase tracking-widest text-forest/70 mb-3">
-                References & Clinical Sources
+                References & Research Sources
               </h3>
               <div 
                 className="prose prose-sm max-w-none text-forest/75 prose-a:text-forest prose-a:underline"

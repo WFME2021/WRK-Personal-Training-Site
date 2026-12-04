@@ -23,7 +23,7 @@ interface FaqItem {
 }
 
 const HERO_HIGHLIGHTS = [
-  'Maintain over gains (30 Nov – 8 Jan)',
+  'Maintain over gains (30 Nov - 8 Jan)',
   'Festive food & BBQ coping strategies',
   'Travel-friendly break routines',
 ];
@@ -34,7 +34,7 @@ const DELIVERABLES = [
     icon: Dumbbell,
     title: '6 Weeks in the WRK App',
     description:
-      '3–4 sensible movement & maintenance sessions a week with clear video demos so you never have to guess.',
+      '3-4 sensible movement & maintenance sessions a week with clear video demos so you never have to guess.',
   },
   {
     number: '02',
@@ -76,12 +76,12 @@ const FAQS: FaqItem[] = [
   {
     question: 'What are the workouts like? Do I need to lift heavy?',
     answer:
-      "Not at all. The goal here is keeping your joints happy, hanging onto the muscle and energy you've built, and staying in a consistent rhythm—3 to 4 manageable sessions a week, with both gym and at-home options.",
+      "Not at all. The goal here is keeping your joints happy, hanging onto the muscle and energy you've built, and staying in a consistent rhythm, with 3 to 4 manageable sessions a week across gym and at-home options.",
   },
   {
     question: 'How does the Festive Food & BBQ Coping Guide work?',
     answer:
-      'Instead of handing you a strict meal plan nobody wants to follow in December, you get practical ways to handle real Kiwi summer events—how to pace smaller meals when appetite is low, comfortably get enough protein at a BBQ or Christmas lunch, and ditch the "all-or-nothing" mindset. (General everyday guidance only—never medical or dietetic advice.)',
+      'Instead of handing you a strict meal plan nobody wants to follow in December, you get practical ways to handle real Kiwi summer events: how to pace smaller meals when appetite is low, comfortably get enough protein at a BBQ or Christmas lunch, and ditch the "all-or-nothing" mindset. (General everyday guidance only, never medical or dietetic advice.)',
   },
   {
     question: "What if I'm away over Christmas and New Year?",
@@ -91,12 +91,12 @@ const FAQS: FaqItem[] = [
   {
     question: 'Is this 1:1 personal coaching or medical advice?',
     answer:
-      "No—Summer Momentum is a guided 6-week group intake with weekly group focus notes from me inside the app. Any medical questions or medication changes always stay with your prescribing doctor.",
+      "No. Summer Momentum is a guided 6-week group intake with weekly group focus notes from me inside the app. Any medical questions or medication changes always stay with your prescribing doctor.",
   },
   {
     question: 'What happens after 8 January?',
     answer:
-      "Once the 6 weeks wrap up, you'll be rolling smoothly into January without the usual New Year panic—and you can choose to continue with a self-guided plan or chat with me about 1:1 coaching if you'd like more hands-on support.",
+      "Once the 6 weeks wrap up, you'll be rolling smoothly into January without the usual New Year panic, and you can choose to continue with a self-guided plan or chat with me about 1:1 coaching if you'd like more hands-on support.",
   },
 ];
 
@@ -142,97 +142,85 @@ export const SummerMomentum: React.FC = () => {
   return (
     <div className="bg-cream text-forest min-h-screen font-sans selection:bg-forest selection:text-cream overflow-x-clip">
       <SeoHead
-        title="Summer Momentum | Sustainable Movement & Festive Coping Plan | WRK"
-        description="Heading into the holidays on a GLP-1? Summer Momentum (30 Nov – 8 Jan) is a calm 6-week sustainable movement and festive coping plan for $149 NZD."
+        title="GLP-1 Summer Training Plan | 6-Week Intake | WRK"
+        description="A calm 6-week GLP-1 summer training plan (30 Nov to 8 Jan) with realistic workouts, travel sessions, and festive coping guides for $149 NZD."
       />
 
-      {/* Section A: Full-Bleed Kiwi Summer Editorial Hero */}
+      {/* Section A: Full-Bleed Kiwi Summer Editorial Hero (Strict 4 Elements) */}
       <PageHeroBanner
         imageSrc="/images/nz-christmas-bbq.jpg"
         fallbackImageSrc="/images/banner-plans.jpg"
         imageAlt="Relaxed New Zealand summer outdoor meal overlooking the coast under pohutukawa trees"
-        eyebrow="SUMMER MOMENTUM · 6-WEEK INTAKE FOR GLP-1 USERS"
-        title="Heading into Christmas on a GLP-1? Let's take the stress out of December."
-        subtitle="Six weeks of manageable movement, maintaining what you've built, and practical ways to enjoy Christmas lunch and summer BBQs without worrying about going backwards."
-        rightSlot={
-          <div className="relative rounded-2xl overflow-hidden aspect-[16/10] lg:aspect-[4/3] border border-cream/25 shadow-xl bg-forest-deep">
-            <img
-              src="/images/wrk-strength-studio.jpg"
-              alt="Calm coach-led movement in WRK Personal Training Christchurch studio"
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute inset-x-3 bottom-3 flex justify-start pointer-events-none">
-              <span className="inline-flex items-center bg-cream/95 backdrop-blur-sm text-forest text-[11px] sm:text-xs font-medium px-3 py-1.5 rounded-full border border-forest/10 shadow-sm">
-                3–4 manageable sessions/week · At-home &amp; gym options
+        eyebrow="SUMMER MOMENTUM · 30 NOV TO 8 JAN"
+        title="GLP-1 Summer Training Plan Without Stress."
+        subtitle="Six weeks of manageable movement, travel routines, and festive BBQ strategies for $149 NZD."
+        ctaLabel="Join Summer Momentum - $149 NZD"
+        ctaHref={checkoutReady ? STRIPE_SUMMER_MOMENTUM_URL : '#enrol-notice'}
+        ctaExternal={checkoutReady}
+        ctaOnClick={handleCheckoutClick}
+        microTrust="Starts Monday 30 November · Enrolments close 29 Nov"
+      />
+      <div ref={heroCtaRef} className="h-px w-full" aria-hidden="true" />
+
+      {/* Section B: "Why Now" Empathy & Overview Strip (Soft Sand Surface) */}
+      <section className="bg-quiet py-10 md:py-16 px-4 sm:px-6 lg:px-8 border-y border-forest/10">
+        <div className="max-w-5xl mx-auto space-y-8">
+          {showCheckoutNotice && (
+            <div
+              id="enrol-notice"
+              role="status"
+              className="bg-cream border border-forest/20 rounded-xl p-4 text-sm text-forest max-w-3xl"
+            >
+              <p className="font-medium mb-1">Online checkout link is being finalised.</p>
+              <p className="text-forest/80">
+                Send Hayden a quick message via{' '}
+                <Link to="/book" className="underline font-semibold text-forest hover:opacity-75">
+                  our enquiry page
+                </Link>{' '}
+                and we will hold your spot for Monday 30 November.
+              </p>
+            </div>
+          )}
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7 space-y-4">
+              <span className="text-[11px] uppercase tracking-widest font-semibold text-forest/75 block">
+                WHY NOW
               </span>
+              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl text-forest tracking-tight text-balance">
+                December isn't the time for willpower battles or chasing PBs.
+              </h2>
+              <p className="text-forest/85 text-base md:text-lg leading-relaxed">
+                Between work dos, family lunches, fluctuating appetite, and six weeks of disrupted routines, it's completely normal to feel a bit anxious about losing your footing. Summer Momentum gives you six weeks of manageable movement, maintaining what you've built, and practical ways to enjoy Christmas lunch and summer BBQs without worrying about going backwards.
+              </p>
+              <ul className="space-y-2 pt-1">
+                {HERO_HIGHLIGHTS.map((bullet, idx) => (
+                  <li
+                    key={idx}
+                    className="flex items-center gap-2.5 text-sm sm:text-base text-forest font-medium leading-snug"
+                  >
+                    <span className="w-5 h-5 rounded-full bg-citron text-forest flex items-center justify-center shrink-0 border border-forest/15">
+                      <Check className="w-3.5 h-3.5" />
+                    </span>
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="lg:col-span-5">
+              <div className="relative rounded-2xl overflow-hidden aspect-[4/3] border border-forest/15 shadow-sm bg-forest-deep">
+                <img
+                  src="/images/wrk-strength-studio.jpg"
+                  alt="Calm coach-led movement in WRK Personal Training Christchurch studio"
+                  className="w-full h-full object-cover"
+                />
+                <div className="p-3 bg-cream border-t border-forest/10 text-xs font-medium text-forest">
+                  3 to 4 manageable sessions/week · At-home &amp; gym options
+                </div>
+              </div>
             </div>
           </div>
-        }
-      >
-        <div className="mt-5 space-y-5">
-          <ul className="space-y-2">
-            {HERO_HIGHLIGHTS.map((bullet, idx) => (
-              <li
-                key={idx}
-                className="flex items-center gap-2.5 text-sm sm:text-base text-cream font-medium leading-snug"
-              >
-                <span className="w-5 h-5 rounded-full bg-citron text-forest flex items-center justify-center shrink-0">
-                  <Check className="w-3.5 h-3.5" />
-                </span>
-                <span>{bullet}</span>
-              </li>
-            ))}
-          </ul>
-
-          <div ref={heroCtaRef} className="pt-0.5">
-            <a
-              href={checkoutReady ? STRIPE_SUMMER_MOMENTUM_URL : '#enrol-notice'}
-              target={checkoutReady ? '_blank' : undefined}
-              rel={checkoutReady ? 'noopener noreferrer' : undefined}
-              onClick={handleCheckoutClick}
-              className="w-full sm:w-auto inline-flex flex-col items-center justify-center bg-citron text-forest hover:brightness-95 border border-forest/25 px-6 sm:px-8 py-3.5 rounded-xl transition-all shadow-lg text-center"
-            >
-              <span className="inline-flex items-center justify-center text-sm sm:text-base font-semibold tracking-tight">
-                Join Summer Momentum — $149 NZD
-                <ArrowRight className="w-4 h-4 ml-2 shrink-0" />
-              </span>
-              <span className="text-xs font-normal text-forest/85 mt-0.5">
-                Starts Monday 30 November · Closes 29 Nov
-              </span>
-            </a>
-
-            {showCheckoutNotice && (
-              <div
-                id="enrol-notice"
-                role="status"
-                className="mt-3 bg-cream border border-forest/20 rounded-xl p-4 text-sm text-forest"
-              >
-                <p className="font-medium mb-1">Online checkout link is being finalised.</p>
-                <p className="text-forest/80">
-                  Send Hayden a quick message via{' '}
-                  <Link to="/book" className="underline font-semibold text-forest hover:opacity-75">
-                    our enquiry page
-                  </Link>{' '}
-                  and we will hold your spot for Monday 30 November.
-                </p>
-              </div>
-            )}
-          </div>
-        </div>
-      </PageHeroBanner>
-
-      {/* Section B: "Why Now" Empathy Strip (Soft Sand Surface) */}
-      <section className="bg-quiet py-10 md:py-16 px-4 sm:px-6 lg:px-8 border-y border-forest/10">
-        <div className="max-w-3xl mx-auto">
-          <span className="text-[11px] uppercase tracking-widest font-semibold text-forest/75 block mb-2">
-            WHY NOW
-          </span>
-          <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl text-forest tracking-tight text-balance mb-3.5">
-            December isn't the time for willpower battles or chasing PBs.
-          </h2>
-          <p className="text-forest/85 text-base md:text-lg leading-relaxed">
-            Between work dos, family lunches, fluctuating appetite, and six weeks of disrupted routines, it's completely normal to feel a bit anxious about losing your footing. Summer Momentum is your calm middle ground: 3–4 realistic sessions a week, simple travel workouts for when you're away, and our Festive Food &amp; BBQ Coping Guide so you enjoy summer and roll into mid-January feeling confident and in control.
-          </p>
         </div>
       </section>
 
@@ -328,7 +316,7 @@ export const SummerMomentum: React.FC = () => {
         <div className="max-w-5xl mx-auto">
           <div className="mb-7 max-w-2xl">
             <span className="text-[11px] uppercase tracking-widest font-semibold text-forest/75 block mb-2">
-              FIT &amp; CLINICAL SCOPE
+              FIT &amp; COACHING SCOPE
             </span>
             <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl text-forest tracking-tight text-balance">
               Is Summer Momentum Right For You?
@@ -378,7 +366,7 @@ export const SummerMomentum: React.FC = () => {
           </div>
 
           <p className="text-xs text-forest/70 mt-5 leading-relaxed max-w-3xl">
-            Scope note: Summer Momentum provides sustainable movement programming and everyday nutrition coping strategies—always follow your prescribing clinician’s advice regarding GLP-1 medication, medical conditions, or rehabilitation.
+            Scope note: Summer Momentum provides sustainable movement programming and everyday nutrition coping strategies. Always follow your prescribing clinician’s advice regarding GLP-1 medication, medical conditions, or rehabilitation.
           </p>
         </div>
       </section>
@@ -452,7 +440,7 @@ export const SummerMomentum: React.FC = () => {
               className="w-full sm:w-auto inline-flex flex-col items-center justify-center bg-citron text-forest hover:brightness-95 border border-forest/20 rounded-xl px-8 py-3.5 transition-all shadow-sm"
             >
               <span className="inline-flex items-center justify-center text-sm sm:text-base font-semibold tracking-tight">
-                Join Summer Momentum — $149 NZD
+                Join Summer Momentum - $149 NZD
                 <ArrowRight className="w-4 h-4 ml-2 shrink-0" />
               </span>
               <span className="text-xs font-normal text-forest/85 mt-0.5">
@@ -462,7 +450,7 @@ export const SummerMomentum: React.FC = () => {
 
             {showCheckoutNotice && (
               <p id="enrol-notice-footer" className="text-xs text-cream/85 max-w-md">
-                Online checkout link is being finalised — use the link below to message Hayden directly.
+                Online checkout link is being finalised. Use the link below to message Hayden directly.
               </p>
             )}
 

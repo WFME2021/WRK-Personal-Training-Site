@@ -43,19 +43,30 @@ export const Plans: React.FC = () => {
   return (
     <div className="bg-cream text-forest min-h-screen font-sans selection:bg-forest selection:text-cream overflow-x-clip">
       <SeoHead
-        title="Programs | WRK Personal Training"
-        description="Ten self-guided training packages in the WRK training app across Running, Home, Gym, Strength and Running, and Over 60."
+        title="Self-Guided Training Plans | WRK Training App NZ"
+        description="Ten self-guided training plans in The WRK Training App across Running, Home, Gym, Strength and Running, and Over 60."
       />
 
       <PageHeroBanner
         imageSrc="/images/banner-plans.jpg"
         imageAlt="Everyday adult performing a dumbbell split squat in a calm sunlit home gym"
-        eyebrow="SELF-GUIDED PROGRAMMES · DELIVERED IN THE WRK APP"
-        title="Structured training plans you can follow on your own schedule."
-        subtitle="Practical 6- to 12-week programmes built from 20+ years on the gym floor. Every plan is capped at 3 or 4 sessions per week, delivered via The WRK Training App, with video demos, a 7-day example meal plan with swaps, and scheduled weekly guidance notes."
+        eyebrow="SELF-GUIDED PLANS · WRK TRAINING APP"
+        title="Self-Guided Training Plans for Any Schedule."
+        subtitle="Practical 6- to 12-week app programmes with video demos, example meal swaps, and weekly notes."
+        ctaLabel="Browse All 10 Plans"
+        ctaHref="#plan-catalogue"
+        microTrust="One-time payment ($42 to $84 NZD). Delivered in The WRK Training App."
       />
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14 space-y-12 md:space-y-14">
+      <div id="plan-catalogue" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14 space-y-12 md:space-y-14 scroll-mt-24">
+        <div className="bg-quiet rounded-2xl border border-forest/15 p-6 sm:p-8 shadow-sm max-w-4xl">
+          <span className="text-xs uppercase tracking-widest font-semibold text-forest/75 block mb-2">
+            HOW SELF-GUIDED PLANS WORK
+          </span>
+          <p className="text-sm sm:text-base text-forest/85 leading-relaxed">
+            Practical 6- to 12-week programmes built from 20+ years on the gym floor. Every plan is capped at 3 or 4 sessions per week, delivered via The WRK Training App, with video demos, a 7-day example meal plan with swaps, and scheduled weekly guidance notes.
+          </p>
+        </div>
         {PLAN_GROUPS.map((group) => {
           const groupPlans = SELF_GUIDED_PLANS.filter((plan) => plan.group === group);
           const groupId = group.toLowerCase().replace(/[^a-z0-9]+/g, '-');
@@ -153,7 +164,7 @@ export const Plans: React.FC = () => {
               </p>
             </div>
             <Link
-              to="/glp1-toolkit"
+              to="/toolkit"
               target="_self"
               className="shrink-0 inline-flex items-center justify-center bg-forest text-cream hover:bg-forest-deep rounded-md px-5 py-3 text-xs font-semibold uppercase tracking-wider transition-colors whitespace-nowrap"
             >
@@ -165,7 +176,7 @@ export const Plans: React.FC = () => {
           <p className="text-sm sm:text-base text-forest/85 leading-relaxed">
             If you ever want 1-on-1 coaching with WRK, it is available{' '}
             <Link
-              to="/online"
+              to="/online-coaching"
               target="_self"
               className="underline font-semibold text-forest hover:opacity-75 transition-opacity"
             >
@@ -173,7 +184,7 @@ export const Plans: React.FC = () => {
             </Link>{' '}
             or{' '}
             <Link
-              to="/studio"
+              to="/personal-training"
               target="_self"
               className="underline font-semibold text-forest hover:opacity-75 transition-opacity"
             >

@@ -13,7 +13,7 @@ const FAQS = [
   },
   {
     q: 'What if I am having a flat week or feeling wiped out on a GLP-1?',
-    a: 'You just let me know. We build your week with plenty of breathing room—if work goes sideways, sleep is rough, or a medication dose leaves you feeling flat, we dial the session back so you keep your momentum without burning out.',
+    a: 'You just let me know. We build your week with plenty of breathing room, so if work goes sideways, sleep is rough, or a medication dose leaves you feeling flat, we dial the session back to keep your momentum without burning out.',
   },
   {
     q: 'How does online coaching actually work day to day?',
@@ -64,58 +64,49 @@ export default function OnlineCoachingClient() {
 
   return (
     <div className="relative min-h-screen bg-cream text-forest antialiased selection:bg-forest selection:text-cream pb-24 md:pb-12">
-      {/* 1. HERO SECTION */}
+      {/* 1. HERO SECTION (4 strict elements) */}
       <PageHeroBanner
         imageSrc="/images/banner-plans.jpg"
         imageAlt="Online personal training setup with dumbbells in a warm sunlit home training space"
         align="center"
-        eyebrow="1:1 ONLINE COACHING · NEW ZEALAND & WORLDWIDE"
-        title={
-          <>
-            Real coaching in your pocket, <br className="hidden sm:inline" />
-            <span className="text-cream/90">built around your actual week.</span>
-          </>
-        }
-        subtitle="Whether you train at a local gym, in the garage, or in your lounge, we build a straightforward strength and habit programme that fits your energy and schedule—whether you are getting back into routine or protecting muscle on a GLP-1."
-      >
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-xs sm:text-sm text-cream/85 font-medium">
-          <span className="flex items-center gap-1.5"><strong className="text-citron font-bold">✓</strong> Tailored to your gear</span>
-          <span className="text-cream/35 hidden sm:inline">•</span>
-          <span className="flex items-center gap-1.5"><strong className="text-citron font-bold">✓</strong> No burnout workouts</span>
-          <span className="text-cream/35 hidden sm:inline">•</span>
-          <span className="flex items-center gap-1.5"><strong className="text-citron font-bold">✓</strong> Weekly check-ins with Hayden</span>
-        </div>
+        eyebrow="1:1 ONLINE COACHING, NZ & WORLDWIDE"
+        title="Online Personal Training Across New Zealand."
+        subtitle="Personalised strength and habit coaching built around your equipment, energy, and weekly schedule."
+        ctaLabel="Chat With Hayden"
+        ctaHref="#apply-now"
+        microTrust="Weekly coach check-ins via the WRK Training App."
+      />
 
-        <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center items-center">
-          <a
-            href="#apply-now"
-            className="w-full sm:w-auto px-8 py-3.5 bg-citron hover:brightness-95 text-forest border border-forest/20 font-bold rounded-lg transition-all text-center shadow-lg"
-          >
-            Chat With Hayden
-          </a>
-          <a
-            href="#how-it-works"
-            className="w-full sm:w-auto px-6 py-3.5 bg-forest-deep/65 hover:bg-forest-deep/85 text-cream font-semibold rounded-lg border border-cream/35 transition-colors text-center backdrop-blur-sm"
-          >
-            See How Online Coaching Works
-          </a>
-        </div>
-      </PageHeroBanner>
-
-      {/* 2. PLAIN-ENGLISH PERSPECTIVE CALLOUT */}
+      {/* 2. PLAIN-ENGLISH PERSPECTIVE CALLOUT (Relocated Hero Copy + Highlights) */}
       <section className="px-5 py-12 mx-auto max-w-4xl">
-        <div className="p-8 bg-quiet rounded-2xl border border-forest/15 flex flex-col md:flex-row items-center gap-6 text-center md:text-left">
-          <div className="shrink-0 md:w-56">
-            <span className="text-xs uppercase tracking-widest font-semibold text-forest/70 block mb-1">
-              Plain-English Rule
-            </span>
-            <span className="font-serif text-3xl text-forest tracking-tight block">
-              Strength comes first.
-            </span>
+        <div className="p-8 bg-quiet rounded-2xl border border-forest/15 space-y-6">
+          <div className="flex flex-col md:flex-row items-center gap-6 text-center md:text-left">
+            <div className="shrink-0 md:w-56">
+              <span className="text-xs uppercase tracking-widest font-semibold text-forest/70 block mb-1">
+                Plain-English Rule
+              </span>
+              <span className="font-serif text-3xl text-forest tracking-tight block">
+                Strength comes first.
+              </span>
+            </div>
+            <div className="border-t md:border-t-0 md:border-l border-forest/15 pt-4 md:pt-0 md:pl-6 text-sm text-forest/85 leading-relaxed">
+              <strong className="text-forest block mb-1">Built for Real Energy Levels</strong>
+              Whether you train at a local gym, in the garage, or in your lounge, most online programmes hand you a generic template written for someone with two hours a day and zero responsibilities. Whether you are balancing work and family, or eating less while on a GLP-1, your body needs a clear, consistent reason to keep strong muscle and usable energy, not gruelling sessions that wipe you out for three days.
+            </div>
           </div>
-          <div className="border-t md:border-t-0 md:border-l border-forest/15 pt-4 md:pt-0 md:pl-6 text-sm text-forest/85 leading-relaxed">
-            <strong className="text-forest block mb-1">Built for Real Energy Levels</strong>
-            Most online programmes hand you a generic template written for someone with two hours a day and zero responsibilities. Real life does not look like that. Whether you are balancing work and family—or eating less while on a GLP-1—your body needs a clear, consistent reason to keep strong muscle and usable energy, not gruelling sessions that wipe you out for three days.
+
+          <div className="pt-5 border-t border-forest/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs sm:text-sm text-forest font-medium">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <span>✓ Tailored to your gear</span>
+              <span>✓ No burnout workouts</span>
+              <span>✓ Weekly check-ins with Hayden</span>
+            </div>
+            <a
+              href="#how-it-works"
+              className="font-semibold underline underline-offset-4 hover:opacity-75 whitespace-nowrap shrink-0"
+            >
+              See How Online Coaching Works →
+            </a>
           </div>
         </div>
       </section>
@@ -125,7 +116,7 @@ export default function OnlineCoachingClient() {
         <div className="text-center mb-10">
           <span className="text-xs font-semibold uppercase tracking-widest text-forest">How We Train</span>
           <h2 className="font-serif text-2xl tracking-tight text-forest sm:text-3xl mt-1">
-            Simple, Consistent Coaching—Translated to Real Life
+            Simple, Consistent Coaching Translated to Real Life
           </h2>
           <p className="text-sm text-forest/75 mt-2 max-w-xl mx-auto">
             No fitness-textbook jargon or rigid spreadsheets. Just three practical pillars shaped around your week.
@@ -138,7 +129,7 @@ export default function OnlineCoachingClient() {
               <div className="text-xs font-mono text-forest/65 mb-1">01 · STRENGTH THAT FITS</div>
               <h3 className="text-lg font-bold text-forest mb-2">Keep Your Body Capable</h3>
               <p className="text-sm text-forest/80 leading-relaxed">
-                Two or three sensible strength sessions a week using whatever gear you have. We build you up gradually so everyday things—carrying groceries, climbing stairs, walking the hills—feel noticeably easier.
+                Two or three sensible strength sessions a week using whatever gear you have. We build you up gradually so everyday things like carrying groceries, climbing stairs, and walking the hills feel noticeably easier.
               </p>
             </div>
             <div className="mt-4 pt-3 border-t border-forest/10 text-xs font-medium text-forest">
@@ -151,7 +142,7 @@ export default function OnlineCoachingClient() {
               <div className="text-xs font-mono text-forest/65 mb-1">02 · EVERYDAY FOOD</div>
               <h3 className="text-lg font-bold text-forest mb-2">Simple Protein &amp; Daily Habits</h3>
               <p className="text-sm text-forest/80 leading-relaxed">
-                Plain-English guidance on hitting enough protein and fibre without cooking separate meals for the household—or forcing down heavy portions if your appetite is lower on a GLP-1.
+                Plain-English guidance on hitting enough protein and fibre without cooking separate meals for the household, or forcing down heavy portions if your appetite is lower on a GLP-1.
               </p>
             </div>
             <div className="mt-4 pt-3 border-t border-forest/10 text-xs font-medium text-forest">
@@ -204,7 +195,7 @@ export default function OnlineCoachingClient() {
           </div>
           <div className="p-5 bg-quiet rounded-xl border border-forest/15">
             <h4 className="font-bold text-forest mb-1">Weekly Check-Ins</h4>
-            <p className="text-sm text-forest/80">A calm weekly look at how your energy, sleep, and sessions actually felt—so we tweak the plan around real life.</p>
+            <p className="text-sm text-forest/80">A calm weekly look at how your energy, sleep, and sessions actually felt so we can tweak the plan around real life.</p>
           </div>
           <div className="p-5 bg-quiet rounded-xl border border-forest/15">
             <h4 className="font-bold text-forest mb-1">Direct Message Access</h4>
@@ -228,7 +219,7 @@ export default function OnlineCoachingClient() {
           </div>
           <h3 className="font-serif text-2xl text-cream">1:1 Online Coaching with Hayden</h3>
           <p className="text-sm text-cream/80 mt-2 max-w-xl leading-relaxed">
-            Enough consistent runway to build lasting strength habits—without locking you into an endless gym contract.
+            Enough consistent runway to build lasting strength habits, without locking you into an endless gym contract.
           </p>
 
           <ul className="space-y-3 text-sm text-cream/90 my-8 border-t border-cream/15 pt-6">
@@ -246,7 +237,7 @@ export default function OnlineCoachingClient() {
             </li>
             <li className="flex items-start gap-2.5">
               <span className="text-citron font-bold">✓</span>
-              <span>Simple weekly options talked through openly on your intro chat—no hard sell</span>
+              <span>Simple weekly options talked through openly on your intro chat, with no hard sell</span>
             </li>
           </ul>
 
@@ -272,7 +263,7 @@ export default function OnlineCoachingClient() {
 
         {status === 'success' ? (
           <div className="p-6 bg-quiet border border-forest/25 rounded-xl text-center">
-            <h3 className="text-lg font-bold text-forest">Got It — Thanks!</h3>
+            <h3 className="text-lg font-bold text-forest">Got It - Thanks!</h3>
             <p className="text-sm text-forest/85 mt-2">
               Thanks for getting in touch. I will read through your notes and email you back within one working day to sort out a quick chat.
             </p>

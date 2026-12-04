@@ -71,7 +71,7 @@ export const Terms: React.FC = () => {
 
             <div>
               <h2 className="text-2xl font-bold text-forest mb-4">7) Results and expectations</h2>
-              <p>Training works—but results vary. Your outcomes depend on consistency, starting point, recovery, stress, nutrition, and a bunch of real-life variables. We don’t guarantee specific results, and we won’t make claims we can’t substantiate.</p>
+              <p>Training works, though results vary. Your outcomes depend on consistency, starting point, recovery, stress, nutrition, and a bunch of real-life variables. We don’t guarantee specific results, and we won’t make claims we can’t substantiate.</p>
             </div>
 
             <div>

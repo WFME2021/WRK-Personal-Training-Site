@@ -130,19 +130,23 @@ export const Toolkit: React.FC = () => {
   return (
     <>
       <SeoHead 
-        title="GLP-1 Muscle Defence Tool Kit ($29) | WRK Personal Training"
-        description="Stop muscle loss while the weight drops. Get instant access to the Sarcopenia Shield routines and the Zero-Hunger 100g Protein Protocol in the WRK Training App."
+        title="GLP-1 Workout Toolkit ($29 NZD) | WRK Training App"
+        description="Download the $29 NZD GLP-1 Workout Toolkit inside the WRK app. Home and gym strength sessions, HD demos, and simple low-appetite protein guides."
       />
       <div className="bg-cream text-forest min-h-screen font-sans selection:bg-forest selection:text-cream">
         
-        {/* 1. Product Hero Header */}
+        {/* 1. Product Hero Header (4 strict elements + app mockup) */}
         <PageHeroBanner
           imageSrc="/images/banner-tools.jpg"
           imageAlt="Kettlebells and training notebook in a calm sunlit strength studio"
           maxWidthClass="max-w-5xl"
-          eyebrow="DELIVERED VIA THE WRK TRAINING APP · COMPLETE ACCESS"
-          title="Stop Muscle Loss While the Weight Drops."
-          subtitle="The step-by-step workout routines and low-appetite meal templates built specifically for GLP-1 therapy. Delivered inside the WRK Training App so you know exactly what to lift, how to fuel, and how to protect your metabolism."
+          eyebrow="ONE-OFF WRK APP ACCESS"
+          title="GLP-1 Workout Toolkit for Muscle Protection."
+          subtitle="Structured home or gym strength sessions and low-appetite protein guidance inside the app."
+          ctaLabel="Get Instant App Access - $29 NZD"
+          ctaHref={checkoutUrl}
+          ctaExternal
+          microTrust="One-off payment. Instant iOS and Android app login."
           rightSlot={
             <div className="bg-quiet/95 rounded-2xl p-4 sm:p-6 border border-cream/25 shadow-xl flex flex-col items-center justify-center relative overflow-hidden">
               {/* Smartphone Frame */}
@@ -235,55 +239,34 @@ export const Toolkit: React.FC = () => {
               </div>
             </div>
           }
-        >
-          <div className="mt-6">
-            <div className="flex flex-wrap items-baseline gap-2 mb-1">
-              <span className="font-serif text-3xl font-bold text-citron">$29 NZD</span>
-              <span className="text-xs text-cream/80">(One-Time Access · Approx. $18 USD / £14 GBP)</span>
-            </div>
+        />
 
-            <a
-              href={checkoutUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-citron text-forest hover:brightness-95 border border-forest/20 w-full sm:w-auto px-8 py-4 text-center rounded-md font-semibold text-xs uppercase tracking-widest inline-block transition-all mt-4 mb-3 shadow-lg"
-            >
-              Get Instant App Access — $29 NZD
-            </a>
-
-            <p className="text-xs text-cream/80 mb-5">
-              One-off payment · Instant iOS &amp; Android login · No subscriptions
-            </p>
-
-            <div className="space-y-2 text-xs text-cream/90 pt-3 border-t border-cream/20 max-w-md">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 size={14} className="text-citron shrink-0" />
-                <span>Full access in the WRK App (iOS &amp; Android)</span>
+        {/* 2. Relocated App Highlights + Physical Problem Callout */}
+        <section className="bg-quiet py-14 px-6 border-y border-forest/10">
+          <div className="max-w-4xl mx-auto space-y-10">
+            <div className="bg-cream rounded-2xl border border-forest/15 p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
+              <div>
+                <span className="font-serif text-2xl font-bold text-forest">$29 NZD One-Off Access</span>
+                <span className="block text-xs text-forest/70 mt-0.5">(Approx. $18 USD / £14 GBP · Zero monthly subscriptions)</span>
               </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 size={14} className="text-citron shrink-0" />
-                <span>Interactive workout logging &amp; HD video demos</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 size={14} className="text-citron shrink-0" />
-                <span>Zero monthly subscriptions or hidden fees</span>
+              <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs sm:text-sm text-forest font-medium">
+                <span className="flex items-center gap-1.5"><CheckCircle2 size={14} className="text-forest shrink-0" /> WRK App (iOS &amp; Android)</span>
+                <span className="flex items-center gap-1.5"><CheckCircle2 size={14} className="text-forest shrink-0" /> HD video demos &amp; logging</span>
+                <span className="flex items-center gap-1.5"><CheckCircle2 size={14} className="text-forest shrink-0" /> 100% credit toward 1:1 coaching</span>
               </div>
             </div>
-          </div>
-        </PageHeroBanner>
 
-        {/* 2. Physical Problem Callout & Agitation */}
-        <section className="bg-quiet py-16 px-6 border-y border-forest/10">
-          <div className="max-w-3xl mx-auto text-center">
-            <span className="text-xs uppercase tracking-widest font-semibold text-forest block mb-2">
-              THE MEDICAL WEIGHT LOSS BLINDSPOT
-            </span>
-            <h2 className="font-serif text-3xl md:text-4xl text-forest mb-4 tracking-tight">
-              Losing Weight is Easy. Keeping Muscle is the Real Battle.
-            </h2>
-            <p className="text-forest/80 text-base leading-relaxed">
-              Clinical trials show that without progressive strength training, up to 40% of the weight you lose on a GLP-1 can come directly from lean skeletal muscle and bone density. Exhausting 60-minute gym sessions and complex calorie tracking lead straight to burnout, nausea, and fatigue. You don't need endless exercise; you need the minimum effective dose.
-            </p>
+            <div className="max-w-3xl mx-auto text-center">
+              <span className="text-xs uppercase tracking-widest font-semibold text-forest block mb-2">
+                THE WEIGHT LOSS MUSCLE BLINDSPOT
+              </span>
+              <h2 className="font-serif text-3xl md:text-4xl text-forest mb-4 tracking-tight">
+                Losing Weight is Easy. Keeping Muscle is the Real Battle.
+              </h2>
+              <p className="text-forest/80 text-base leading-relaxed">
+                Published research shows that without progressive strength training, up to 40% of the weight lost on a GLP-1 can come from lean skeletal muscle and bone density. Exhausting 60-minute gym sessions and complex calorie tracking lead straight to burnout, nausea, and fatigue. You don't need endless exercise; you need the minimum effective dose.
+              </p>
+            </div>
           </div>
         </section>
 
@@ -412,7 +395,7 @@ export const Toolkit: React.FC = () => {
                 "I've been training with Hayden as my personal trainer for over 20 years now. Over the past two decades, Hayden has adapted and changed the way I train to meet the changes in my body and goals. His personal care, commitment, and expertise in the industry is equal to any health professional and has been an invaluable investment in my long-term wellbeing."
               </blockquote>
               <p className="font-serif font-bold text-forest text-sm">
-                — Jeff Kerkhofs, Verified Client · 20+ Year Partnership
+                - Jeff Kerkhofs, Verified Client · 20+ Year Partnership
               </p>
             </div>
 
@@ -492,7 +475,7 @@ export const Toolkit: React.FC = () => {
                 rel="noopener noreferrer"
                 className="bg-cream text-forest hover:bg-quiet w-full py-4 text-center rounded-md font-semibold text-xs uppercase tracking-widest block transition-colors shadow-sm"
               >
-                Get Instant App Access — $29 NZD
+                Get Instant App Access - $29 NZD
               </a>
               <span className="text-xs text-cream/75 text-center mt-4 block">
                 🔒 Secure SSL Checkout · Instant app login instructions delivered via email.

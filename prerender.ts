@@ -42,19 +42,16 @@ const run = async () => {
   // This prevents the homepage's canonical tag from bleeding into un-prerendered dynamic routes
   fs.writeFileSync(path.resolve("dist/fallback.html"), templateHtml);
   
-      const routes = [
+  const routes = [
     '/',
     '/for-referrers',
     '/glp-1',
     '/coaching',
     '/programs',
-    '/studio',
-    '/online',
     '/personal-training',
     '/online-coaching',
     '/corporate-wellness',
     '/toolkit',
-    '/glp1-toolkit',
     '/assessment',
     '/results',
     '/book',
@@ -65,7 +62,6 @@ const run = async () => {
     '/tools/tdee-calculator',
     '/tools/protein-calculator',
     '/tools/hydration-calculator',
-    '/articles',
     '/blog',
     ...(ENABLE_SUMMER_MOMENTUM ? ['/summer-momentum'] : []),
     ...(ENABLE_SELF_GUIDED_PLANS ? ['/plans', ...SELF_GUIDED_PLANS.map(p => `/plans/${p.slug}`)] : [])
@@ -77,69 +73,66 @@ const run = async () => {
   });
   
   for (const url of routes) {
-    let title = "GLP-1 Fitness Coach | Strength & Fitness Coaching | WRK Personal Training";
-    let desc = "Hire a dedicated GLP-1 Fitness Coach in Christchurch. We provide specialist strength & fitness coaching to preserve muscle and build sustainable habits during medical weight loss.";
+    let title = "WRK Personal Training | Addington Christchurch & Online Coaching";
+    let desc = "Calm, joint-friendly personal training in Addington, Christchurch and online across NZ. Build strength, energy, and lasting confidence without crowded gyms or burnout.";
     
-        if (url === '/programs') {
-      title = "How We Work Together | Coaching & Self-Guided Plans | WRK Personal Training";
-      desc = "Three practical ways to train with WRK Personal Training: 1:1 Studio Coaching in Addington, Christchurch, 1:1 Online Coaching, or structured 6–12 week Self-Guided Training Plans.";
+    if (url === '/coaching') {
+      title = "1:1 Personal Coaching | Studio & Online | WRK Personal Training";
+      desc = "Choose 1:1 personal coaching in our quiet Addington studio or online via the WRK app. Individualised strength and habit support built for real life.";
+    } else if (url === '/programs') {
+      title = "Training Programmes | 1:1 & App Plans | WRK Personal Training";
+      desc = "Explore WRK training programmes: 1:1 coaching in Christchurch, remote online support, and self-guided strength plans inside the WRK Training App.";
     } else if (url === '/toolkit') {
-      title = "GLP-1 Workout & Nutrition Toolkit | WRK Personal Training";
-      desc = "Download the comprehensive GLP-1 toolkit: gym and home workout templates, high-protein meal guides, and medication side-effect navigation for $29.";
-    } else if (url === '/online-coaching' || url === '/online') {
-      title = "Online GLP-1 Fitness Coach | Muscle Preservation & Strength | WRK";
-      desc = "Specialized online coaching for GLP-1 patients worldwide. Preserve muscle, overcome fatigue, and build lasting strength. Apply for remote coaching.";
-    } else if (url === '/personal-training' || url === '/studio') {
-      title = "Personal Trainer Christchurch | Semi-Private Coaching | WRK";
-      desc = "Skip crowded Christchurch gyms. Train in our quiet Addington studio with joint-safe, coach-led strength training. Free on-site parking. Book a consult.";
+      title = "GLP-1 Workout Toolkit ($29 NZD) | WRK Training App";
+      desc = "Download the $29 NZD GLP-1 Workout Toolkit inside the WRK app. Home and gym strength sessions, HD demos, and simple low-appetite protein guides.";
+    } else if (url === '/online-coaching') {
+      title = "Online Personal Training NZ | 1:1 Strength Coaching | WRK";
+      desc = "Personalised online personal training across NZ. Custom strength plans built around your home or gym gear, energy, and weekly check-ins via the WRK app.";
+    } else if (url === '/personal-training') {
+      title = "Personal Trainer Christchurch | Quiet Addington Coaching | WRK";
+      desc = "Work 1-on-1 with an experienced personal trainer in Addington, Christchurch. Quiet coaching space, joint-friendly strength work, and free parking outside.";
+    } else if (url === '/for-referrers') {
+      title = "Exercise Referral Partner for Clinicians | WRK Personal Training";
+      desc = "Practical, joint-friendly resistance coaching and everyday protein habits for your patients on weight management plans in Christchurch and online across NZ.";
     } else if (url === '/assessment') {
-      title = "GLP-1 Fitness Assessment | WRK Personal Training";
-      desc = "Take our free GLP-1 Fitness Assessment to evaluate your current routine, identify muscle loss risks, and receive a customized 12-week training recommendation.";
+      title = "GLP-1 Fitness Assessment | Free 2-Minute Check | WRK";
+      desc = "Take the free 2-minute GLP-1 Fitness Assessment to check your lifting habits, protein baseline, and recovery, plus get a practical 7-day focus plan.";
+    } else if (url === '/book') {
+      title = "Book Personal Training Intro Chat | WRK Christchurch & Online";
+      desc = "Book a free 15-minute personal training intro chat with Hayden in Christchurch or online. Honest advice on studio, online, or app options with zero sales pitch.";
     } else if (url === '/contact') {
-      title = "Contact GLP-1 Fitness Coach | WRK Personal Training";
-      desc = "Contact a GLP-1 Fitness Coach today to discuss your medical weight loss journey, ask questions about our 12-week pathways, or book an initial consultation.";
+      title = "Contact WRK Personal Training | Addington, Christchurch & Online";
+      desc = "Get in touch with WRK Personal Training in Addington, Christchurch or online across NZ. Message Hayden directly about coaching, hours, or getting started.";
     } else if (url === '/about') {
-      title = "About WRK | Medical Weight Loss & Muscle Preservation Fitness Coaching";
-      desc = "Discover our approach to Medical Weight Loss & Muscle Preservation Fitness Coaching. Learn how WRK bridges the gap between clinical treatments and real-world strength.";
+      title = "About Hayden Richards Personal Trainer | WRK Christchurch";
+      desc = "Meet Hayden Richards, Christchurch personal trainer with 20+ years on the gym floor helping adults build strength, energy, and confidence without hype.";
     } else if (url === '/resources') {
-      title = "Clinical Evidence & Resources | WRK Personal Training";
-      desc = "Review the Clinical Evidence & Resources backing our GLP-1 training methodologies. Explore medical studies on muscle preservation and metabolic support.";
+      title = "Strength & Nutrition Research Sources | WRK Personal Training";
+      desc = "Review the peer-reviewed sports science and nutrition studies behind WRK Personal Training's strength and protein guidance.";
     } else if (url === '/tools') {
-      title = "GLP-1 Tools & Calculators | WRK Personal Training";
-      desc = "Access our free GLP-1 Tools & Calculators, including hydration, protein, and macro estimators designed specifically for patients on weight loss medication.";
+      title = "GLP-1 Nutrition & TDEE Calculators | WRK Personal Training";
+      desc = "Free GLP-1 nutrition calculators for daily protein, hydration, and baseline calorie needs. Practical starting estimates to help protect muscle and energy.";
     } else if (url.includes('/tdee-calculator')) {
       title = "GLP-1 Calorie & Macro Calculator | WRK Personal Training";
-      desc = "Use our GLP-1 Calorie & Macro Calculator to estimate your daily energy needs and personalize your protein, carbohydrate, and fat targets during weight loss.";
+      desc = "Calculate your daily calorie and macro targets on a GLP-1. Practical energy and protein starting points built around muscle protection and sustainable fat loss.";
     } else if (url.includes('/protein-calculator')) {
-      title = "GLP-1 Protein Calculator | WRK Personal Training";
-      desc = "Use our GLP-1 Protein Calculator to find your precise daily protein targets to support muscle retention and strength during your medical weight loss journey.";
+      title = "GLP-1 Protein Calculator | Daily Muscle Targets | WRK";
+      desc = "Use the free WRK GLP-1 Protein Calculator to estimate daily protein targets in grams based on your target bodyweight and resistance training routine.";
     } else if (url.includes('/hydration-calculator')) {
-      title = "GLP-1 Hydration Calculator: Estimate Your Daily Fluid Needs | WRK";
-      desc = "Use the WRK GLP-1 Hydration Calculator to estimate your daily fluid needs and enhance your medical weight loss results with proper water intake.";
+      title = "GLP-1 Hydration Calculator | Daily Fluid Guide | WRK";
+      desc = "Estimate your daily fluid needs on a GLP-1 with our hydration calculator. Practical water and electrolyte benchmarks for training, appetite shifts, and recovery.";
     } else if (url.includes('/results') || url.includes('/assessment/result')) {
-      title = "Your Muscular Preservation Report | WRK";
-      desc = "Review your GLP-1 Fitness Assessment results. Access your personalized 12-week strength training recommendation to protect muscle during medical weight loss.";
+      title = "Your Muscle Protection Report | WRK Personal Training";
+      desc = "Review your GLP-1 Fitness Assessment results and personalised training recommendation to protect lean muscle and strength.";
     } else if (url === '/glp-1') {
-      title = "GLP-1 Strength & Lifestyle Support | Christchurch & Online | WRK Personal Training";
-      desc = "Practical strength training, simple protein habits, and joint-friendly coaching for adults on GLP-1 medications in Christchurch and online across New Zealand.";
-    } else if (url === '/glp1-toolkit') {
-      title = "The WRK GLP-1 App Toolkit ($29 NZD) | WRK Personal Training";
-      desc = "A practical starter toolkit inside the WRK app with structured strength sessions, video demos, and everyday food guidance—one-off $29 NZD access.";
-    } else if (url === '/coaching') {
-      title = "1:1 Coaching | Studio & Online | WRK Personal Training";
-      desc = "Hands-on 1:1 coaching in Addington, Christchurch or online through the WRK app—built around your body, your schedule, and real life.";
-    } else if (url === '/book') {
-      title = "Book a Relaxed 15-Minute Chat | WRK Personal Training Christchurch";
-      desc = "Have a quick, zero-pressure 15-minute chat with Hayden about 1:1 studio coaching in Addington, online coaching, or where to start.";
-    } else if (url === '/articles') {
-      title = "Articles & Guides | Training, Nutrition & Strength | WRK";
-      desc = "Read WRK Personal Training articles for plain-English guidance on strength training, muscle preservation, nutrition, and sustainable habits.";
+      title = "GLP-1 Strength Training & Muscle Support | WRK Personal Training";
+      desc = "Protect lean muscle and daily energy during GLP-1 weight loss. Practical strength coaching and simple protein habits in Christchurch and online across NZ.";
     } else if (url.match(/\/blog\/([^\/]+)/)) {
-      const slug = url.match(/\/blog\/([^\/]+)/)[1];
+      const slug = url.match(/\/blog\/([^\/]+)/)![1];
       const post = initialBlogs.find(p => p.slug === slug);
       if (slug === 'glp-1-strength-training') {
         title = "GLP-1 Strength Training: Stop Sarcopenia & Fatigue | WRK";
-        desc = "Up to 40% of GLP-1 weight loss comes from muscle. Protect your metabolic rate with sensible compound lifting. Start lifting smarter today.";
+        desc = "Protect your strength and lean muscle alongside weight loss with sensible compound lifting. Practical guidance from WRK Personal Training.";
       } else if (post) {
         title = post.seoTitle || post.title || (slug.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase()) + " | WRK");
         desc = post.seoDescription || post.excerpt || ("Read our latest insights on " + title + " from WRK Personal Training.");
@@ -148,24 +141,24 @@ const run = async () => {
         desc = "Read our latest insights on " + title + " from WRK Personal Training.";
       }
     } else if (url === '/blog') {
-      title = "GLP-1 Fitness Blog | Training, Nutrition & Weight Loss | WRK";
-      desc = "Read the WRK GLP-1 Fitness Blog for evidence-informed guidance on strength training, muscle preservation, nutrition, and sustainable habits after weight loss.";
+      title = "Strength, Nutrition & GLP-1 Articles | WRK Personal Training";
+      desc = "Read plain-English guides from WRK Personal Training on strength training, lean muscle preservation, everyday protein habits, and sustainable weight loss.";
     } else if (url === '/summer-momentum') {
-      title = "Summer Momentum | Sustainable Movement & Festive Coping Plan | WRK";
-      desc = "Heading into the holidays on a GLP-1? Summer Momentum (30 Nov – 8 Jan) is a calm 6-week sustainable movement and festive coping plan for $149 NZD.";
+      title = "GLP-1 Summer Training Plan | 6-Week Intake | WRK";
+      desc = "A calm 6-week GLP-1 summer training plan from 30 Nov to 8 Jan. Maintain strength, manage holiday BBQs, and stay steady for $149 NZD.";
     } else if (url === '/plans') {
-      title = "Programs | WRK Personal Training";
-      desc = "Ten self-guided training packages in the WRK training app across Running, Home, Gym, Strength and Running, and Over 60.";
+      title = "Self-Guided Training Plans | WRK Training App NZ";
+      desc = "Browse 10 self-guided strength and running plans in the WRK Training App. Structured 6 to 12 week programmes for home, gym, and adults over 60.";
     } else if (url.startsWith('/plans/')) {
       const planSlug = url.replace('/plans/', '');
       const planMatch = SELF_GUIDED_PLANS.find(p => p.slug === planSlug);
       if (planMatch) {
-        title = `${planMatch.title} | Programs | WRK Personal Training`;
+        title = `${planMatch.title} Training Plan | WRK Training App NZ`;
         desc = planMatch.shortText;
       }
     } else if (url === '/corporate-wellness') {
-      title = "WRK Corporate Health & Performance Program | New Zealand";
-      desc = "A personal trainer in every employee's pocket. Less sick leave, more energy. 12-week corporate wellness pilot delivered via the WRK Health App for teams of 15 to 300+ staff.";
+      title = "Corporate Wellness NZ | WRK Workplace Health & Performance";
+      desc = "Practical corporate wellness for NZ teams of 15 to 300+ staff. Strength plans, weekly Q&A, and private team hubs in the WRK Health App to reduce sick leave.";
     }
     
     let html = templateHtml.replace(
@@ -188,13 +181,13 @@ const run = async () => {
       <meta name="twitter:title" content="${title}" />
       <meta name="twitter:description" content="${desc}" />
     `;
-    if (url === '/personal-training' || url === '/studio') {
+    if (url === '/personal-training') {
       const localGymSchema = {
         "@context": "https://schema.org",
         "@type": "ExerciseGym",
         "name": "WRK Personal Training",
-        "image": "https://wrkpersonaltraining.co.nz/logo.png",
-        "url": "https://wrkpersonaltraining.co.nz/personal-training",
+        "image": "https://www.wrkpersonaltraining.co.nz/logo.png",
+        "url": "https://www.wrkpersonaltraining.co.nz/personal-training",
         "telephone": "+64-21-393-160",
         "email": "info@wrkpersonaltraining.co.nz",
         "priceRange": "$$",
@@ -216,13 +209,7 @@ const run = async () => {
             "@type": "OpeningHoursSpecification",
             "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
             "opens": "06:00",
-            "closes": "20:00"
-          },
-          {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Saturday"],
-            "opens": "07:00",
-            "closes": "13:00"
+            "closes": "14:00"
           }
         ],
         "areaServed": [
@@ -277,7 +264,7 @@ const run = async () => {
             "name": "Do you support clients on GLP-1 medications or navigating menopause?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. We specialize in evidence-based resistance training and high-protein nutrition strategies designed to preserve lean muscle tissue, enhance metabolic rate, and improve strength for clients on GLP-1s or managing midlife hormonal shifts."
+              "text": "Yes. We coach evidence-informed resistance training and high-protein nutrition habits designed to preserve lean muscle tissue, support metabolic health, and build strength for clients on GLP-1s or navigating midlife changes."
             }
           },
           {
@@ -285,7 +272,7 @@ const run = async () => {
             "name": "I'm completely new to lifting weights. Is this suitable for beginners?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Absolutely. Most of our clients are not gym veterans. Because our facility is semi-private, you learn the foundations of movement and lifting mechanics in a calm, zero-judgment space at your own pace."
+              "text": "Absolutely. Most of our clients are not gym veterans. Inside our quiet Addington training space, you learn the foundations of movement and lifting mechanics in a calm, zero-judgement environment at your own pace."
             }
           },
           {
@@ -293,7 +280,7 @@ const run = async () => {
             "name": "What happens during the initial consultation?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "We meet at the Addington facility for a relaxed, 20-minute chat. We discuss your background, health goals, take a quick look at movement mechanics, and decide together if the setup is the right fit for you."
+              "text": "We meet for a relaxed 15-minute chat. We discuss your background, health goals, what you are working around, and decide together if our setup is the right fit for you."
             }
           }
         ]

@@ -64,44 +64,43 @@ export const PlanDetail: React.FC = () => {
   return (
     <div className="bg-cream text-forest min-h-screen font-sans selection:bg-forest selection:text-cream overflow-x-clip">
       <SeoHead
-        title={`${plan.title} | Programs | WRK Personal Training`}
+        title={`${plan.title} Training Plan | WRK Training App NZ`}
         description={plan.shortText}
       />
 
       <PageHeroBanner
-        compact
         maxWidthClass="max-w-5xl"
         contentMaxWidthClass="max-w-3xl text-left"
         imageSrc="/images/banner-plans.jpg"
-        imageAlt={`${plan.title} — WRK self-guided training programme`}
-        eyebrow={
-          <div className="space-y-3">
-            <Link
-              to="/plans"
-              target="_self"
-              className="inline-flex items-center text-xs uppercase tracking-widest font-semibold text-cream/85 hover:text-citron transition-colors"
-            >
-              <ArrowLeft className="w-3.5 h-3.5 mr-1.5" />
-              All Self-Guided Plans
-            </Link>
-            <div>{plan.group}</div>
-          </div>
-        }
-        title={plan.title}
+        imageAlt={`${plan.title} self-guided training programme`}
+        eyebrow={`SELF-GUIDED PLAN · ${plan.group.toUpperCase()}`}
+        title={`${plan.title} Training Plan`}
         subtitle={plan.shortText}
-      >
-        <div className="flex flex-wrap gap-2 mt-5">
-          <span className="text-xs font-semibold text-cream bg-forest-deep/75 border border-cream/25 px-3 py-1.5 rounded-md backdrop-blur-sm">
-            {plan.durationBadge}
-          </span>
-          <span className="text-xs font-medium text-cream bg-forest-deep/75 border border-cream/25 px-3 py-1.5 rounded-md backdrop-blur-sm">
-            {plan.equipmentTag}
-          </span>
-        </div>
-      </PageHeroBanner>
+        ctaLabel="View Plan Details"
+        ctaHref="#plan-overview"
+        microTrust={`${plan.price} · ${plan.durationBadge} · In The WRK Training App`}
+      />
 
       {/* 1. Package Artwork, Built-For Note & Purchase Card */}
-      <section className="pt-8 pb-10 md:pt-10 md:pb-14 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+      <section id="plan-overview" className="pt-8 pb-10 md:pt-10 md:pb-14 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto scroll-mt-24">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-forest/10">
+          <Link
+            to="/plans"
+            target="_self"
+            className="inline-flex items-center text-xs uppercase tracking-widest font-semibold text-forest hover:opacity-75 transition-opacity"
+          >
+            <ArrowLeft className="w-3.5 h-3.5 mr-1.5" />
+            All Self-Guided Plans
+          </Link>
+          <div className="flex flex-wrap gap-2">
+            <span className="text-xs font-semibold text-forest bg-quiet border border-forest/15 px-3 py-1 rounded-md">
+              {plan.durationBadge}
+            </span>
+            <span className="text-xs font-medium text-forest bg-quiet border border-forest/15 px-3 py-1 rounded-md">
+              {plan.equipmentTag}
+            </span>
+          </div>
+        </div>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
           <div className="lg:col-span-7 space-y-5">
             <div className="bg-quiet rounded-2xl border border-forest/15 overflow-hidden shadow-sm aspect-video">
@@ -231,7 +230,7 @@ export const PlanDetail: React.FC = () => {
                 <p className="text-sm text-forest/85 leading-relaxed">
                   If you ever want 1-on-1 coaching with WRK, it is available{' '}
                   <Link
-                    to="/online"
+                    to="/online-coaching"
                     target="_self"
                     className="underline font-semibold text-forest hover:opacity-75 transition-opacity"
                   >
@@ -239,7 +238,7 @@ export const PlanDetail: React.FC = () => {
                   </Link>{' '}
                   or{' '}
                   <Link
-                    to="/studio"
+                    to="/personal-training"
                     target="_self"
                     className="underline font-semibold text-forest hover:opacity-75 transition-opacity"
                   >
@@ -353,7 +352,7 @@ export const PlanDetail: React.FC = () => {
           <div className="mt-6 md:mt-8 bg-cream/85 border border-forest/15 rounded-xl p-4 sm:p-5 flex items-start gap-3 text-xs sm:text-sm text-forest/80">
             <ShieldCheck className="w-5 h-5 text-forest shrink-0 mt-0.5" />
             <p className="leading-relaxed">
-              General fitness and everyday nutrition guidance only—always follow your prescribing clinician’s advice regarding GLP-1 medication, medical conditions, or rehabilitation.
+              General fitness and everyday nutrition guidance only. Always follow your prescribing clinician’s advice regarding GLP-1 medication, medical conditions, or rehabilitation.
             </p>
           </div>
         </div>

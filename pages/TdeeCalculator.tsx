@@ -208,26 +208,28 @@ export const TdeeCalculator: React.FC = () => {
       <div className="bg-cream text-forest min-h-screen font-sans selection:bg-forest selection:text-cream pb-12" ref={topRef}>
         <SeoHead 
           title="GLP-1 Calorie & Macro Calculator | WRK Personal Training"
-          description="Use our GLP-1 Calorie & Macro Calculator to estimate your daily energy needs and personalise your protein, carbohydrate, and fat targets during weight loss."
+          description="Use our GLP-1 calorie calculator to estimate daily energy needs, protein targets, and balanced macros during weight loss."
         />
         <PageHeroBanner
           imageSrc="/images/banner-tools.jpg"
           imageAlt="Kettlebells and training notebook in a calm sunlit studio"
           align="center"
           compact
-          eyebrow={
-            <nav className="inline-flex items-center justify-center text-[12px] font-medium text-cream/85">
-              <Link to="/" className="hover:text-citron transition-colors">Home</Link>
-              <span className="mx-2">/</span>
-              <Link to="/tools" className="hover:text-citron transition-colors">Tools</Link>
-              <span className="mx-2">/</span>
-              <span className="text-citron">Macro Calculator</span>
-            </nav>
-          }
-          title="Your Macro & Calorie Results"
+          eyebrow="YOUR METABOLIC BASELINE"
+          title="Your Calorie and Macro Results."
           subtitle="Estimated daily energy and protein targets built around muscle protection."
+          ctaLabel="Recalculate Targets"
+          ctaOnClick={resetCalculator}
+          microTrust="Starting estimates only, never a medical prescription."
         />
-        <div className="max-w-3xl mx-auto px-4 md:px-8 pt-12">
+        <div className="max-w-3xl mx-auto px-4 md:px-8 pt-8">
+          <nav className="inline-flex items-center text-[12px] font-medium text-forest/75 mb-6" aria-label="Breadcrumb">
+            <Link to="/" className="hover:text-forest transition-colors">Home</Link>
+            <span className="mx-2">/</span>
+            <Link to="/tools" className="hover:text-forest transition-colors">Tools</Link>
+            <span className="mx-2">/</span>
+            <span className="text-forest font-semibold">Calorie &amp; Macro Calculator</span>
+          </nav>
 
           <div className="bg-quiet rounded-3xl p-8 md:p-12 shadow-sm border border-forest/15 mb-12 text-center">
             <h2 className="text-[14px] font-bold uppercase tracking-wider text-forest/75 mb-4">ESTIMATED MAINTENANCE</h2>
@@ -274,7 +276,7 @@ export const TdeeCalculator: React.FC = () => {
           {/* GLP-1 Important Message */}
           <div className="bg-quiet border border-forest/15 p-8 md:p-10 rounded-3xl mb-12">
             <h2 className="font-serif text-[26px] md:text-[30px] text-forest mb-4">
-              Your numbers are a starting point — not a prescription.
+              Your numbers are a starting point, not a prescription.
             </h2>
             <div className="text-[15px] md:text-[16px] text-forest/80 leading-relaxed space-y-4">
               <p>GLP-1 medications can change appetite, food intake and tolerance for different foods.</p>
@@ -426,32 +428,30 @@ export const TdeeCalculator: React.FC = () => {
     <div className="bg-cream text-forest min-h-screen font-sans selection:bg-forest selection:text-cream pb-12" ref={topRef}>
       <SeoHead 
         title="GLP-1 Calorie & Macro Calculator | WRK Personal Training"
-        description="Use our GLP-1 Calorie & Macro Calculator to estimate your daily energy needs and personalise your protein, carbohydrate, and fat targets during weight loss."
+        description="Use our GLP-1 calorie calculator to estimate daily energy needs, protein targets, and balanced macros during weight loss."
       />
 
       <PageHeroBanner
         imageSrc="/images/banner-tools.jpg"
         imageAlt="Kettlebells and training notebook in a calm sunlit studio"
         align="center"
-        compact
-        eyebrow={
-          <nav className="inline-flex items-center justify-center text-[12px] font-medium text-cream/85">
-            <Link to="/" className="hover:text-citron transition-colors">Home</Link>
-            <span className="mx-2">/</span>
-            <Link to="/tools" className="hover:text-citron transition-colors">Tools</Link>
-            <span className="mx-2">/</span>
-            <span className="text-citron">Macro Calculator</span>
-          </nav>
-        }
-        title={
-          <>
-            GLP-1 <span className="wrk-highlight-dark">Calorie</span> &amp; Macro Calculator
-          </>
-        }
-        subtitle="Estimate your energy needs, set a sensible calorie target and build your macros around protein, strength and sustainable fat loss."
+        eyebrow="METABOLIC BASELINE · FREE TOOL"
+        title="GLP-1 Calorie and Macro Calculator."
+        subtitle="Estimate daily energy needs and set protein targets around strength and steady fat loss."
+        ctaLabel="Calculate Your Targets"
+        ctaHref="#tdee-form"
+        microTrust="General educational starting targets, not a medical prescription."
       />
 
-      <div className="max-w-3xl mx-auto px-4 md:px-8 pt-10">
+      <div id="tdee-form" className="max-w-3xl mx-auto px-4 md:px-8 pt-8 scroll-mt-24">
+        <nav className="inline-flex items-center text-[12px] font-medium text-forest/75 mb-6" aria-label="Breadcrumb">
+          <Link to="/" className="hover:text-forest transition-colors">Home</Link>
+          <span className="mx-2">/</span>
+          <Link to="/tools" className="hover:text-forest transition-colors">Tools</Link>
+          <span className="mx-2">/</span>
+          <span className="text-forest font-semibold">Calorie &amp; Macro Calculator</span>
+        </nav>
+
         {step === 1 && (
           <p className="text-center text-[15px] md:text-[17px] leading-relaxed text-forest/80 max-w-2xl mx-auto mb-10">
             Your calorie needs don't suddenly become irrelevant when you start a GLP-1. But appetite, food intake and your ability to maintain adequate nutrition can change significantly.
@@ -679,7 +679,7 @@ export const TdeeCalculator: React.FC = () => {
                     <div className={`w-5 h-5 rounded-full border-2 mr-4 flex items-center justify-center shrink-0 ${currentIntakeChoice === 'yes' ? 'border-forest' : 'border-forest/30'}`}>
                       {currentIntakeChoice === 'yes' && <div className="w-2.5 h-2.5 bg-forest rounded-full" />}
                     </div>
-                    <div className="font-bold uppercase tracking-wider text-[13px] text-forest">Yes — I know my average intake</div>
+                    <div className="font-bold uppercase tracking-wider text-[13px] text-forest">Yes, I know my average intake</div>
                   </div>
                 </button>
                 
@@ -701,7 +701,7 @@ export const TdeeCalculator: React.FC = () => {
                     <div className={`w-5 h-5 rounded-full border-2 mr-4 flex items-center justify-center shrink-0 ${currentIntakeChoice === 'no' ? 'border-forest' : 'border-forest/30'}`}>
                       {currentIntakeChoice === 'no' && <div className="w-2.5 h-2.5 bg-forest rounded-full" />}
                     </div>
-                    <div className="font-bold uppercase tracking-wider text-[13px] text-forest">No — skip this step</div>
+                    <div className="font-bold uppercase tracking-wider text-[13px] text-forest">No, skip this step</div>
                   </div>
                 </button>
               </div>

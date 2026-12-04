@@ -304,7 +304,7 @@ export const Corporate: React.FC = () => {
   return (
     <div className="bg-[#FAF8F5] text-[#18181B] font-sans text-[17px] leading-relaxed selection:bg-[#1E3B2F] selection:text-[#FAF8F5]">
       <SeoHead
-        title="WRK Corporate Health & Performance Program | New Zealand"
+        title="Corporate Wellness NZ | WRK Workplace Health & Performance"
         description="A personal trainer in every employee's pocket. Less sick leave, more energy. 12-week corporate wellness pilot delivered via the WRK Health App for teams of 15 to 300+ staff."
       />
 
@@ -329,18 +329,18 @@ export const Corporate: React.FC = () => {
 
         <div className="relative z-20 max-w-5xl mx-auto">
           <p className="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.14em] text-[#C6E24A] mb-4">
-            FOR NZ &amp; MULTI-SITE TEAMS | OFFICE, FIELD &amp; REMOTE STAFF
+            CORPORATE WELLNESS NZ · WRK HEALTH APP
           </p>
 
           <h1 className="font-serif font-bold text-4xl sm:text-5xl md:text-[3.5rem] text-[#FFFFFF] leading-[1.08] tracking-tight text-balance max-w-4xl mb-6">
-            A personal trainer in every employee's pocket. Less sick leave. More energy.
+            Corporate Wellness That Staff Actually Use.
           </h1>
 
-          <p className="text-[17px] sm:text-lg text-[#FAF8F5]/90 max-w-3xl leading-relaxed mb-8">
-            Your team gets full access to a library of practical training and habit programmes in the WRK Health App, matched to where they are starting, plus a private company community with weekly coach Q&amp;A and quarterly on-demand video workshops. Private for staff. Simple for you.
+          <p className="text-[17px] sm:text-lg text-[#FAF8F5]/90 max-w-2xl leading-relaxed mb-8">
+            A personal trainer in every employee's pocket, helping NZ teams cut sick leave and boost energy.
           </p>
 
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4 mb-6">
+          <div className="mb-4">
             <button
               type="button"
               onClick={() => scrollToSection('discovery-call')}
@@ -349,39 +349,45 @@ export const Corporate: React.FC = () => {
               Book a 15-min Discovery Call
               <ArrowRight className="w-4 h-4 ml-2 shrink-0" />
             </button>
-
-            <button
-              type="button"
-              onClick={() => scrollToSection('how-it-works')}
-              className="bg-[#FFFFFF]/10 text-[#FFFFFF] hover:bg-[#FFFFFF]/15 border border-[#FAF8F5]/30 hover:border-[#FAF8F5]/60 font-semibold text-base px-6 py-4 rounded-lg transition-colors inline-flex items-center justify-center whitespace-nowrap cursor-pointer"
-            >
-              See How The 12-Week Pilot Works
-            </button>
           </div>
 
-          <p className="text-sm font-medium text-[#FAF8F5] mb-6">
-            12-week pilot available | One GST invoice | No gym required | NZ-wide &amp; multi-office ready
+          <p className="text-sm font-medium text-[#FAF8F5]/90">
+            12-week pilot available. One GST invoice. No gym needed.
           </p>
-
-          <div className="bg-[#162C22]/90 border border-[#FAF8F5]/15 rounded-xl px-5 py-4 text-sm text-[#FAF8F5]/85 tabular-nums">
-            <span className="font-medium text-[#FFFFFF]">
-              6.7 sick days per NZ employee in 2024
-            </span>{' '}
-            |{' '}
-            <span className="font-medium text-[#FFFFFF]">
-              7.5 days for manual workers
-            </span>{' '}
-            |{' '}
-            <span className="font-medium text-[#FFFFFF]">
-              $1,319 median direct cost per employee
-            </span>
-          </div>
         </div>
       </section>
 
       {/* 2. PAIN SECTION */}
       <section className="bg-[#1E3B2F] border-t border-[#FAF8F5]/15 text-[#FAF8F5] py-14 md:py-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-5xl mx-auto">
+          <div className="bg-[#162C22]/90 border border-[#FAF8F5]/15 rounded-xl p-5 sm:p-6 mb-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+            <div className="space-y-2 max-w-2xl">
+              <p className="text-[15px] sm:text-base text-[#FAF8F5]/90 leading-relaxed">
+                Your team gets full access to practical training and habit programmes in the WRK Health App, matched to where they are starting, plus a private company community with weekly coach Q&amp;A and quarterly on-demand video workshops. Private for staff. Simple for you.
+              </p>
+              <p className="text-xs sm:text-sm text-[#FAF8F5]/80 tabular-nums">
+                <span className="font-medium text-[#FFFFFF]">
+                  6.7 sick days per NZ employee in 2024
+                </span>{' '}
+                |{' '}
+                <span className="font-medium text-[#FFFFFF]">
+                  7.5 days for manual workers
+                </span>{' '}
+                |{' '}
+                <span className="font-medium text-[#FFFFFF]">
+                  $1,319 median direct cost per employee
+                </span>
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => scrollToSection('how-it-works')}
+              className="bg-[#FFFFFF]/10 text-[#FFFFFF] hover:bg-[#FFFFFF]/15 border border-[#FAF8F5]/30 hover:border-[#FAF8F5]/60 font-semibold text-sm px-5 py-3 rounded-lg transition-colors inline-flex items-center justify-center whitespace-nowrap cursor-pointer shrink-0"
+            >
+              See How The 12-Week Pilot Works
+            </button>
+          </div>
+
           <h2 className="font-serif font-bold text-3xl sm:text-4xl md:text-[2.65rem] text-[#FAF8F5] leading-[1.12] tracking-tight text-balance mb-4">
             Sick days are your biggest hidden cost.
           </h2>
