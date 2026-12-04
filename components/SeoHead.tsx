@@ -10,6 +10,7 @@ interface SeoHeadProps {
   imageUrl?: string;
   publishedTime?: string;
   authorName?: string;
+  canonicalPath?: string;
 }
 
 export const SeoHead: React.FC<SeoHeadProps> = ({ 
@@ -19,10 +20,13 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
   type = 'website',
   imageUrl,
   publishedTime,
-  authorName
+  authorName,
+  canonicalPath
 }) => {
   const location = useLocation();
-  const canonicalUrl = `https://www.wrkpersonaltraining.co.nz${location.pathname}`;
+  const rawPath = canonicalPath ?? location.pathname;
+  const normalizedPath = rawPath === '/' ? '' : rawPath.replace(/\/+$/, '');
+  const canonicalUrl = `https://www.wrkpersonaltraining.co.nz${normalizedPath}`;
 
   useEffect(() => {
     // 1. Update Title

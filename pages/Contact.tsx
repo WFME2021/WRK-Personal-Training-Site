@@ -75,8 +75,8 @@ export const Contact: React.FC = () => {
       ? "Book Personal Training Intro Chat | WRK Personal Training"
       : "Contact WRK Personal Training",
     "url": isBookRoute
-      ? "https://wrkpersonaltraining.co.nz/book"
-      : "https://wrkpersonaltraining.co.nz/contact",
+      ? "https://www.wrkpersonaltraining.co.nz/book"
+      : "https://www.wrkpersonaltraining.co.nz/contact",
     "description": "Have a relaxed 15-minute chat with Hayden Richards at WRK Personal Training in Addington, Christchurch or online across New Zealand.",
     "mainEntity": {
       "@type": "HealthAndFitnessBusiness",
@@ -113,6 +113,7 @@ export const Contact: React.FC = () => {
             : "Contact Hayden Richards at WRK Personal Training in Addington, Christchurch or online across New Zealand. Personal replies within 24 to 48 hours."
         }
         schema={schema}
+        canonicalPath={isBookRoute ? '/book' : '/contact'}
       />
       
       {/* 1. Masthead Header (Strict 4 Elements) */}

@@ -1322,7 +1322,8 @@ Resource: 14-Day Fat Loss Foundations Guide (PDF Lead Magnet)`,
       let title = "WRK Personal Training | Addington Christchurch & Online Coaching";
       let desc = "Calm, joint-friendly personal training in Addington, Christchurch and online across NZ. Build strength, energy, and lasting confidence without crowded gyms or burnout.";
       
-      const pathOnly = url.split('?')[0];
+      const rawPath = url.split('?')[0];
+      const pathOnly = rawPath.length > 1 ? rawPath.replace(/\/+$/, '') : rawPath;
 
       if (pathOnly === '/coaching') {
         title = "1:1 Personal Coaching | Studio & Online | WRK Personal Training";
@@ -1384,6 +1385,9 @@ Resource: 14-Day Fat Loss Foundations Guide (PDF Lead Magnet)`,
         if (slug === 'glp-1-strength-training') {
           title = "GLP-1 Strength Training: Stop Sarcopenia & Fatigue | WRK";
           desc = "Protect your strength and lean muscle alongside weight loss with sensible compound lifting. Practical guidance from WRK Personal Training.";
+        } else if (slug === 'glp1-protein-intake-guide') {
+          title = "How Much Protein Do You Need on GLP-1s? | Daily Gram Guide";
+          desc = "Find out how much protein to eat on GLP-1 medications (Ozempic, Wegovy, Mounjaro) to protect lean muscle mass when your appetite is low.";
         } else if (post) {
           title = post.seoTitle || post.title || (slug.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase()) + " | WRK");
           desc = post.seoDescription || post.excerpt || ("Read our latest insights on " + title + " from WRK Personal Training.");

@@ -50,8 +50,115 @@ const recoveredGuide: BlogPostData = {
 // Helper to demote H1s to H2s in markdown content to prevent SEO multiple-h1 issues
 const parseMarkdownNoH1 = (content: string) => {
   if (!content) return '';
-  const parsed = marked.parse(content) as string;
+  const sanitized = content
+    .replace(/:contentReference\[oaicite:\d+\]\{index=\d+\}/g, '')
+    .replace(/\s+—\s+/g, ' - ')
+    .replace(/—/g, ', ');
+  const parsed = marked.parse(sanitized) as string;
   return parsed.replace(/<h1/g, '<h2').replace(/<\/h1>/g, '</h2>');
+};
+
+const TOOLKIT_CALLOUT_SLUGS = new Set([
+  'glp1-protein-intake-guide',
+  'can-you-lose-weight-drink-alcohol-glp-1',
+]);
+
+const Glp1ToolkitCallout: React.FC = () => (
+  <aside
+    aria-label="GLP-1 Workout Toolkit"
+    className="my-10 rounded-2xl bg-[#1E3B2F] text-[#FAF8F5] p-6 sm:p-8 border border-[#C6E24A]/25 shadow-sm"
+  >
+    <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C6E24A] block mb-2.5">
+      PRACTICAL APP SUPPORT • NZ$29 ONE-OFF
+    </span>
+    <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#FFFFFF] leading-snug mb-3">
+      Struggling to Hit Your Protein &amp; Training Targets on a Low Appetite?
+    </h3>
+    <p className="text-sm sm:text-base text-[#FAF8F5]/90 leading-relaxed mb-5 max-w-2xl">
+      Get the 30-minute resistance routines, low-appetite protein anchors, and dose-day hydration guides inside the WRK app, with no ongoing subscription.
+    </p>
+    <Link
+      to="/toolkit"
+      className="inline-flex items-center gap-2 bg-[#C6E24A] hover:brightness-95 text-[#18181B] font-semibold text-xs sm:text-sm px-5 py-3 rounded-lg transition-all shadow-xs"
+    >
+      <span>Get the NZ$29 GLP-1 Toolkit</span>
+      <ArrowRight size={15} aria-hidden="true" />
+    </Link>
+  </aside>
+);
+
+interface PreparedArticleSegments {
+  part1: string;
+  part2: string | null;
+  part3: string | null;
+}
+
+const prepareArticleSegments = (slug: string, rawContent: string): PreparedArticleSegments => {
+  let content = rawContent || '';
+
+  if (slug === 'glp1-protein-intake-guide') {
+    content = content
+      .replace(/^#\s+GLP-1 Protein Guide:[^\n]*\n+/, '')
+      .replace(/<div style="background:#f4f4f5;[\s\S]*?<\/div>\s*/i, '')
+      .replace(/---\s*>\s*\*\*Need help preserving your muscle\?\*\*[\s\S]*?(?=##\s+References)/i, '')
+      .replace(/```\s*$/, '')
+      .replace(/—/g, ' - ');
+
+    const midMarker = "## Don't Just Chase a Daily Protein Number";
+    const endMarker = '## References';
+    const midIdx = content.indexOf(midMarker);
+
+    if (midIdx !== -1) {
+      const part1 = content.slice(0, midIdx).trim();
+      const rest = content.slice(midIdx);
+      const endIdx = rest.indexOf(endMarker);
+      if (endIdx !== -1) {
+        return {
+          part1,
+          part2: rest.slice(0, endIdx).trim(),
+          part3: rest.slice(endIdx).trim(),
+        };
+      }
+      return { part1, part2: rest.trim(), part3: null };
+    }
+  }
+
+  if (slug === 'can-you-lose-weight-drink-alcohol-glp-1') {
+    const tightenedIntro =
+      "**Does alcohol stall weight loss on Ozempic, Wegovy, or Mounjaro?** Short answer: **no, alcohol does not automatically stop fat loss on a GLP-1**, though it can slow your calorie deficit, displace protein when appetite is low, and disrupt sleep and recovery. Here is how drinking actually affects GLP-1 weight loss, and how to handle social drinks without derailing your progress.\n\n";
+
+    content = content
+      .replace(/^\s*<div style="background:#f4f4f5;[\s\S]*?<\/div>\s*/i, '')
+      .replace(/^#\s+Can You Still Lose Weight and Drink Alcohol on GLP-1s\?\s*\n*/i, '')
+      .replace(
+        /^\*\*Yes\.\s*You can still lose weight while drinking alcohol on a GLP-1\.\*\*[\s\S]*?(?=>\s*\*\*Medical disclaimer:\*\*)/i,
+        tightenedIntro
+      )
+      .replace(/:contentReference\[oaicite:\d+\]\{index=\d+\}/g, '')
+      .replace(/---\s*##\s+Want Help Making GLP-1 Weight Loss Fit Your Real Life\?[\s\S]*?(?=---\s*###\s+Medical Disclaimer)/i, '')
+      .replace(/\s+—\s+/g, ' - ')
+      .replace(/—/g, ', ');
+
+    const midMarker = '## How to Drink Alcohol Without Derailing Your GLP-1 Progress';
+    const endMarker = '### Medical Disclaimer';
+    const midIdx = content.indexOf(midMarker);
+
+    if (midIdx !== -1) {
+      const part1 = content.slice(0, midIdx).trim();
+      const rest = content.slice(midIdx);
+      const endIdx = rest.indexOf(endMarker);
+      if (endIdx !== -1) {
+        return {
+          part1,
+          part2: rest.slice(0, endIdx).trim(),
+          part3: rest.slice(endIdx).trim(),
+        };
+      }
+      return { part1, part2: rest.trim(), part3: null };
+    }
+  }
+
+  return { part1: content, part2: null, part3: null };
 };
 
 export const BlogPost: React.FC = () => {
@@ -79,11 +186,32 @@ export const BlogPost: React.FC = () => {
         .filter(p => p.id !== post.id && (p.category === post.category || !post.category))
         .slice(0, 3);
 
+  const isToolkitCalloutPost = TOOLKIT_CALLOUT_SLUGS.has(post.slug);
+
+  const resolvedTitle =
+    post.slug === 'glp1-protein-intake-guide'
+      ? 'How Much Protein Do You Need on GLP-1s? (Daily Gram Guide)'
+      : post.slug === 'can-you-lose-weight-drink-alcohol-glp-1'
+      ? 'Can You Still Lose Weight and Drink Alcohol on GLP-1s?'
+      : post.title;
+
+  const resolvedSeoTitle =
+    post.slug === 'glp1-protein-intake-guide'
+      ? 'How Much Protein Do You Need on GLP-1s? | Daily Gram Guide'
+      : post.seoTitle || `${resolvedTitle} | WRK Personal Training`;
+
+  const resolvedSeoDescription =
+    post.slug === 'glp1-protein-intake-guide'
+      ? 'Find out how much protein to eat on GLP-1 medications (Ozempic, Wegovy, Mounjaro) to protect lean muscle mass when your appetite is low.'
+      : post.seoDescription || post.excerpt;
+
+  const articleSegments = prepareArticleSegments(post.slug, post.content || '');
+
   // Generate Schema.org JSON-LD
   const schemaData = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    "headline": post.title,
+    "headline": resolvedTitle,
     "image": [post.image?.url || ''],
     "datePublished": post.isoDate,
     "dateModified": post.isoDate,
@@ -98,14 +226,14 @@ export const BlogPost: React.FC = () => {
       "name": "WRK Personal Training",
       "url": "https://www.wrkpersonaltraining.co.nz"
     },
-    "description": post.seoDescription || post.excerpt
+    "description": resolvedSeoDescription
   };
 
   return (
     <>
       <SeoHead 
-        title={post.seoTitle || `${post.title} | WRK Personal Training`}
-        description={post.seoDescription || post.excerpt}
+        title={resolvedSeoTitle}
+        description={resolvedSeoDescription}
         schema={schemaData}
         type="article"
         imageUrl={post.image?.url}
@@ -119,7 +247,7 @@ export const BlogPost: React.FC = () => {
         <PageHeroBanner
           imageSrc={post.image?.url || '/images/banner-articles.jpg'}
           fallbackImageSrc="/images/banner-articles.jpg"
-          imageAlt={post.image?.alt || post.title}
+          imageAlt={post.image?.alt || resolvedTitle}
           align="center"
           compact
           maxWidthClass="max-w-4xl"
@@ -139,7 +267,7 @@ export const BlogPost: React.FC = () => {
               )}
             </div>
           }
-          title={post.title}
+          title={resolvedTitle}
           subtitle={
             post.excerpt ? (
               <span className="italic font-serif text-cream/90">"{post.excerpt}"</span>
@@ -159,8 +287,27 @@ export const BlogPost: React.FC = () => {
         <main className="max-w-3xl mx-auto px-6 pt-10 md:pt-12">
           <div 
             className="prose prose-lg max-w-none text-forest/90 prose-p:font-sans prose-p:text-base sm:prose-p:text-lg prose-p:leading-relaxed sm:prose-p:leading-[1.8] prose-p:mb-6 prose-headings:font-serif prose-headings:text-forest prose-headings:tracking-tight prose-h2:text-2xl sm:prose-h2:text-3xl prose-h2:text-forest prose-h2:border-b prose-h2:border-forest/15 prose-h2:pb-2 prose-h2:mt-10 prose-h2:mb-4 prose-h3:text-xl sm:prose-h3:text-2xl prose-h3:text-forest prose-h3:mt-8 prose-h3:mb-3 prose-blockquote:bg-quiet prose-blockquote:border-l-4 prose-blockquote:border-forest prose-blockquote:rounded-r-xl prose-blockquote:p-6 prose-blockquote:my-8 prose-blockquote:italic prose-blockquote:font-serif prose-blockquote:text-lg prose-blockquote:text-forest prose-blockquote:leading-snug prose-blockquote:not-italic prose-ul:my-6 prose-li:my-2 prose-li:text-forest/90 prose-a:text-forest prose-a:underline prose-a:underline-offset-4 hover:prose-a:text-forest/75 prose-strong:text-forest prose-strong:font-bold"
-            dangerouslySetInnerHTML={{ __html: parseMarkdownNoH1(post.content || '') }}
+            dangerouslySetInnerHTML={{ __html: parseMarkdownNoH1(articleSegments.part1) }}
           />
+
+          {isToolkitCalloutPost && articleSegments.part2 && (
+            <>
+              <Glp1ToolkitCallout />
+              <div 
+                className="prose prose-lg max-w-none text-forest/90 prose-p:font-sans prose-p:text-base sm:prose-p:text-lg prose-p:leading-relaxed sm:prose-p:leading-[1.8] prose-p:mb-6 prose-headings:font-serif prose-headings:text-forest prose-headings:tracking-tight prose-h2:text-2xl sm:prose-h2:text-3xl prose-h2:text-forest prose-h2:border-b prose-h2:border-forest/15 prose-h2:pb-2 prose-h2:mt-10 prose-h2:mb-4 prose-h3:text-xl sm:prose-h3:text-2xl prose-h3:text-forest prose-h3:mt-8 prose-h3:mb-3 prose-blockquote:bg-quiet prose-blockquote:border-l-4 prose-blockquote:border-forest prose-blockquote:rounded-r-xl prose-blockquote:p-6 prose-blockquote:my-8 prose-blockquote:italic prose-blockquote:font-serif prose-blockquote:text-lg prose-blockquote:text-forest prose-blockquote:leading-snug prose-blockquote:not-italic prose-ul:my-6 prose-li:my-2 prose-li:text-forest/90 prose-a:text-forest prose-a:underline prose-a:underline-offset-4 hover:prose-a:text-forest/75 prose-strong:text-forest prose-strong:font-bold"
+                dangerouslySetInnerHTML={{ __html: parseMarkdownNoH1(articleSegments.part2) }}
+              />
+            </>
+          )}
+
+          {isToolkitCalloutPost && <Glp1ToolkitCallout />}
+
+          {isToolkitCalloutPost && articleSegments.part3 && (
+            <div 
+              className="prose prose-lg max-w-none text-forest/90 prose-p:font-sans prose-p:text-base sm:prose-p:text-lg prose-p:leading-relaxed sm:prose-p:leading-[1.8] prose-p:mb-6 prose-headings:font-serif prose-headings:text-forest prose-headings:tracking-tight prose-h2:text-2xl sm:prose-h2:text-3xl prose-h2:text-forest prose-h2:border-b prose-h2:border-forest/15 prose-h2:pb-2 prose-h2:mt-10 prose-h2:mb-4 prose-h3:text-xl sm:prose-h3:text-2xl prose-h3:text-forest prose-h3:mt-8 prose-h3:mb-3 prose-blockquote:bg-quiet prose-blockquote:border-l-4 prose-blockquote:border-forest prose-blockquote:rounded-r-xl prose-blockquote:p-6 prose-blockquote:my-8 prose-blockquote:italic prose-blockquote:font-serif prose-blockquote:text-lg prose-blockquote:text-forest prose-blockquote:leading-snug prose-blockquote:not-italic prose-ul:my-6 prose-li:my-2 prose-li:text-forest/90 prose-a:text-forest prose-a:underline prose-a:underline-offset-4 hover:prose-a:text-forest/75 prose-strong:text-forest prose-strong:font-bold"
+              dangerouslySetInnerHTML={{ __html: parseMarkdownNoH1(articleSegments.part3) }}
+            />
+          )}
 
           {/* FAQ Section if defined */}
           {post.faq && (
@@ -226,22 +373,24 @@ export const BlogPost: React.FC = () => {
           </section>
 
           {/* 5. In-Article Conversion Banner */}
-          <div className="my-12">
-            <div className="bg-forest text-cream rounded-2xl p-8 sm:p-10 shadow-md text-center">
-              <h3 className="font-serif text-2xl sm:text-3xl text-cream mb-3 tracking-tight">
-                {post.ctaText || "Protect Your Muscle While the Weight Drops"}
-              </h3>
-              <p className="text-cream/85 text-sm max-w-md mx-auto mb-6 leading-relaxed">
-                Take our 2-minute assessment to evaluate your current protein intake and training consistency.
-              </p>
-              <Link
-                to={post.ctaLink || "/assessment"}
-                className="bg-citron text-forest hover:brightness-95 border border-forest/20 px-6 py-3 rounded-md text-xs font-semibold uppercase tracking-wider inline-block transition-all shadow-sm"
-              >
-                Take the Free Assessment
-              </Link>
+          {!isToolkitCalloutPost && (
+            <div className="my-12">
+              <div className="bg-forest text-cream rounded-2xl p-8 sm:p-10 shadow-md text-center">
+                <h3 className="font-serif text-2xl sm:text-3xl text-cream mb-3 tracking-tight">
+                  {post.ctaText || "Protect Your Muscle While the Weight Drops"}
+                </h3>
+                <p className="text-cream/85 text-sm max-w-md mx-auto mb-6 leading-relaxed">
+                  Take our 2-minute assessment to evaluate your current protein intake and training consistency.
+                </p>
+                <Link
+                  to={post.ctaLink || "/assessment"}
+                  className="bg-citron text-forest hover:brightness-95 border border-forest/20 px-6 py-3 rounded-md text-xs font-semibold uppercase tracking-wider inline-block transition-all shadow-sm"
+                >
+                  Take the Free Assessment
+                </Link>
+              </div>
             </div>
-          </div>
+          )}
 
         </main>
 
