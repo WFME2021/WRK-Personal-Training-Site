@@ -4,8 +4,10 @@ import { ArrowLeft, Clock, Calendar, ArrowRight, BookOpen, Share2 } from 'lucide
 import { marked } from 'marked';
 import { SeoHead } from '../components/SeoHead';
 import { PageHeroBanner } from '../components/PageHeroBanner';
+import { BlogCtaBox } from '../components/BlogCtaBox';
 import { useContent } from '../context/ContentContext';
 import type { BlogPost as BlogPostData } from '../data/blogs';
+import { BLOG_SEO_OVERRIDES } from '../src/data/blogSeoOverrides';
 
 // Preserve the existing published guide when the live CMS omits its record.
 const recoveredGuide: BlogPostData = {
@@ -47,45 +49,62 @@ const recoveredGuide: BlogPostData = {
   "status": "published"
 };
 
-// Helper to demote H1s to H2s in markdown content to prevent SEO multiple-h1 issues
-const parseMarkdownNoH1 = (content: string) => {
-  if (!content) return '';
-  const sanitized = content
+// Strip citation tokens and em dashes safely across markdown and metadata
+const stripTokensAndEmDashes = (text: string) => {
+  if (!text) return '';
+  return text
     .replace(/:contentReference\[oaicite:\d+\]\{index=\d+\}/g, '')
     .replace(/\s+—\s+/g, ' - ')
     .replace(/—/g, ', ');
+};
+
+// Enforce NZ English and strictly non-clinical coaching copy in article prose
+const enforceNzNonClinicalProse = (text: string) => {
+  if (!text) return '';
+  return stripTokensAndEmDashes(text)
+    .replace(/\bEmphasize\b/g, 'Emphasise')
+    .replace(/\bemphasize\b/g, 'emphasise')
+    .replace(/\bPrioritizing\b/g, 'Prioritising')
+    .replace(/\bprioritizing\b/g, 'prioritising')
+    .replace(/\bremodeling\b/g, 'remodelling')
+    .replace(/\bo?estrogens\b/gi, (m) => (m[0] === 'E' || m[0] === 'O' ? 'Oestrogens' : 'oestrogens'))
+    .replace(/\bestrogen\b/g, 'oestrogen')
+    .replace(/\bEstrogen\b/g, 'Oestrogen')
+    .replace(/\bspecialize\b/g, 'specialise')
+    .replace(/\bspecialized\b/g, 'specialised')
+    .replace(/\bpersonalized\b/g, 'personalised')
+    .replace(/\bminimizing\b/g, 'minimising')
+    .replace(/\bOptimize\b/g, 'Optimise')
+    .replace(/\boptimize\b/g, 'optimise')
+    .replace(/\bOptimizing\b/g, 'Optimising')
+    .replace(/\boptimizing\b/g, 'optimising')
+    .replace(/\baging\b/g, 'ageing')
+    .replace(/\bAging\b/g, 'Ageing')
+    .replace(/\bfiber\b/g, 'fibre')
+    .replace(/\bFiber\b/g, 'Fibre')
+    .replace(/What Does the Clinical Research Say\?/gi, 'What Does the Research Say?')
+    .replace(/Clinical trials and systematic reviews/gi, 'Published studies and systematic reviews')
+    .replace(/Multiple clinical consensus statements/gi, 'Multiple expert consensus statements')
+    .replace(/powerful clinical tools/gi, 'helpful medical tools')
+    .replace(/\*\*Diagnostic Assessment:\*\*/gi, '**Movement Assessment:**')
+    .replace(/Recent clinical research shows/gi, 'Recent research shows')
+    .replace(/intelligent training prescription/gi, 'intelligent training plan')
+    .replace(/adaptive training prescription/gi, 'adaptive training plan')
+    .replace(/\*\*Individualised Prescription:\*\*/gi, '**Individualised Programming:**')
+    .replace(/before prescribing a single loaded exercise/gi, 'before programming a single loaded exercise')
+    .replace(/A specialist coach prescribes the minimum effective/gi, 'An experienced coach sets the minimum effective')
+    .replace(/the prescription is/gi, 'the programming is')
+    .replace(/Your Calorie Number Isn't a Prescription/gi, "Your Calorie Number Isn't Set in Stone")
+    .replace(/isn't a prescription to eat/gi, "isn't a strict rule to eat");
+};
+
+// Helper to demote H1s to H2s in markdown content to prevent SEO multiple-h1 issues
+const parseMarkdownNoH1 = (content: string, applyProsePolish = false) => {
+  if (!content) return '';
+  const sanitized = applyProsePolish ? enforceNzNonClinicalProse(content) : stripTokensAndEmDashes(content);
   const parsed = marked.parse(sanitized) as string;
   return parsed.replace(/<h1/g, '<h2').replace(/<\/h1>/g, '</h2>');
 };
-
-const TOOLKIT_CALLOUT_SLUGS = new Set([
-  'glp1-protein-intake-guide',
-  'can-you-lose-weight-drink-alcohol-glp-1',
-]);
-
-const Glp1ToolkitCallout: React.FC = () => (
-  <aside
-    aria-label="GLP-1 Workout Toolkit"
-    className="my-10 rounded-2xl bg-[#1E3B2F] text-[#FAF8F5] p-6 sm:p-8 border border-[#C6E24A]/25 shadow-sm"
-  >
-    <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C6E24A] block mb-2.5">
-      PRACTICAL APP SUPPORT • NZ$29 ONE-OFF
-    </span>
-    <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#FFFFFF] leading-snug mb-3">
-      Struggling to Hit Your Protein &amp; Training Targets on a Low Appetite?
-    </h3>
-    <p className="text-sm sm:text-base text-[#FAF8F5]/90 leading-relaxed mb-5 max-w-2xl">
-      Get the 30-minute resistance routines, low-appetite protein anchors, and dose-day hydration guides inside the WRK app, with no ongoing subscription.
-    </p>
-    <Link
-      to="/toolkit"
-      className="inline-flex items-center gap-2 bg-[#C6E24A] hover:brightness-95 text-[#18181B] font-semibold text-xs sm:text-sm px-5 py-3 rounded-lg transition-all shadow-xs"
-    >
-      <span>Get the NZ$29 GLP-1 Toolkit</span>
-      <ArrowRight size={15} aria-hidden="true" />
-    </Link>
-  </aside>
-);
 
 interface PreparedArticleSegments {
   part1: string;
@@ -95,58 +114,48 @@ interface PreparedArticleSegments {
 
 const prepareArticleSegments = (slug: string, rawContent: string): PreparedArticleSegments => {
   let content = rawContent || '';
+  const override = BLOG_SEO_OVERRIDES[slug];
 
-  if (slug === 'glp1-protein-intake-guide') {
-    content = content
-      .replace(/^#\s+GLP-1 Protein Guide:[^\n]*\n+/, '')
-      .replace(/<div style="background:#f4f4f5;[\s\S]*?<\/div>\s*/i, '')
-      .replace(/---\s*>\s*\*\*Need help preserving your muscle\?\*\*[\s\S]*?(?=##\s+References)/i, '')
-      .replace(/```\s*$/, '')
-      .replace(/—/g, ' - ');
-
-    const midMarker = "## Don't Just Chase a Daily Protein Number";
-    const endMarker = '## References';
-    const midIdx = content.indexOf(midMarker);
-
-    if (midIdx !== -1) {
-      const part1 = content.slice(0, midIdx).trim();
-      const rest = content.slice(midIdx);
-      const endIdx = rest.indexOf(endMarker);
-      if (endIdx !== -1) {
-        return {
-          part1,
-          part2: rest.slice(0, endIdx).trim(),
-          part3: rest.slice(endIdx).trim(),
-        };
-      }
-      return { part1, part2: rest.trim(), part3: null };
-    }
+  if (!override) {
+    return { part1: content, part2: null, part3: null };
   }
+
+  // Strip legacy inline HTML callouts and trailing stray code fences across the 11 upgraded posts
+  content = content
+    .replace(/<div\s+(?:style="background:#f4f4f5;|class="article-(?:lead|consult)-callout")[\s\S]*?<\/div>\s*/gi, '')
+    .replace(/^\s*#\s+[^\n]+\n+/, '')
+    .replace(/```\s*$/, '');
 
   if (slug === 'can-you-lose-weight-drink-alcohol-glp-1') {
     const tightenedIntro =
-      "**Does alcohol stall weight loss on Ozempic, Wegovy, or Mounjaro?** Short answer: **no, alcohol does not automatically stop fat loss on a GLP-1**, though it can slow your calorie deficit, displace protein when appetite is low, and disrupt sleep and recovery. Here is how drinking actually affects GLP-1 weight loss, and how to handle social drinks without derailing your progress.\n\n";
-
+      '**Does alcohol stall weight loss on Ozempic, Wegovy, or Mounjaro?** Short answer: **no, alcohol does not automatically stop fat loss on a GLP-1**, though it can slow your calorie deficit, displace protein when appetite is low, and disrupt sleep and recovery. Here is how drinking actually affects GLP-1 weight loss, and how to handle social drinks without derailing your progress.\n\n';
     content = content
-      .replace(/^\s*<div style="background:#f4f4f5;[\s\S]*?<\/div>\s*/i, '')
-      .replace(/^#\s+Can You Still Lose Weight and Drink Alcohol on GLP-1s\?\s*\n*/i, '')
       .replace(
         /^\*\*Yes\.\s*You can still lose weight while drinking alcohol on a GLP-1\.\*\*[\s\S]*?(?=>\s*\*\*Medical disclaimer:\*\*)/i,
         tightenedIntro
       )
-      .replace(/:contentReference\[oaicite:\d+\]\{index=\d+\}/g, '')
-      .replace(/---\s*##\s+Want Help Making GLP-1 Weight Loss Fit Your Real Life\?[\s\S]*?(?=---\s*###\s+Medical Disclaimer)/i, '')
-      .replace(/\s+—\s+/g, ' - ')
-      .replace(/—/g, ', ');
+      .replace(/---\s*##\s+Want Help Making GLP-1 Weight Loss Fit Your Real Life\?[\s\S]*?(?=---\s*###\s+Medical Disclaimer)/i, '');
+  } else if (slug === 'glp1-protein-intake-guide') {
+    content = content.replace(
+      /---\s*>\s*\*\*Need help preserving your muscle\?\*\*[\s\S]*?(?=##\s+References)/i,
+      ''
+    );
+  } else if (slug === 'tdee-vs-bmr') {
+    content = content.replace(
+      /---\s*##\s+Try the WRK GLP-1 Calorie & Macro Calculator[\s\S]*?(?=---\s*>\s*\*\*Medical Disclaimer:\*\*)/i,
+      ''
+    );
+  } else if (slug === 'is-a-personal-trainer-worth-it') {
+    content = content.replace(/---\s*###\s+Recommended Next Step[\s\S]*$/i, '');
+  }
 
-    const midMarker = '## How to Drink Alcohol Without Derailing Your GLP-1 Progress';
-    const endMarker = '### Medical Disclaimer';
-    const midIdx = content.indexOf(midMarker);
+  const midIdx = content.indexOf(override.midMarker);
+  if (midIdx !== -1) {
+    const part1 = content.slice(0, midIdx).trim();
+    const rest = content.slice(midIdx);
 
-    if (midIdx !== -1) {
-      const part1 = content.slice(0, midIdx).trim();
-      const rest = content.slice(midIdx);
-      const endIdx = rest.indexOf(endMarker);
+    if (override.endMarker) {
+      const endIdx = rest.indexOf(override.endMarker);
       if (endIdx !== -1) {
         return {
           part1,
@@ -154,11 +163,23 @@ const prepareArticleSegments = (slug: string, rawContent: string): PreparedArtic
           part3: rest.slice(endIdx).trim(),
         };
       }
-      return { part1, part2: rest.trim(), part3: null };
+    }
+
+    return { part1, part2: rest.trim(), part3: null };
+  }
+
+  if (override.endMarker) {
+    const endIdx = content.indexOf(override.endMarker);
+    if (endIdx !== -1) {
+      return {
+        part1: content.slice(0, endIdx).trim(),
+        part2: null,
+        part3: content.slice(endIdx).trim(),
+      };
     }
   }
 
-  return { part1: content, part2: null, part3: null };
+  return { part1: content.trim(), part2: null, part3: null };
 };
 
 export const BlogPost: React.FC = () => {
@@ -186,24 +207,15 @@ export const BlogPost: React.FC = () => {
         .filter(p => p.id !== post.id && (p.category === post.category || !post.category))
         .slice(0, 3);
 
-  const isToolkitCalloutPost = TOOLKIT_CALLOUT_SLUGS.has(post.slug);
-
-  const resolvedTitle =
-    post.slug === 'glp1-protein-intake-guide'
-      ? 'How Much Protein Do You Need on GLP-1s? (Daily Gram Guide)'
-      : post.slug === 'can-you-lose-weight-drink-alcohol-glp-1'
-      ? 'Can You Still Lose Weight and Drink Alcohol on GLP-1s?'
-      : post.title;
-
-  const resolvedSeoTitle =
-    post.slug === 'glp1-protein-intake-guide'
-      ? 'How Much Protein Do You Need on GLP-1s? | Daily Gram Guide'
-      : post.seoTitle || `${resolvedTitle} | WRK Personal Training`;
-
-  const resolvedSeoDescription =
-    post.slug === 'glp1-protein-intake-guide'
-      ? 'Find out how much protein to eat on GLP-1 medications (Ozempic, Wegovy, Mounjaro) to protect lean muscle mass when your appetite is low.'
-      : post.seoDescription || post.excerpt;
+  const seoOverride = BLOG_SEO_OVERRIDES[post.slug];
+  const resolvedTitle = seoOverride ? seoOverride.h1 : stripTokensAndEmDashes(post.title);
+  const resolvedSeoTitle = seoOverride
+    ? seoOverride.seoTitle
+    : stripTokensAndEmDashes(post.seoTitle || `${resolvedTitle} | WRK Personal Training`);
+  const resolvedSeoDescription = seoOverride
+    ? seoOverride.seoDescription
+    : stripTokensAndEmDashes(post.seoDescription || post.excerpt);
+  const resolvedExcerpt = stripTokensAndEmDashes(post.excerpt || '');
 
   const articleSegments = prepareArticleSegments(post.slug, post.content || '');
 
@@ -269,8 +281,8 @@ export const BlogPost: React.FC = () => {
           }
           title={resolvedTitle}
           subtitle={
-            post.excerpt ? (
-              <span className="italic font-serif text-cream/90">"{post.excerpt}"</span>
+            resolvedExcerpt ? (
+              <span className="italic font-serif text-cream/90">"{resolvedExcerpt}"</span>
             ) : undefined
           }
         >
@@ -287,25 +299,25 @@ export const BlogPost: React.FC = () => {
         <main className="max-w-3xl mx-auto px-6 pt-10 md:pt-12">
           <div 
             className="prose prose-lg max-w-none text-forest/90 prose-p:font-sans prose-p:text-base sm:prose-p:text-lg prose-p:leading-relaxed sm:prose-p:leading-[1.8] prose-p:mb-6 prose-headings:font-serif prose-headings:text-forest prose-headings:tracking-tight prose-h2:text-2xl sm:prose-h2:text-3xl prose-h2:text-forest prose-h2:border-b prose-h2:border-forest/15 prose-h2:pb-2 prose-h2:mt-10 prose-h2:mb-4 prose-h3:text-xl sm:prose-h3:text-2xl prose-h3:text-forest prose-h3:mt-8 prose-h3:mb-3 prose-blockquote:bg-quiet prose-blockquote:border-l-4 prose-blockquote:border-forest prose-blockquote:rounded-r-xl prose-blockquote:p-6 prose-blockquote:my-8 prose-blockquote:italic prose-blockquote:font-serif prose-blockquote:text-lg prose-blockquote:text-forest prose-blockquote:leading-snug prose-blockquote:not-italic prose-ul:my-6 prose-li:my-2 prose-li:text-forest/90 prose-a:text-forest prose-a:underline prose-a:underline-offset-4 hover:prose-a:text-forest/75 prose-strong:text-forest prose-strong:font-bold"
-            dangerouslySetInnerHTML={{ __html: parseMarkdownNoH1(articleSegments.part1) }}
+            dangerouslySetInnerHTML={{ __html: parseMarkdownNoH1(articleSegments.part1, Boolean(seoOverride)) }}
           />
 
-          {isToolkitCalloutPost && articleSegments.part2 && (
+          {seoOverride && articleSegments.part2 && (
             <>
-              <Glp1ToolkitCallout />
+              <BlogCtaBox {...seoOverride.cta} />
               <div 
                 className="prose prose-lg max-w-none text-forest/90 prose-p:font-sans prose-p:text-base sm:prose-p:text-lg prose-p:leading-relaxed sm:prose-p:leading-[1.8] prose-p:mb-6 prose-headings:font-serif prose-headings:text-forest prose-headings:tracking-tight prose-h2:text-2xl sm:prose-h2:text-3xl prose-h2:text-forest prose-h2:border-b prose-h2:border-forest/15 prose-h2:pb-2 prose-h2:mt-10 prose-h2:mb-4 prose-h3:text-xl sm:prose-h3:text-2xl prose-h3:text-forest prose-h3:mt-8 prose-h3:mb-3 prose-blockquote:bg-quiet prose-blockquote:border-l-4 prose-blockquote:border-forest prose-blockquote:rounded-r-xl prose-blockquote:p-6 prose-blockquote:my-8 prose-blockquote:italic prose-blockquote:font-serif prose-blockquote:text-lg prose-blockquote:text-forest prose-blockquote:leading-snug prose-blockquote:not-italic prose-ul:my-6 prose-li:my-2 prose-li:text-forest/90 prose-a:text-forest prose-a:underline prose-a:underline-offset-4 hover:prose-a:text-forest/75 prose-strong:text-forest prose-strong:font-bold"
-                dangerouslySetInnerHTML={{ __html: parseMarkdownNoH1(articleSegments.part2) }}
+                dangerouslySetInnerHTML={{ __html: parseMarkdownNoH1(articleSegments.part2, true) }}
               />
             </>
           )}
 
-          {isToolkitCalloutPost && <Glp1ToolkitCallout />}
+          {seoOverride && <BlogCtaBox {...seoOverride.cta} />}
 
-          {isToolkitCalloutPost && articleSegments.part3 && (
+          {seoOverride && articleSegments.part3 && (
             <div 
               className="prose prose-lg max-w-none text-forest/90 prose-p:font-sans prose-p:text-base sm:prose-p:text-lg prose-p:leading-relaxed sm:prose-p:leading-[1.8] prose-p:mb-6 prose-headings:font-serif prose-headings:text-forest prose-headings:tracking-tight prose-h2:text-2xl sm:prose-h2:text-3xl prose-h2:text-forest prose-h2:border-b prose-h2:border-forest/15 prose-h2:pb-2 prose-h2:mt-10 prose-h2:mb-4 prose-h3:text-xl sm:prose-h3:text-2xl prose-h3:text-forest prose-h3:mt-8 prose-h3:mb-3 prose-blockquote:bg-quiet prose-blockquote:border-l-4 prose-blockquote:border-forest prose-blockquote:rounded-r-xl prose-blockquote:p-6 prose-blockquote:my-8 prose-blockquote:italic prose-blockquote:font-serif prose-blockquote:text-lg prose-blockquote:text-forest prose-blockquote:leading-snug prose-blockquote:not-italic prose-ul:my-6 prose-li:my-2 prose-li:text-forest/90 prose-a:text-forest prose-a:underline prose-a:underline-offset-4 hover:prose-a:text-forest/75 prose-strong:text-forest prose-strong:font-bold"
-              dangerouslySetInnerHTML={{ __html: parseMarkdownNoH1(articleSegments.part3) }}
+              dangerouslySetInnerHTML={{ __html: parseMarkdownNoH1(articleSegments.part3, false) }}
             />
           )}
 
@@ -320,7 +332,7 @@ export const BlogPost: React.FC = () => {
               </h2>
               <div 
                 className="prose prose-base max-w-none text-forest/85 prose-headings:font-serif prose-headings:text-forest prose-a:text-forest"
-                dangerouslySetInnerHTML={{ __html: parseMarkdownNoH1(post.faq) }}
+                dangerouslySetInnerHTML={{ __html: parseMarkdownNoH1(post.faq, Boolean(seoOverride)) }}
               />
             </div>
           )}
@@ -333,7 +345,7 @@ export const BlogPost: React.FC = () => {
               </h3>
               <div 
                 className="prose prose-sm max-w-none text-forest/75 prose-a:text-forest prose-a:underline"
-                dangerouslySetInnerHTML={{ __html: parseMarkdownNoH1(post.references) }}
+                dangerouslySetInnerHTML={{ __html: parseMarkdownNoH1(post.references, false) }}
               />
             </div>
           )}
@@ -357,10 +369,10 @@ export const BlogPost: React.FC = () => {
                   {post.author?.name || 'Hayden Richards'}
                 </h3>
                 <span className="text-xs text-forest/65 mb-3 block font-medium">
-                  {post.author?.role || 'Founder & Head Coach · Strength & Sarcopenia Specialist'}
+                  {post.author?.role || 'Founder & Head Coach · Strength & Muscle Specialist'}
                 </span>
                 <p className="text-forest/80 text-sm leading-relaxed mb-4">
-                  {post.author?.bio || 'Hayden has spent 20 years helping adults build sustainable physical strength and resilience. At WRK, he provides evidence-informed coaching specifically tailored to the physiological realities of GLP-1 weight loss.'}
+                  {post.author?.bio || 'Hayden has spent 20 years helping adults build sustainable physical strength and resilience. At WRK, he provides practical strength and habit coaching built around everyday life.'}
                 </p>
                 <Link
                   to="/programs"
@@ -373,7 +385,7 @@ export const BlogPost: React.FC = () => {
           </section>
 
           {/* 5. In-Article Conversion Banner */}
-          {!isToolkitCalloutPost && (
+          {!seoOverride && (
             <div className="my-12">
               <div className="bg-forest text-cream rounded-2xl p-8 sm:p-10 shadow-md text-center">
                 <h3 className="font-serif text-2xl sm:text-3xl text-cream mb-3 tracking-tight">

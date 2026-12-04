@@ -86,3 +86,24 @@ Do not duplicate pages under two URLs or index deprecated aliases in `sitemap.xm
 8. `/plans/strength-and-running` - `Strength and Running Training Plan`
 9. `/plans/5k-to-half-marathon` - `5K to Half Marathon Training Plan`
 10. `/plans/strong-for-life-60-plus` - `Strong for Life 60+ Training Plan`
+
+---
+
+## 5. Top 11 GSC Blog Post Targets & Inline `BlogCtaBox` Mappings
+
+Managed centrally in `/src/data/blogSeoOverrides.ts` and rendered via `/components/BlogCtaBox.tsx` (mid-article after the first major educational section and at the bottom of the post) in `#1E3B2F` Deep Forest Green, `#FAF8F5` Warm Cream, and `#C6E24A` Citron/Lime:
+
+| Route (`/blog/:slug`) | Target Keyword | Meta Title | H1 Heading | Inline `BlogCtaBox` Target |
+| :--- | :--- | :--- | :--- | :--- |
+| `/blog/can-you-lose-weight-drink-alcohol-glp-1` | Can You Drink Alcohol on GLP-1 Medications | `Can You Drink Alcohol on GLP-1 Medications? \| Weight Loss & Habits` | `Can You Drink Alcohol on GLP-1 Medications and Still Lose Weight?` | `Get the NZ$29 GLP-1 Toolkit` -> `/toolkit` |
+| `/blog/glp1-protein-intake-guide` | How Much Protein Do You Need on GLP-1s | `How Much Protein Do You Need on GLP-1s? \| Daily Gram Guide` | `How Much Protein Do You Need on GLP-1s? (Daily Gram Guide)` | `Open the GLP-1 Protein Calculator` -> `/tools/protein-calculator` |
+| `/blog/glp-1-strength-training` | GLP-1 Strength Training | `GLP-1 Strength Training \| Protect Lean Muscle While Losing Weight` | `GLP-1 Strength Training: How to Protect Muscle While Losing Weight` | `Start the Free Assessment` -> `/assessment` |
+| `/blog/kj-to-calories` | Kilojoules to Calories Converter | `Kilojoules to Calories Converter & NZ Food Label Guide \| WRK` | `Kilojoules to Calories Converter & NZ Nutrition Label Guide` | `Use the TDEE Calorie Calculator` -> `/tools/tdee-calculator` |
+| `/blog/calorie-calculator` | How Many Calories to Lose Weight Without Losing Muscle | `How Many Calories to Lose Weight Without Losing Muscle? \| WRK` | `How Many Calories Should You Eat to Lose Weight Without Losing Muscle?` | `Calculate Your Calories Now` -> `/tools/tdee-calculator` |
+| `/blog/tdee-vs-bmr` | TDEE vs BMR Explained | `TDEE vs BMR Explained \| How Many Calories You Actually Burn` | `TDEE vs BMR Explained: How Many Calories You Actually Burn` | `Open the TDEE Calculator` -> `/tools/tdee-calculator` |
+| `/blog/menopause-nutrition` | Menopause Nutrition NZ | `Menopause Nutrition NZ \| Protein, Strength & Eating After 40` | `Menopause Nutrition NZ: Protein, Strength & Everyday Eating After 40` | `Explore Over-40 Coaching` -> `/coaching` |
+| `/blog/strength-training-during-menopause` | Strength Training During Menopause | `Strength Training During Menopause \| Muscle, Bones & Energy NZ` | `Strength Training During Menopause: Protecting Muscle, Bones & Energy` | `Book a Free 15-Min Intro Chat` -> `/book` |
+| `/blog/how-often-should-you-train-for-fat-loss` | How Often Should You Train for Fat Loss | `How Often Should You Train for Fat Loss? \| Realistic Weekly Plan` | `How Often Should You Train for Fat Loss? (Realistic Weekly Plan)` | `Browse All 10 Programmes` -> `/plans` |
+| `/blog/personal-trainer-christchurch-what-to-look-for` | Personal Trainer in Christchurch | `How to Choose a Personal Trainer in Christchurch \| 2026 Buyer Guide` | `How to Choose a Personal Trainer in Christchurch (What Actually Matters)` | `Explore 1-on-1 Training in Christchurch` -> `/personal-training` |
+| `/blog/is-a-personal-trainer-worth-it` | Is a Personal Trainer Worth It | `Is a Personal Trainer Worth It? \| Honest Cost vs Results Breakdown` | `Is a Personal Trainer Worth It? Honest Cost vs Results Breakdown` | `Book a Free 15-Min Chat` -> `/book` |
+
