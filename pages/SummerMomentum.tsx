@@ -16,6 +16,7 @@ import {
   STRIPE_SUMMER_MOMENTUM_URL,
   isCheckoutUrlConfigured,
 } from '../constants';
+import { SUMMER_MOMENTUM_FAQS, buildSummerMomentumSchema } from '../src/data/seoSchemas';
 
 interface FaqItem {
   question: string;
@@ -72,33 +73,7 @@ const LOOK_ELSEWHERE_ITEMS = [
   'You are looking for medical dosing advice or an individual dietetic prescription.',
 ];
 
-const FAQS: FaqItem[] = [
-  {
-    question: 'What are the workouts like? Do I need to lift heavy?',
-    answer:
-      "Not at all. The goal here is keeping your joints happy, hanging onto the muscle and energy you've built, and staying in a consistent rhythm, with 3 to 4 manageable sessions a week across gym and at-home options.",
-  },
-  {
-    question: 'How does the Festive Food & BBQ Coping Guide work?',
-    answer:
-      'Instead of handing you a strict meal plan nobody wants to follow in December, you get practical ways to handle real Kiwi summer events: how to pace smaller meals when appetite is low, comfortably get enough protein at a BBQ or Christmas lunch, and ditch the "all-or-nothing" mindset. (General everyday guidance only, never medical or dietetic advice.)',
-  },
-  {
-    question: "What if I'm away over Christmas and New Year?",
-    answer:
-      'We have simple fill-in travel sessions tucked right inside the app that need minimal or zero gear, so you can keep ticking over wherever summer takes you.',
-  },
-  {
-    question: 'Is this 1:1 personal coaching or medical advice?',
-    answer:
-      "No. Summer Momentum is a guided 6-week group intake with weekly group focus notes from me inside the app. Any medical questions or medication changes always stay with your prescribing doctor.",
-  },
-  {
-    question: 'What happens after 8 January?',
-    answer:
-      "Once the 6 weeks wrap up, you'll be rolling smoothly into January without the usual New Year panic, and you can choose to continue with a self-guided plan or chat with me about 1:1 coaching if you'd like more hands-on support.",
-  },
-];
+const FAQS = SUMMER_MOMENTUM_FAQS;
 
 export const SummerMomentum: React.FC = () => {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
@@ -144,6 +119,7 @@ export const SummerMomentum: React.FC = () => {
       <SeoHead
         title="GLP-1 Summer Training Plan | 6-Week Intake | WRK"
         description="A calm 6-week GLP-1 summer training plan (30 Nov to 8 Jan) with realistic workouts, travel sessions, and festive coping guides for $149 NZD."
+        schema={buildSummerMomentumSchema()}
       />
 
       {/* Section A: Full-Bleed Kiwi Summer Editorial Hero (Strict 4 Elements) */}

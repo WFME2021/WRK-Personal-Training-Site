@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { SeoHead } from '../components/SeoHead';
 import { PageHeroBanner } from '../components/PageHeroBanner';
 import { Smartphone, Check, ChevronDown, CheckCircle2, XCircle, ShieldCheck, Quote, ChevronLeft, ChevronRight } from 'lucide-react';
+import { TOOLKIT_FAQS, buildToolkitSchema } from '../src/data/seoSchemas';
 
 export const Toolkit: React.FC = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -61,24 +62,8 @@ export const Toolkit: React.FC = () => {
     setActiveSlide((prev) => (prev - 1 + appScreenshots.length) % appScreenshots.length);
   };
 
-  const faqs = [
-    {
-      q: "How do I access the toolkit after buying?",
-      a: "After completing your purchase, you will receive an immediate welcome email with instructions to download the WRK Training App on iOS or Android and set up your login. Your workouts and nutrition resources will be pre-loaded into your account."
-    },
-    {
-      q: "Is there an ongoing monthly subscription for the app?",
-      a: "No. The $29 NZD payment is a one-time charge. You get ongoing access to the toolkit, workout logs, video demonstrations, and habit tools without recurring monthly fees."
-    },
-    {
-      q: "What if I don't have gym equipment?",
-      a: "The app contains dedicated tracks for both commercial gyms and home setups using basic dumbbells and resistance bands. You can toggle between them depending on where you train."
-    },
-    {
-      q: "Can I upgrade to 1-on-1 coaching later?",
-      a: "Yes. Every Toolkit member receives a 100% credit: apply your full $29 purchase toward your first month of WRK 1-on-1 coaching at any time right from the app or by contacting Hayden."
-    }
-  ];
+  const faqs = TOOLKIT_FAQS;
+  const schema = buildToolkitSchema();
 
   const comparisonItems = [
     {
@@ -132,6 +117,7 @@ export const Toolkit: React.FC = () => {
       <SeoHead 
         title="GLP-1 Workout Toolkit ($29 NZD) | WRK Training App"
         description="Download the $29 NZD GLP-1 Workout Toolkit inside the WRK app. Home and gym strength sessions, HD demos, and simple low-appetite protein guides."
+        schema={schema}
       />
       <div className="bg-cream text-forest min-h-screen font-sans selection:bg-forest selection:text-cream">
         
@@ -507,7 +493,7 @@ export const Toolkit: React.FC = () => {
                     aria-expanded={isOpen}
                   >
                     <span className="font-serif text-lg text-forest group-hover:text-forest/80 transition-colors pr-6">
-                      {faq.q}
+                      {faq.question}
                     </span>
                     <ChevronDown
                       className={`shrink-0 text-forest transition-transform duration-300 ${isOpen ? 'rotate-180' : 'rotate-0'}`}
@@ -518,7 +504,7 @@ export const Toolkit: React.FC = () => {
                     className={`overflow-hidden transition-all duration-300 ease-in-out ${isOpen ? 'max-h-96 opacity-100 pb-5' : 'max-h-0 opacity-0'}`}
                   >
                     <p className="text-forest/80 text-sm md:text-base leading-relaxed">
-                      {faq.a}
+                      {faq.answer}
                     </p>
                   </div>
                 </div>

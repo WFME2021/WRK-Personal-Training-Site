@@ -3,31 +3,14 @@ import { Link } from 'react-router-dom';
 import { Shield, Activity, Droplets, CheckCircle2, Award, Clock, MapPin, ArrowRight } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
 import { PageHeroBanner } from '../components/PageHeroBanner';
+import { buildAboutSchema } from '../src/data/seoSchemas';
 
 export const About: React.FC = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Hayden Richards",
-    "jobTitle": "Founder & Head Coach",
-    "worksFor": {
-      "@type": "HealthAndFitnessBusiness",
-      "name": "WRK Personal Training",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "12 Show Place",
-        "addressLocality": "Addington",
-        "addressRegion": "Canterbury",
-        "postalCode": "8024",
-        "addressCountry": "NZ"
-      }
-    },
-    "description": "Hayden Richards is a Christchurch personal trainer with over 20 years on the gym floor, coaching adults in Addington and online across New Zealand."
-  };
+  const schema = buildAboutSchema();
 
   return (
     <>

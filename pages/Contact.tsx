@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { SeoHead } from '../components/SeoHead';
 import { PageHeroBanner } from '../components/PageHeroBanner';
+import { buildContactSchema, CONTACT_FAQS } from '../src/data/seoSchemas';
 import { CheckCircle2, ChevronDown, ChevronUp, Lock, MapPin, ArrowRight } from 'lucide-react';
 import { useLocation, useSearchParams } from 'react-router-dom';
 import { trackEvent } from '../utils/analytics';
@@ -68,32 +69,7 @@ export const Contact: React.FC = () => {
     }
   };
 
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "ContactPage",
-    "name": isBookRoute
-      ? "Book Personal Training Intro Chat | WRK Personal Training"
-      : "Contact WRK Personal Training",
-    "url": isBookRoute
-      ? "https://www.wrkpersonaltraining.co.nz/book"
-      : "https://www.wrkpersonaltraining.co.nz/contact",
-    "description": "Have a relaxed 15-minute chat with Hayden Richards at WRK Personal Training in Addington, Christchurch or online across New Zealand.",
-    "mainEntity": {
-      "@type": "HealthAndFitnessBusiness",
-      "name": "WRK Personal Training",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "1/12 Show Place, Addington",
-        "addressLocality": "Christchurch",
-        "addressRegion": "Canterbury",
-        "postalCode": "8024",
-        "addressCountry": "NZ"
-      },
-      "telephone": "+64-21-393-160",
-      "url": "https://www.wrkpersonaltraining.co.nz",
-      "priceRange": "$$"
-    }
-  };
+  const schema = buildContactSchema(isBookRoute);
 
   const toggleFaq = (idx: number) => {
     setOpenFaq(prev => prev === idx ? null : idx);
@@ -366,41 +342,23 @@ export const Contact: React.FC = () => {
         </h2>
 
         <div className="space-y-4">
-          
-          {/* FAQ Item 1 */}
-          <div className="bg-quiet rounded-2xl border border-forest/15 overflow-hidden shadow-xs">
-            <button
-              type="button"
-              onClick={() => toggleFaq(0)}
-              className="w-full text-left p-5 sm:p-6 flex items-center justify-between font-serif text-lg text-forest hover:text-forest/80 transition-colors"
-            >
-              <span className="font-medium pr-4">What happens during the 15-minute chat?</span>
-              {openFaq === 0 ? <ChevronUp size={18} className="text-forest shrink-0" /> : <ChevronDown size={18} className="text-forest/50 shrink-0" />}
-            </button>
-            {openFaq === 0 && (
-              <div className="px-5 sm:px-6 pb-6 pt-3 text-sm text-forest/80 leading-relaxed border-t border-forest/10">
-                Honestly, it's just like having a quick coffee. You tell me what you're working around and what you'd like to feel capable of doing, I answer any questions about how studio coaching, online coaching, or app plans work, and you decide in your own time whether it feels right.
-              </div>
-            )}
-          </div>
-
-          {/* FAQ Item 2 */}
-          <div className="bg-quiet rounded-2xl border border-forest/15 overflow-hidden shadow-xs">
-            <button
-              type="button"
-              onClick={() => toggleFaq(1)}
-              className="w-full text-left p-5 sm:p-6 flex items-center justify-between font-serif text-lg text-forest hover:text-forest/80 transition-colors"
-            >
-              <span className="font-medium pr-4">Do I need to be in good shape before getting in touch?</span>
-              {openFaq === 1 ? <ChevronUp size={18} className="text-forest shrink-0" /> : <ChevronDown size={18} className="text-forest/50 shrink-0" />}
-            </button>
-            {openFaq === 1 && (
-              <div className="px-5 sm:px-6 pb-6 pt-3 text-sm text-forest/80 leading-relaxed border-t border-forest/10">
-                Not at all. Most people who reach out haven't trained consistently in years or are feeling stiff and worn down. Everything we do is scaled calmly to where your body is today.
-              </div>
-            )}
-          </div>
-
+          {CONTACT_FAQS.map((faq, idx) => (
+            <div key={idx} className="bg-quiet rounded-2xl border border-forest/15 overflow-hidden shadow-xs">
+              <button
+                type="button"
+                onClick={() => toggleFaq(idx)}
+                className="w-full text-left p-5 sm:p-6 flex items-center justify-between font-serif text-lg text-forest hover:text-forest/80 transition-colors"
+              >
+                <span className="font-medium pr-4">{faq.question}</span>
+                {openFaq === idx ? <ChevronUp size={18} className="text-forest shrink-0" /> : <ChevronDown size={18} className="text-forest/50 shrink-0" />}
+              </button>
+              {openFaq === idx && (
+                <div className="px-5 sm:px-6 pb-6 pt-3 text-sm text-forest/80 leading-relaxed border-t border-forest/10">
+                  {faq.answer}
+                </div>
+              )}
+            </div>
+          ))}
         </div>
       </section>
 

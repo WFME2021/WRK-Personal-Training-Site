@@ -15,6 +15,7 @@ import { subscribeToNewsletter } from './services/newsletter.ts';
 import { ENABLE_SUMMER_MOMENTUM, ENABLE_SELF_GUIDED_PLANS } from './constants.ts';
 import { getPlanBySlug } from './src/data/selfGuidedPlans.ts';
 import { BLOG_SEO_OVERRIDES } from './src/data/blogSeoOverrides.ts';
+import { getRoutePageSchema } from './src/data/seoSchemas.ts';
 
 async function startServer() {
   const app = express();
@@ -1279,6 +1280,18 @@ Resource: 14-Day Fat Loss Foundations Guide (PDF Lead Magnet)`,
     res.send('User-agent: *\nAllow: /\nSitemap: https://www.wrkpersonaltraining.co.nz/sitemap.xml');
   });
 
+  app.get('/llms.txt', (req, res) => {
+    const prodPath = path.resolve('dist/llms.txt');
+    const publicPath = path.resolve('public/llms.txt');
+    const targetPath = process.env.NODE_ENV === 'production' && fs.existsSync(prodPath) ? prodPath : publicPath;
+    if (fs.existsSync(targetPath)) {
+      res.setHeader('Content-Type', 'text/markdown; charset=utf-8');
+      res.status(200).send(fs.readFileSync(targetPath, 'utf-8'));
+      return;
+    }
+    res.status(404).type('text/plain').send('llms.txt not found');
+  });
+
   // Vite middleware for development
   
   let cachedBlogs = null;
@@ -1322,6 +1335,9 @@ Resource: 14-Day Fat Loss Foundations Guide (PDF Lead Magnet)`,
       const initialBlogs = await getCachedBlogs();
       let title = "WRK Personal Training | Addington Christchurch & Online Coaching";
       let desc = "Calm, joint-friendly personal training in Addington, Christchurch and online across NZ. Build strength, energy, and lasting confidence without crowded gyms or burnout.";
+      let matchedBlogPost: any = null;
+      let matchedBlogHeadline = '';
+      let matchedPlan: ReturnType<typeof getPlanBySlug> = undefined;
       
       const rawPath = url.split('?')[0];
       const pathOnly = rawPath.length > 1 ? rawPath.replace(/\/+$/, '') : rawPath;
@@ -1384,15 +1400,19 @@ Resource: 14-Day Fat Loss Foundations Guide (PDF Lead Magnet)`,
         const slug = pathOnly.match(/\/blog\/([^\/]+)/)![1];
         const post = initialBlogs.find(p => p.slug === slug);
         const blogOverride = BLOG_SEO_OVERRIDES[slug];
+        matchedBlogPost = post || { slug };
         if (blogOverride) {
           title = blogOverride.seoTitle;
           desc = blogOverride.seoDescription;
+          matchedBlogHeadline = blogOverride.h1;
         } else if (post) {
           title = post.seoTitle || post.title || (slug.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase()) + " | WRK");
           desc = post.seoDescription || post.excerpt || ("Read our latest insights on " + title + " from WRK Personal Training.");
+          matchedBlogHeadline = post.title || title;
         } else {
           title = slug.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase()) + " | WRK";
           desc = "Read our latest insights on " + title + " from WRK Personal Training.";
+          matchedBlogHeadline = title;
         }
       } else if (pathOnly === '/blog') {
         title = "Strength, Nutrition & GLP-1 Articles | WRK Personal Training";
@@ -1406,6 +1426,7 @@ Resource: 14-Day Fat Loss Foundations Guide (PDF Lead Magnet)`,
       } else if (ENABLE_SELF_GUIDED_PLANS && pathOnly.startsWith('/plans/')) {
         const planSlug = pathOnly.replace('/plans/', '');
         const planMatch = getPlanBySlug(planSlug);
+        matchedPlan = planMatch;
         if (planMatch) {
           title = `${planMatch.title} Training Plan | WRK Training App NZ`;
           desc = planMatch.shortText;
@@ -1435,112 +1456,22 @@ Resource: 14-Day Fat Loss Foundations Guide (PDF Lead Magnet)`,
         <meta name="twitter:title" content="${title}" />
         <meta name="twitter:description" content="${desc}" />
       `;
-      if (pathOnly === '/personal-training') {
-        const localGymSchema = {
-          "@context": "https://schema.org",
-          "@type": "ExerciseGym",
-          "name": "WRK Personal Training",
-          "image": "https://www.wrkpersonaltraining.co.nz/logo.png",
-          "url": "https://www.wrkpersonaltraining.co.nz/personal-training",
-          "telephone": "+64-21-393-160",
-          "email": "info@wrkpersonaltraining.co.nz",
-          "priceRange": "$$",
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "1/12 Show Place, Addington (located inside Get Me Fitter)",
-            "addressLocality": "Christchurch",
-            "addressRegion": "Canterbury",
-            "postalCode": "8024",
-            "addressCountry": "NZ"
-          },
-          "geo": {
-            "@type": "GeoCoordinates",
-            "latitude": -43.5434,
-            "longitude": 172.6053
-          },
-          "openingHoursSpecification": [
-            {
-              "@type": "OpeningHoursSpecification",
-              "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-              "opens": "06:00",
-              "closes": "14:00"
+      const routeSchema = getRoutePageSchema(pathOnly, {
+        planFaqs: matchedPlan?.faqs,
+        blogPost: matchedBlogPost
+          ? {
+              slug: matchedBlogPost.slug,
+              headline: matchedBlogHeadline || title,
+              description: desc,
+              imageUrl: matchedBlogPost.image?.url,
+              isoDate: matchedBlogPost.isoDate,
+              authorName: matchedBlogPost.author?.name,
+              faqMarkdown: matchedBlogPost.faq,
             }
-          ],
-          "areaServed": [
-            {
-              "@type": "City",
-              "name": "Christchurch"
-            },
-            {
-              "@type": "AdministrativeArea",
-              "name": "Addington"
-            },
-            {
-              "@type": "AdministrativeArea",
-              "name": "Riccarton"
-            },
-            {
-              "@type": "AdministrativeArea",
-              "name": "Spreydon"
-            },
-            {
-              "@type": "AdministrativeArea",
-              "name": "Halswell"
-            },
-            {
-              "@type": "AdministrativeArea",
-              "name": "Cashmere"
-            }
-          ]
-        };
-        const faqSchema = {
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "Where is WRK Personal Training located?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Our private personal training studio is located in Addington, Christchurch. We offer one-on-one and semi-private coaching away from crowded commercial gyms."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Do you offer nutrition coaching alongside training?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Yes. Every personal training membership includes comprehensive nutrition guidance, macronutrient targets, and habit tracking tailored to your specific body composition goals."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Do you support clients on GLP-1 medications or navigating menopause?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Yes. We specialise in sensible resistance training and high-protein nutrition habits designed to preserve lean muscle tissue, support metabolic health, and improve strength for clients on GLP-1s or managing midlife transitions."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "I'm completely new to lifting weights. Is this suitable for beginners?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Absolutely. Most of our clients are not gym veterans. Because our Addington training space is quiet and coach-led, you learn the foundations of movement and lifting mechanics in a calm, supportive environment at your own pace."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "What happens during the initial consultation?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "We meet at the Addington studio for a relaxed, 15-minute chat. We discuss your background, health goals, take a quick look at movement mechanics, and decide together if the setup is the right fit for you."
-              }
-            }
-          ]
-        };
-        ogTags += `\n        <script type="application/ld+json">${JSON.stringify(localGymSchema)}</script>`;
-        ogTags += `\n        <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>`;
+          : undefined,
+      });
+      if (routeSchema) {
+        ogTags += `\n        <script type="application/ld+json" data-seo-head="true">${JSON.stringify(routeSchema).replace(/</g, '\\u003c')}</script>`;
       }
       templateHtml = templateHtml.replace('</title>', `</title>${ogTags}`);
       

@@ -18,6 +18,7 @@ import { SeoHead } from '../components/SeoHead';
 import { AppPreviewStrip } from '../components/AppPreviewStrip';
 import { APP_SCREENS, getAppScreens } from '../src/data/appScreens';
 import { trackEvent } from '../utils/analytics';
+import { CORPORATE_FAQS, buildCorporateSchema } from '../src/data/seoSchemas';
 
 interface ComparisonRow {
   criterion: string;
@@ -144,43 +145,7 @@ const COMPARISON_ROWS: ComparisonRow[] = [
   },
 ];
 
-const CORPORATE_FAQS: CorporateFaq[] = [
-  {
-    question: 'How does this support our Health & Safety goals?',
-    answer:
-      'Stronger, better-recovered staff suffer fewer preventable strains, sprains, and fatigue-related mistakes on the job. Our programmes build practical joint and back resilience for physical roles, mobility and energy for desk staff, and healthy routines that help manage stress and burnout before they turn into lost-time incidents.',
-  },
-  {
-    question: 'Do staff need a gym membership?',
-    answer:
-      'No. Our library includes Home Beginner, bodyweight, and minimal-equipment programmes alongside full gym tracks. Most sessions take 20 to 30 minutes.',
-  },
-  {
-    question: 'Can this work across different cities, shifts, or overseas offices?',
-    answer:
-      'Yes. Everything runs inside the WRK Health App, with weekly Q&A, on-demand video workshops pinned inside your company community page, and self-paced programmes, so teams in Christchurch, Auckland, Sydney, or London get the exact same experience.',
-  },
-  {
-    question: 'What if someone is a complete beginner or coming back from an injury?',
-    answer:
-      "Staff pick their own starting level, including Home Beginner Phase 1 or Strong for Life 60+, so nobody gets thrown into an intimidating workout. For injuries, we always work alongside their physio or GP's clearance.",
-  },
-  {
-    question: 'How is staff privacy protected?',
-    answer:
-      'Strictly. You receive grouped, anonymised sign-up and activity numbers only. Managers never see individual body weights, progress photos, injuries, or personal check-in notes.',
-  },
-  {
-    question: 'How much time does this take for me or my HR person to run?',
-    answer:
-      'About 15 minutes to launch. You send one intro email or put up the QR poster in the smoko room (we give you both), and I handle the app setup, weekly Q&A, challenges, and monthly summaries.',
-  },
-  {
-    question: 'Is this a medical or physiotherapy service?',
-    answer:
-      'No. WRK provides practical personal training, strength conditioning, and lifestyle habit coaching. We work alongside, never instead of, medical, physio, or EAP providers.',
-  },
-];
+// Shared FAQ data imported from src/data/seoSchemas.ts
 
 const formatNzd = (amount: number): string => {
   const absFormatted = new Intl.NumberFormat('en-NZ', {
@@ -306,6 +271,7 @@ export const Corporate: React.FC = () => {
       <SeoHead
         title="Corporate Wellness NZ | WRK Workplace Health & Performance"
         description="A personal trainer in every employee's pocket. Less sick leave, more energy. 12-week corporate wellness pilot delivered via the WRK Health App for teams of 15 to 300+ staff."
+        schema={buildCorporateSchema()}
       />
 
       {/* 1. HERO BANNER */}

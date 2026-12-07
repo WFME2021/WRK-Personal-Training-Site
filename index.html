@@ -15,46 +15,80 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>WRK Personal Training | Addington Christchurch & Online Coaching</title>
     <meta name="description" content="Calm, joint-friendly personal training in Addington, Christchurch and online across NZ. Build strength, energy, and lasting confidence without crowded gyms or burnout." />
-    <script type="application/ld+json">
+    <script id="wrk-base-schema" type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "WRK Personal Training",
-      "url": "https://www.wrkpersonaltraining.co.nz/"
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "LocalBusiness",
-      "name": "WRK Personal Training",
-      "image": "https://www.wrkpersonaltraining.co.nz/images/wrk-logo-black-transparent.png",
-      "url": "https://www.wrkpersonaltraining.co.nz/",
-      "telephone": "+64 21 393 160",
-      "email": "info@wrkpersonaltraining.co.nz",
-      "priceRange": "$$",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "12 Show Place",
-        "addressLocality": "Addington, Christchurch",
-        "addressRegion": "Canterbury",
-        "postalCode": "8024",
-        "addressCountry": "NZ"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": "-43.5413",
-        "longitude": "172.6074"
-      },
-      "areaServed": "Christchurch, New Zealand",
-      "founder": {
-        "@type": "Person",
-        "name": "Hayden Richards",
-        "jobTitle": "Personal Trainer",
-        "description": "Christchurch personal trainer with 20+ years of coaching experience helping adults build strength, everyday energy, and sustainable habits in Addington and online."
-      },
-      "sameAs": [
-        "https://www.instagram.com/hayden.fitcoach"
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://www.wrkpersonaltraining.co.nz/#website",
+          "name": "WRK Personal Training",
+          "url": "https://www.wrkpersonaltraining.co.nz/",
+          "publisher": {
+            "@id": "https://www.wrkpersonaltraining.co.nz/#organization"
+          }
+        },
+        {
+          "@type": ["ExerciseGym", "LocalBusiness"],
+          "@id": "https://www.wrkpersonaltraining.co.nz/#organization",
+          "name": "WRK Personal Training",
+          "description": "Calm, joint-friendly 1-on-1 personal training at Get Me Fitter in Addington, Christchurch and online strength coaching across New Zealand, led by Hayden Richards.",
+          "image": "https://www.wrkpersonaltraining.co.nz/images/wrk-logo-black-transparent.png",
+          "url": "https://www.wrkpersonaltraining.co.nz/",
+          "telephone": "+64-21-393-160",
+          "email": "info@wrkpersonaltraining.co.nz",
+          "priceRange": "$$",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "1/12 Show Place, Addington (inside Get Me Fitter)",
+            "addressLocality": "Christchurch",
+            "addressRegion": "Canterbury",
+            "postalCode": "8024",
+            "addressCountry": "NZ"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": -43.5434,
+            "longitude": 172.6053
+          },
+          "openingHoursSpecification": [
+            {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+              "opens": "06:00",
+              "closes": "14:00"
+            }
+          ],
+          "areaServed": [
+            { "@type": "City", "name": "Christchurch" },
+            { "@type": "AdministrativeArea", "name": "Addington" },
+            { "@type": "AdministrativeArea", "name": "Riccarton" },
+            { "@type": "AdministrativeArea", "name": "Spreydon" },
+            { "@type": "AdministrativeArea", "name": "Halswell" },
+            { "@type": "AdministrativeArea", "name": "Cashmere" },
+            { "@type": "Country", "name": "New Zealand" }
+          ],
+          "founder": {
+            "@id": "https://www.wrkpersonaltraining.co.nz/#founder"
+          },
+          "sameAs": [
+            "https://www.instagram.com/hayden.fitcoach"
+          ]
+        },
+        {
+          "@type": "Person",
+          "@id": "https://www.wrkpersonaltraining.co.nz/#founder",
+          "name": "Hayden Richards",
+          "jobTitle": "Founder & Personal Trainer",
+          "url": "https://www.wrkpersonaltraining.co.nz/about",
+          "description": "Christchurch personal trainer with 20+ years on the gym floor helping everyday adults build strength, energy, and sustainable habits in Addington and online across New Zealand.",
+          "worksFor": {
+            "@id": "https://www.wrkpersonaltraining.co.nz/#organization"
+          },
+          "sameAs": [
+            "https://www.instagram.com/hayden.fitcoach"
+          ]
+        }
       ]
     }
     </script>

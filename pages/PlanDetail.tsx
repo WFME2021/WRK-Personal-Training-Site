@@ -16,6 +16,7 @@ import { PageHeroBanner } from '../components/PageHeroBanner';
 import { AppPreviewStrip } from '../components/AppPreviewStrip';
 import { getAppScreens } from '../src/data/appScreens';
 import { getPlanBySlug } from '../src/data/selfGuidedPlans';
+import { buildFaqSchema } from '../src/data/seoSchemas';
 
 export const PlanDetail: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -66,6 +67,7 @@ export const PlanDetail: React.FC = () => {
       <SeoHead
         title={`${plan.title} Training Plan | WRK Training App NZ`}
         description={plan.shortText}
+        schema={plan.faqs?.length ? buildFaqSchema(plan.faqs) : undefined}
       />
 
       <PageHeroBanner

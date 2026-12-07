@@ -5,25 +5,9 @@ import { trackEvent } from '../../utils/analytics';
 import { PageHeroBanner } from '../../components/PageHeroBanner';
 import { AppPreviewStrip } from '../../components/AppPreviewStrip';
 import { getAppScreens } from '../../src/data/appScreens';
+import { ONLINE_COACHING_FAQS } from '../../src/data/seoSchemas';
 
-const FAQS = [
-  {
-    q: 'Do I need a commercial gym membership?',
-    a: 'Not at all. Your programme is built around whatever equipment you actually have. Whether that is a local gym, a couple of dumbbells in the garage, or just bodyweight at home in the lounge, we make it work cleanly.',
-  },
-  {
-    q: 'What if I am having a flat week or feeling wiped out on a GLP-1?',
-    a: 'You just let me know. We build your week with plenty of breathing room, so if work goes sideways, sleep is rough, or a medication dose leaves you feeling flat, we dial the session back to keep your momentum without burning out.',
-  },
-  {
-    q: 'How does online coaching actually work day to day?',
-    a: 'Everything lives inside the WRK training app: your workouts, clear exercise demo videos, progress tracking, and our direct message thread. Every week you check in, we review any lifting clips you want looked at, and I adjust the next week around your life.',
-  },
-  {
-    q: 'Is there a long-term lock-in contract?',
-    a: 'No endless lock-ins. We work in straightforward 12-week blocks so your body has enough consistent time to build real strength and feel the difference. On our quick intro chat, I will talk you through the simple weekly coaching options before you decide anything.',
-  },
-];
+const FAQS = ONLINE_COACHING_FAQS;
 
 export default function OnlineCoachingClient() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
@@ -393,14 +377,14 @@ export default function OnlineCoachingClient() {
                 onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
                 className="w-full px-5 py-4 text-left font-semibold text-forest flex justify-between items-center gap-4 hover:opacity-80 transition-opacity"
               >
-                <span>{faq.q}</span>
+                <span>{faq.question}</span>
                 <span className="text-forest/70 font-bold text-lg">
                   {openFaq === idx ? '−' : '+'}
                 </span>
               </button>
               {openFaq === idx && (
                 <div className="px-5 pb-4 text-sm text-forest/80 leading-relaxed border-t border-forest/10 pt-3">
-                  {faq.a}
+                  {faq.answer}
                 </div>
               )}
             </div>

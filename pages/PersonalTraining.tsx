@@ -5,6 +5,7 @@ import { PageHeroBanner } from '../components/PageHeroBanner';
 import { MapPin, Shield, Dumbbell, Activity, Check, ChevronDown, ArrowRight, Car, Compass, Clock } from 'lucide-react';
 import { Testimonials } from '../components/Testimonials';
 import { StudioConsultationForm } from '../components/StudioConsultationForm';
+import { PERSONAL_TRAINING_FAQS, buildPersonalTrainingSchema } from '../src/data/seoSchemas';
 
 export const PersonalTraining: React.FC = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -15,117 +16,8 @@ export const PersonalTraining: React.FC = () => {
     window.scrollTo(0, 0);
   }, []);
 
-  const faqs = [
-    {
-      q: "Where in Christchurch do you coach?",
-      a: "Our quiet space is at 1/12 Show Place in Addington (inside Get Me Fitter), with free on-site parking right outside the door. It's calm, friendly, and completely free of crowded commercial-gym energy."
-    },
-    {
-      q: "What hours are you open for 1:1 sessions?",
-      a: "I coach Monday to Friday from 6:00 AM to 2:00 PM so I'm wrapped up in time for the 3:00 PM school pickup. That works great for early risers, shift workers, parents after drop-off, and people popping in around work."
-    },
-    {
-      q: "Do you help with food and everyday habits too?",
-      a: "Yes. We keep food practical, helping you hit simple protein, fibre, and hydration targets that suit your appetite and busy weekdays without rigid meal plans or calorie obsession."
-    },
-    {
-      q: "Do you coach clients on GLP-1 medications or in their 40s and 50s?",
-      a: "Yes, both make up a big part of who I work with. We focus on joint-friendly resistance training so you keep hold of strength, muscle, and consistent energy while staying within a safe personal training lane alongside your doctor."
-    },
-    {
-      q: "I haven't lifted weights in years. Will I feel out of place?",
-      a: "Not for a second. Almost nobody I coach is a gym veteran. Because the space is quiet and private, we learn movements at your pace with zero judgement."
-    },
-    {
-      q: "What happens if I come in for a quick studio chat first?",
-      a: "Think of it like grabbing a quick coffee at 12 Show Place. You have a look around, tell me what you're working around, we check how a couple of basic movements feel, and you go away with zero pressure to sign anything on the spot."
-    }
-  ];
-
-  const schema = [
-    {
-      "@context": "https://schema.org",
-      "@type": "ExerciseGym",
-      "name": "WRK Personal Training",
-      "image": "https://www.wrkpersonaltraining.co.nz/logo.png",
-      "url": "https://www.wrkpersonaltraining.co.nz/personal-training",
-      "telephone": "+64-21-393-160",
-      "email": "info@wrkpersonaltraining.co.nz",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "1/12 Show Place, Addington (inside Get Me Fitter)",
-        "addressLocality": "Christchurch",
-        "addressRegion": "Canterbury",
-        "postalCode": "8024",
-        "addressCountry": "NZ"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": -43.5434,
-        "longitude": 172.6053
-      },
-      "openingHoursSpecification": [
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-          "opens": "06:00",
-          "closes": "14:00"
-        }
-      ],
-      "areaServed": [
-        {
-          "@type": "City",
-          "name": "Christchurch"
-        },
-        {
-          "@type": "AdministrativeArea",
-          "name": "Addington"
-        },
-        {
-          "@type": "AdministrativeArea",
-          "name": "Riccarton"
-        },
-        {
-          "@type": "AdministrativeArea",
-          "name": "Spreydon"
-        },
-        {
-          "@type": "AdministrativeArea",
-          "name": "Halswell"
-        },
-        {
-          "@type": "AdministrativeArea",
-          "name": "Cashmere"
-        }
-      ]
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "Service",
-      "serviceType": "In-Person Personal Training",
-      "provider": {
-        "@type": "ExerciseGym",
-        "name": "WRK Personal Training"
-      },
-      "areaServed": {
-        "@type": "City",
-        "name": "Christchurch"
-      },
-      "description": "1:1 Personal Training in a quiet Addington, Christchurch studio. Calm, joint-friendly strength coaching with zero gym crowds."
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": faqs.map(f => ({
-        "@type": "Question",
-        "name": f.q,
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": f.a
-        }
-      }))
-    }
-  ];
+  const faqs = PERSONAL_TRAINING_FAQS;
+  const schema = buildPersonalTrainingSchema();
 
   const handleTriageSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -530,7 +422,7 @@ export const PersonalTraining: React.FC = () => {
                     aria-expanded={isOpen}
                   >
                     <span className="font-serif text-lg text-forest group-hover:opacity-80 transition-opacity pr-6">
-                      {faq.q}
+                      {faq.question}
                     </span>
                     <ChevronDown
                       className={`shrink-0 text-forest transition-transform duration-300 ${isOpen ? 'rotate-180' : 'rotate-0'}`}
@@ -541,7 +433,7 @@ export const PersonalTraining: React.FC = () => {
                     className={`overflow-hidden transition-all duration-300 ease-in-out ${isOpen ? 'max-h-96 opacity-100 pb-5' : 'max-h-0 opacity-0'}`}
                   >
                     <p className="text-forest/80 text-sm md:text-base leading-relaxed">
-                      {faq.a}
+                      {faq.answer}
                     </p>
                   </div>
                 </div>

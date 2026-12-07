@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { SeoHead } from '../components/SeoHead';
 import { Copy, Check, Download, ShieldCheck, CheckCircle2, Phone, Mail, Clock, MapPin, Building } from 'lucide-react';
 import { ClinicianInquiryForm } from '../components/ClinicianInquiryForm';
+import { buildForReferrersSchema } from '../src/data/seoSchemas';
 
 export const ForReferrers: React.FC = () => {
   const [copiedOption, setCopiedOption] = useState<'A' | 'B' | null>(null);
@@ -32,24 +33,7 @@ export const ForReferrers: React.FC = () => {
     }, 2500);
   };
 
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "WRK Personal Training - Exercise Referral Partner Overview",
-    "url": "https://wrkpersonaltraining.co.nz/for-referrers",
-    "description": "Safe, joint-friendly resistance coaching and high-protein habit support in Christchurch and nationwide online. An exercise referral partner for patients on GLP-1 therapy.",
-    "publisher": {
-      "@type": "HealthAndFitnessBusiness",
-      "name": "WRK Personal Training",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "12 Show Place, Addington",
-        "addressLocality": "Christchurch",
-        "postalCode": "8024",
-        "addressCountry": "NZ"
-      }
-    }
-  };
+  const schema = buildForReferrersSchema();
 
   return (
     <>

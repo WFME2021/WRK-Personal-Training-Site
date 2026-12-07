@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { SeoHead } from '../components/SeoHead';
 import { PageHeroBanner } from '../components/PageHeroBanner';
+import { buildBlogIndexSchema } from '../src/data/seoSchemas';
 import { useContent } from '../context/ContentContext';
 import { ArrowRight, BookOpen, Clock, Calendar } from 'lucide-react';
 
@@ -66,17 +67,7 @@ export const Blog: React.FC = () => {
   const featuredPost = filteredPosts.length > 0 ? filteredPosts[0] : null;
   const remainingPosts = filteredPosts.length > 1 ? filteredPosts.slice(1) : [];
 
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "Blog",
-    "name": "WRK Fitness Articles",
-    "url": "https://www.wrkpersonaltraining.co.nz/blog",
-    "description": "Evidence-informed WRK fitness articles on strength training, lean muscle preservation, protein pacing, and sustainable habits.",
-    "publisher": {
-      "@type": "HealthAndFitnessBusiness",
-      "name": "WRK Personal Training"
-    }
-  };
+  const schema = buildBlogIndexSchema();
 
   return (
     <>

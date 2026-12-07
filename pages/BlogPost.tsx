@@ -8,6 +8,7 @@ import { BlogCtaBox } from '../components/BlogCtaBox';
 import { useContent } from '../context/ContentContext';
 import type { BlogPost as BlogPostData } from '../data/blogs';
 import { BLOG_SEO_OVERRIDES } from '../src/data/blogSeoOverrides';
+import { buildBlogPostSchema } from '../src/data/seoSchemas';
 
 // Preserve the existing published guide when the live CMS omits its record.
 const recoveredGuide: BlogPostData = {
@@ -219,27 +220,16 @@ export const BlogPost: React.FC = () => {
 
   const articleSegments = prepareArticleSegments(post.slug, post.content || '');
 
-  // Generate Schema.org JSON-LD
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    "headline": resolvedTitle,
-    "image": [post.image?.url || ''],
-    "datePublished": post.isoDate,
-    "dateModified": post.isoDate,
-    "author": [{
-      "@type": "Person",
-      "name": post.author?.name || 'Hayden Richards',
-      "jobTitle": "Founder & Head Coach",
-      "url": "https://www.wrkpersonaltraining.co.nz/about"
-    }],
-    "publisher": {
-      "@type": "HealthAndFitnessBusiness",
-      "name": "WRK Personal Training",
-      "url": "https://www.wrkpersonaltraining.co.nz"
-    },
-    "description": resolvedSeoDescription
-  };
+  // Generate Schema.org JSON-LD (BlogPosting + FAQPage when FAQ markdown exists)
+  const schemaData = buildBlogPostSchema({
+    headline: resolvedTitle,
+    description: resolvedSeoDescription,
+    slug: post.slug,
+    imageUrl: post.image?.url,
+    isoDate: post.isoDate,
+    authorName: post.author?.name,
+    faqMarkdown: post.faq,
+  });
 
   return (
     <>

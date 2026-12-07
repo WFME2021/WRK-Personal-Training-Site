@@ -12,6 +12,7 @@ import App from './App.tsx';
 import { ENABLE_SUMMER_MOMENTUM, ENABLE_SELF_GUIDED_PLANS } from './constants.ts';
 import { SELF_GUIDED_PLANS } from './src/data/selfGuidedPlans.ts';
 import { BLOG_SEO_OVERRIDES } from './src/data/blogSeoOverrides.ts';
+import { getRoutePageSchema } from './src/data/seoSchemas.ts';
 
 // Copy the cached blog fetching logic
 const getCachedBlogs = async () => {
@@ -76,6 +77,9 @@ const run = async () => {
   for (const url of routes) {
     let title = "WRK Personal Training | Addington Christchurch & Online Coaching";
     let desc = "Calm, joint-friendly personal training in Addington, Christchurch and online across NZ. Build strength, energy, and lasting confidence without crowded gyms or burnout.";
+    let matchedBlogPost: any = null;
+    let matchedBlogHeadline = '';
+    let matchedPlan: (typeof SELF_GUIDED_PLANS)[number] | undefined = undefined;
     
     if (url === '/coaching') {
       title = "1:1 Personal Coaching | Studio & Online | WRK Personal Training";
@@ -132,15 +136,19 @@ const run = async () => {
       const slug = url.match(/\/blog\/([^\/]+)/)![1];
       const post = initialBlogs.find(p => p.slug === slug);
       const blogOverride = BLOG_SEO_OVERRIDES[slug];
+      matchedBlogPost = post || { slug };
       if (blogOverride) {
         title = blogOverride.seoTitle;
         desc = blogOverride.seoDescription;
+        matchedBlogHeadline = blogOverride.h1;
       } else if (post) {
         title = post.seoTitle || post.title || (slug.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase()) + " | WRK");
         desc = post.seoDescription || post.excerpt || ("Read our latest insights on " + title + " from WRK Personal Training.");
+        matchedBlogHeadline = post.title || title;
       } else {
         title = slug.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase()) + " | WRK";
         desc = "Read our latest insights on " + title + " from WRK Personal Training.";
+        matchedBlogHeadline = title;
       }
     } else if (url === '/blog') {
       title = "Strength, Nutrition & GLP-1 Articles | WRK Personal Training";
@@ -154,6 +162,7 @@ const run = async () => {
     } else if (url.startsWith('/plans/')) {
       const planSlug = url.replace('/plans/', '');
       const planMatch = SELF_GUIDED_PLANS.find(p => p.slug === planSlug);
+      matchedPlan = planMatch;
       if (planMatch) {
         title = `${planMatch.title} Training Plan | WRK Training App NZ`;
         desc = planMatch.shortText;
@@ -183,112 +192,22 @@ const run = async () => {
       <meta name="twitter:title" content="${title}" />
       <meta name="twitter:description" content="${desc}" />
     `;
-    if (url === '/personal-training') {
-      const localGymSchema = {
-        "@context": "https://schema.org",
-        "@type": "ExerciseGym",
-        "name": "WRK Personal Training",
-        "image": "https://www.wrkpersonaltraining.co.nz/logo.png",
-        "url": "https://www.wrkpersonaltraining.co.nz/personal-training",
-        "telephone": "+64-21-393-160",
-        "email": "info@wrkpersonaltraining.co.nz",
-        "priceRange": "$$",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "1/12 Show Place, Addington (located inside Get Me Fitter)",
-          "addressLocality": "Christchurch",
-          "addressRegion": "Canterbury",
-          "postalCode": "8024",
-          "addressCountry": "NZ"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": -43.5434,
-          "longitude": 172.6053
-        },
-        "openingHoursSpecification": [
-          {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-            "opens": "06:00",
-            "closes": "14:00"
+    const routeSchema = getRoutePageSchema(url, {
+      planFaqs: matchedPlan?.faqs,
+      blogPost: matchedBlogPost
+        ? {
+            slug: matchedBlogPost.slug,
+            headline: matchedBlogHeadline || title,
+            description: desc,
+            imageUrl: matchedBlogPost.image?.url,
+            isoDate: matchedBlogPost.isoDate,
+            authorName: matchedBlogPost.author?.name,
+            faqMarkdown: matchedBlogPost.faq,
           }
-        ],
-        "areaServed": [
-          {
-            "@type": "City",
-            "name": "Christchurch"
-          },
-          {
-            "@type": "AdministrativeArea",
-            "name": "Addington"
-          },
-          {
-            "@type": "AdministrativeArea",
-            "name": "Riccarton"
-          },
-          {
-            "@type": "AdministrativeArea",
-            "name": "Spreydon"
-          },
-          {
-            "@type": "AdministrativeArea",
-            "name": "Halswell"
-          },
-          {
-            "@type": "AdministrativeArea",
-            "name": "Cashmere"
-          }
-        ]
-      };
-      const faqSchema = {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Where is WRK Personal Training located?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Our private personal training studio is located in Addington, Christchurch. We offer one-on-one and semi-private coaching away from crowded commercial gyms."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do you offer nutrition coaching alongside training?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Every personal training membership includes comprehensive nutrition guidance, macronutrient targets, and habit tracking tailored to your specific body composition goals."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do you support clients on GLP-1 medications or navigating menopause?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. We coach evidence-informed resistance training and high-protein nutrition habits designed to preserve lean muscle tissue, support metabolic health, and build strength for clients on GLP-1s or navigating midlife changes."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "I'm completely new to lifting weights. Is this suitable for beginners?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Absolutely. Most of our clients are not gym veterans. Inside our quiet Addington training space, you learn the foundations of movement and lifting mechanics in a calm, zero-judgement environment at your own pace."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What happens during the initial consultation?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "We meet for a relaxed 15-minute chat. We discuss your background, health goals, what you are working around, and decide together if our setup is the right fit for you."
-            }
-          }
-        ]
-      };
-      ogTags += `\n    <script type="application/ld+json">${JSON.stringify(localGymSchema)}</script>`;
-      ogTags += `\n    <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>`;
+        : undefined,
+    });
+    if (routeSchema) {
+      ogTags += `\n    <script type="application/ld+json" data-seo-head="true">${JSON.stringify(routeSchema).replace(/</g, '\\u003c')}</script>`;
     }
     html = html.replace('</title>', `</title>\n${ogTags}`);
     

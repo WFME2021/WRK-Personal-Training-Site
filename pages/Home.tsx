@@ -5,6 +5,7 @@ import { SeoHead } from '../components/SeoHead';
 import { Testimonials } from '../components/Testimonials';
 import { ENABLE_SUMMER_MOMENTUM } from '../constants';
 import { FindYourFit } from '../src/components/FindYourFit';
+import { HOME_FAQS, buildFaqSchema } from '../src/data/seoSchemas';
 
 interface AccordionItemProps {
   question: string;
@@ -60,38 +61,15 @@ export const Home: React.FC = () => {
     }
   };
 
-  const faqData = [
-    {
-      question: "Do I need to get fit first before starting?",
-      answer: "No, that is literally what coaching is for. Most people who walk into our Addington space haven't touched a dumbbell in years, or are coming back after an injury or busy season of life. We start right where you are today and build consistently from there."
-    },
-    {
-      question: "How many sessions a week do I actually need?",
-      answer: "For almost everyone with a job and a life, 3 to 4 sensible sessions a week plus regular walking is the sweet spot. Turning up consistently for six months beats going flat out for two weeks and burning out by Friday."
-    },
-    {
-      question: "What is the difference between 1:1 Studio, 1:1 Online, and Self-Guided plans?",
-      answer: "In 1:1 Studio Coaching, you train face-to-face with me in our quiet Addington space (Mon-Fri, 6:00 AM - 2:00 PM). 1:1 Online Coaching gives you a plan built for your gym or living room with regular check-ins via the WRK app. Self-Guided Plans let you follow structured 3- to 4-day/week programmes at your own pace in the app."
-    },
-    {
-      question: "How does strength training help if I'm on a GLP-1 medication?",
-      answer: "When weight drops quickly, your body doesn't automatically know to only burn fat, as it can also break down muscle you want to keep for energy, joints, and posture. Lifting weights 2 to 4 times a week alongside simple protein habits tells your body to hang onto that muscle while working calmly alongside your doctor's care."
-    },
-    {
-      question: "How much protein should I aim for when my appetite is low?",
-      answer: "As a rough rule of thumb, aiming for around 1.2 to 1.6 grams of protein per kilogram of target body weight across the day works well for most adults. On low-appetite days, we keep it simple with small, easy-to-digest protein anchors at each meal rather than forcing huge plates of food."
-    },
-    {
-      question: "Is WRK a medical clinic or dietitian service?",
-      answer: "Not at all. I'm a personal trainer with 20+ years on the gym floor. I help with strength training, everyday movement, and practical eating habits. All medical care, prescribing, and clinical nutrition decisions always stay with your doctor or qualified healthcare provider."
-    }
-  ];
+  const faqData = HOME_FAQS;
+  const homeSchema = buildFaqSchema(HOME_FAQS);
 
   return (
     <div className="bg-cream text-forest min-h-screen font-sans selection:bg-forest selection:text-cream">
       <SeoHead
         title="WRK Personal Training | Addington Christchurch & Online Coaching"
         description="Calm, joint-friendly personal training in Addington, Christchurch and online across NZ. Build strength, energy, and lasting confidence without crowded gyms or burnout."
+        schema={homeSchema}
       />
 
       {/* 1. Full-Bleed Hero Section (4 strict elements, uncluttered above the fold) */}

@@ -5,7 +5,7 @@ import { useLocation } from 'react-router-dom';
 interface SeoHeadProps {
   title: string;
   description: string;
-  schema?: object;
+  schema?: object | object[];
   type?: 'website' | 'article';
   imageUrl?: string;
   publishedTime?: string;
@@ -27,6 +27,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
   const rawPath = canonicalPath ?? location.pathname;
   const normalizedPath = rawPath === '/' ? '' : rawPath.replace(/\/+$/, '');
   const canonicalUrl = `https://www.wrkpersonaltraining.co.nz${normalizedPath}`;
+  const schemaJson = schema ? JSON.stringify(schema) : '';
 
   useEffect(() => {
     // 1. Update Title
@@ -58,17 +59,19 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
     updateMeta('og:type', type);
     if (imageUrl) updateMeta('og:image', imageUrl);
 
-    // 4. Inject JSON-LD Schema
-    if (schema) {
-      let script = document.querySelector('script[type="application/ld+json"]');
+    // 4. Inject or clear route-specific JSON-LD Schema without touching base index.html @graph
+    let script = document.querySelector('script[type="application/ld+json"][data-seo-head="true"]');
+    if (schemaJson) {
       if (!script) {
         script = document.createElement('script');
         script.setAttribute('type', 'application/ld+json');
+        script.setAttribute('data-seo-head', 'true');
         document.head.appendChild(script);
       }
-      script.textContent = JSON.stringify(schema);
+      script.textContent = schemaJson;
+    } else if (script) {
+      script.remove();
     }
-
 
     // 5. Update Canonical Tag
     let canonicalLink = document.querySelector('link[rel="canonical"]');
@@ -79,11 +82,10 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
     }
     canonicalLink.setAttribute('href', canonicalUrl);
 
-    // Cleanup function
     return () => {
-      // Optional: Reset title or meta tags if needed on unmount
+      // Stale route scripts are replaced or removed on subsequent SeoHead updates
     };
-  }, [title, description, schema, canonicalUrl, type, imageUrl]);
+  }, [title, description, schemaJson, canonicalUrl, type, imageUrl]);
 
   return null; // This component does not render UI
 };
