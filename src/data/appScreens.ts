@@ -20,7 +20,7 @@ export const APP_SCREENS: Record<AppScreenId, AppScreenItem> = {
   'daily-hub': {
     id: 'daily-hub',
     src: '/assets/aistudio/Gemini_Generated_Image_gm60rmgm60rmgm60__1__c95d9e59.jpeg',
-    alt: 'WRK Health App daily hub displaying calorie target, step sync, workout schedule, and Apple Health, Google Fit, and Fitbit integrations',
+    alt: 'WRK Training App daily hub displaying calorie target, step sync, workout schedule, and Apple Health, Google Fit, and Fitbit integrations',
     title: 'Daily Hub & Wearable Sync',
     caption: 'Today’s schedule, step sync, and quick actions in one calm home screen.',
     surface: 'cream',
@@ -28,7 +28,7 @@ export const APP_SCREENS: Record<AppScreenId, AppScreenItem> = {
   'programme-library': {
     id: 'programme-library',
     src: '/assets/aistudio/Gemini_Generated_Image_gm60rmgm60rmgm60_7bd11f9c.jpeg',
-    alt: 'WRK Health App searchable library of workouts, nutrition guides, and multi-week training programmes',
+    alt: 'WRK Training App searchable library of workouts, nutrition guides, and multi-week training programmes',
     title: 'Searchable Programme Library',
     caption: 'Filter structured workouts and nutrition templates by goal, equipment, or starting point.',
     surface: 'cream',
@@ -36,7 +36,7 @@ export const APP_SCREENS: Record<AppScreenId, AppScreenItem> = {
   'habits-macros': {
     id: 'habits-macros',
     src: '/assets/aistudio/Gemini_Generated_Image_reedqireedqireed_23a138f2.jpeg',
-    alt: 'WRK Health App habit checklist for water, morning routine, and daily steps alongside macro breakdown',
+    alt: 'WRK Training App habit checklist for water, morning routine, and daily steps alongside macro breakdown',
     title: 'Daily Habits & Check-Ins',
     caption: 'Tick off water, steps, and sleep routines alongside straightforward daily nutrition.',
     surface: 'cream',
@@ -44,7 +44,7 @@ export const APP_SCREENS: Record<AppScreenId, AppScreenItem> = {
   'nutrition-plans': {
     id: 'nutrition-plans',
     src: '/assets/aistudio/Gemini_Generated_Image_vvv153vvv153vvv1_30cd2923.jpeg',
-    alt: 'WRK Health App structured nutrition plans and interactive supermarket shopping list',
+    alt: 'WRK Training App structured nutrition plans and interactive supermarket shopping list',
     title: 'Meal Plans & Shopping Lists',
     caption: 'Structured 7-day meal ideas paired with a ready-to-shop grocery checklist.',
     surface: 'cream',
@@ -52,7 +52,7 @@ export const APP_SCREENS: Record<AppScreenId, AppScreenItem> = {
   'protein-nutrition-log': {
     id: 'protein-nutrition-log',
     src: '/assets/aistudio/Gemini_Generated_Image_lnasq1lnasq1lnas_b757f3fd.jpeg',
-    alt: 'WRK Health App daily protein and nutrition tracker showing breakfast foods and serving logger',
+    alt: 'WRK Training App daily protein and nutrition tracker showing breakfast foods and serving logger',
     title: 'Protein & Food Logging',
     caption: 'Keep everyday protein and portions front and centre without rigid food spreadsheets.',
     surface: 'cream',
@@ -68,7 +68,7 @@ export const APP_SCREENS: Record<AppScreenId, AppScreenItem> = {
   'shopping-list-flatlay': {
     id: 'shopping-list-flatlay',
     src: '/assets/aistudio/Gemini_Generated_Image_ihkffoihkffoihkf_13a74310.jpeg',
-    alt: 'WRK Health App interactive shopping list beside everyday whole foods',
+    alt: 'WRK Training App interactive shopping list beside everyday whole foods',
     title: 'Practical Supermarket Checklist',
     caption: 'Real everyday groceries ready for the week ahead.',
     surface: 'white',

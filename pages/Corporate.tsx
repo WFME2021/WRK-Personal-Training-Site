@@ -56,7 +56,7 @@ const SOLUTION_PILLARS = [
   {
     icon: Users,
     title: 'Private Company Community & Weekly Q&A',
-    copy: 'Your business gets its own private space inside the WRK Health App. Every week I jump in to answer staff questions directly, drop on-demand video workshops, and run quarterly team challenges that bring office, field, and remote branches together.',
+    copy: 'Your business gets its own private space inside the WRK Training App. Every week I jump in to answer staff questions directly, drop on-demand video workshops, and run quarterly team challenges that bring office, field, and remote branches together.',
   },
   {
     icon: BarChart3,
@@ -76,7 +76,7 @@ const HOW_IT_WORKS_STEPS = [
   {
     step: 'Step 1',
     title: 'Join in 15 minutes',
-    copy: 'Staff sign up to your private company hub in the WRK Health App using one link or QR code and complete a quick baseline check on their energy, work pattern, and current fitness level.',
+    copy: 'Staff sign up to your private company hub in the WRK Training App using one link or QR code and complete a quick baseline check on their energy, work pattern, and current fitness level.',
   },
   {
     step: 'Step 2',
@@ -97,7 +97,7 @@ const HOW_IT_WORKS_STEPS = [
 
 const PILOT_CHECKLIST = [
   'Fast self-serve sign-up for all staff, including new starters during the pilot',
-  'Full access to the WRK Programme Library in the WRK Health App (beginner to advanced, home or gym)',
+  'Full access to the WRK Programme Library in the WRK Training App (beginner to advanced, home or gym)',
   'Automated weekly coaching messages, training guides, and nutrition docs inside every plan',
   'Private company-only community space with weekly coach Q&A',
   'Quarterly team challenge to keep momentum high across departments',
@@ -269,8 +269,8 @@ export const Corporate: React.FC = () => {
   return (
     <div className="bg-[#FAF8F5] text-[#18181B] font-sans text-[17px] leading-relaxed selection:bg-[#1E3B2F] selection:text-[#FAF8F5]">
       <SeoHead
-        title="Corporate Wellness NZ | WRK Workplace Health & Performance"
-        description="A personal trainer in every employee's pocket. Less sick leave, more energy. 12-week corporate wellness pilot delivered via the WRK Health App for teams of 15 to 300+ staff."
+        title="Corporate Wellness Christchurch & NZ | 12-Week Team Pilot | WRK"
+        description="Cut employee sick leave and boost team energy across Christchurch and NZ. 12-week corporate wellness pilots from $1,490 + GST in the WRK Training App."
         schema={buildCorporateSchema()}
       />
 
@@ -295,15 +295,15 @@ export const Corporate: React.FC = () => {
 
         <div className="relative z-20 max-w-5xl mx-auto">
           <p className="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.14em] text-[#C6E24A] mb-4">
-            CORPORATE WELLNESS NZ · WRK HEALTH APP
+            CORPORATE WELLNESS NZ • WRK TRAINING APP
           </p>
 
           <h1 className="font-serif font-bold text-4xl sm:text-5xl md:text-[3.5rem] text-[#FFFFFF] leading-[1.08] tracking-tight text-balance max-w-4xl mb-6">
-            Corporate Wellness That Staff Actually Use.
+            Corporate Wellness in Christchurch &amp; NZ That Staff Actually Use
           </h1>
 
           <p className="text-[17px] sm:text-lg text-[#FAF8F5]/90 max-w-2xl leading-relaxed mb-8">
-            A personal trainer in every employee's pocket, helping NZ teams cut sick leave and boost energy.
+            Practical strength, mobility, and habit programmes in every employee's pocket to cut sick leave and boost daily energy.
           </p>
 
           <div className="mb-4">
@@ -318,7 +318,7 @@ export const Corporate: React.FC = () => {
           </div>
 
           <p className="text-sm font-medium text-[#FAF8F5]/90">
-            12-week pilot available. One GST invoice. No gym needed.
+            12-week pilot available • One GST invoice • No gym needed
           </p>
         </div>
       </section>
@@ -329,7 +329,7 @@ export const Corporate: React.FC = () => {
           <div className="bg-[#162C22]/90 border border-[#FAF8F5]/15 rounded-xl p-5 sm:p-6 mb-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
             <div className="space-y-2 max-w-2xl">
               <p className="text-[15px] sm:text-base text-[#FAF8F5]/90 leading-relaxed">
-                Your team gets full access to practical training and habit programmes in the WRK Health App, matched to where they are starting, plus a private company community with weekly coach Q&amp;A and quarterly on-demand video workshops. Private for staff. Simple for you.
+                Your team gets full access to practical training and habit programmes in the WRK Training App, matched to where they are starting, plus a private company community with weekly coach Q&amp;A and quarterly on-demand video workshops. Private for staff. Simple for you.
               </p>
               <p className="text-xs sm:text-sm text-[#FAF8F5]/80 tabular-nums">
                 <span className="font-medium text-[#FFFFFF]">
@@ -437,12 +437,12 @@ export const Corporate: React.FC = () => {
                   </h3>
                 </div>
 
-                {/* Real WRK Health App Daily Hub Preview */}
+                {/* Real WRK Training App Daily Hub Preview */}
                 <div className="bg-[#FAF8F5] rounded-2xl p-4 sm:p-5 space-y-4">
                   <div className="flex items-center justify-between border-b border-[#E4E4E7] pb-3">
                     <div>
                       <p className="text-xs font-bold uppercase tracking-wider text-[#1E3B2F]">
-                        WRK Health App
+                        WRK Training App
                       </p>
                       <p className="text-sm font-semibold text-[#18181B]">
                         Daily Hub, Workouts &amp; Wearable Sync
@@ -826,7 +826,7 @@ export const Corporate: React.FC = () => {
                 </p>
 
                 <p className="text-[16px] text-[#52525B] leading-relaxed mb-6">
-                  Includes full staff onboarding via link or QR poster, complete programme library in the WRK Health App, private company community with weekly Q&amp;A, on-demand launch video workshop, and 3 monthly team summaries. Setup fee ($500) waived when you continue.
+                  Includes full staff onboarding via link or QR poster, complete programme library in the WRK Training App, private company community with weekly Q&amp;A, on-demand launch video workshop, and 3 monthly team summaries. Setup fee ($500) waived when you continue.
                 </p>
               </div>
 
@@ -864,7 +864,7 @@ export const Corporate: React.FC = () => {
               Optional Add-On: WRK Executive &amp; Leadership Coaching ($250 + GST / month per leader)
             </h3>
             <p className="text-[16px] text-[#52525B] leading-relaxed">
-              For business owners, senior leaders, or key return-to-work staff who want 1-on-1 custom coaching alongside the team rollout. Includes a 30-minute 1-on-1 baseline call, 100% tailored training built around travel and work hours, personal nutrition targets, fortnightly video check-ins, and direct priority messaging in the WRK Health App. Billed on the same company invoice.
+              For business owners, senior leaders, or key return-to-work staff who want 1-on-1 custom coaching alongside the team rollout. Includes a 30-minute 1-on-1 baseline call, 100% tailored training built around travel and work hours, personal nutrition targets, fortnightly video check-ins, and direct priority messaging in the WRK Training App. Billed on the same company invoice.
             </p>
           </div>
 

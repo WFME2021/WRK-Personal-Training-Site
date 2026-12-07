@@ -168,8 +168,8 @@ const run = async () => {
         desc = planMatch.shortText;
       }
     } else if (url === '/corporate-wellness') {
-      title = "Corporate Wellness NZ | WRK Workplace Health & Performance";
-      desc = "Practical corporate wellness for NZ teams of 15 to 300+ staff. Strength plans, weekly Q&A, and private team hubs in the WRK Health App to reduce sick leave.";
+      title = "Corporate Wellness Christchurch & NZ | 12-Week Team Pilot | WRK";
+      desc = "Cut employee sick leave and boost team energy across Christchurch and NZ. 12-week corporate wellness pilots from $1,490 + GST in the WRK Training App.";
     }
     
     let html = templateHtml.replace(

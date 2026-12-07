@@ -210,7 +210,7 @@ export const CORPORATE_FAQS: SchemaFaqItem[] = [
   {
     question: 'Can this work across different cities, shifts, or overseas offices?',
     answer:
-      'Yes. Everything runs inside the WRK Health App, with weekly Q&A, on-demand video workshops pinned inside your company community page, and self-paced programmes, so teams in Christchurch, Auckland, Sydney, or London get the exact same experience.',
+      'Yes. Everything runs inside the WRK Training App, with weekly Q&A, on-demand video workshops pinned inside your company community page, and self-paced programmes, so teams in Christchurch, Auckland, Sydney, or London get the exact same experience.',
   },
   {
     question: 'What if someone is a complete beginner or coming back from an injury?',
@@ -388,18 +388,74 @@ export const buildOnlineCoachingSchema = () => [
   buildFaqSchema(ONLINE_COACHING_FAQS),
 ];
 
-export const buildCorporateSchema = () => [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Service',
-    serviceType: 'Corporate Workplace Health & Strength Coaching',
-    provider: { '@id': ORGANIZATION_ID },
-    areaServed: { '@type': 'Country', name: 'New Zealand' },
-    description:
-      'Practical 12-week corporate wellness programmes delivered via the WRK Health App for New Zealand teams of 15 to 300+ staff.',
-  },
-  buildFaqSchema(CORPORATE_FAQS),
-];
+export const buildCorporateSchema = () => ({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service',
+      name: 'WRK Corporate Wellness & Workplace Strength Programme',
+      serviceType: 'Corporate Workplace Health & Strength Coaching',
+      provider: { '@id': ORGANIZATION_ID },
+      areaServed: [
+        { '@type': 'City', name: 'Christchurch' },
+        { '@type': 'AdministrativeArea', name: 'Canterbury' },
+        { '@type': 'Country', name: 'New Zealand' },
+      ],
+      description:
+        'Practical 12-week corporate wellness pilots and ongoing workplace strength, mobility, and habit programmes delivered via the WRK Training App for Christchurch and New Zealand teams.',
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'WRK Corporate Wellness Offers',
+        itemListElement: [
+          {
+            '@type': 'Offer',
+            name: '12-Week Team Pilot (15-35 staff)',
+            price: '1490.00',
+            priceCurrency: 'NZD',
+            description:
+              'Flat-fee 12-week team pilot in the WRK Training App for 15 to 35 employees (plus GST), including full programme library, weekly coach Q&A, and monthly team summaries.',
+            url: `${SITE_URL}/corporate-wellness`,
+          },
+          {
+            '@type': 'Offer',
+            name: '12-Week Team Pilot (36-60 staff)',
+            price: '2250.00',
+            priceCurrency: 'NZD',
+            description:
+              'Flat-fee 12-week team pilot in the WRK Training App for 36 to 60 employees (plus GST), including full programme library, weekly coach Q&A, and monthly team summaries.',
+            url: `${SITE_URL}/corporate-wellness`,
+          },
+          {
+            '@type': 'Offer',
+            name: 'WRK Executive & Leadership Coaching',
+            price: '250.00',
+            priceCurrency: 'NZD',
+            priceSpecification: {
+              '@type': 'UnitPriceSpecification',
+              price: '250.00',
+              priceCurrency: 'NZD',
+              unitText: 'month',
+            },
+            description:
+              'Optional 1-on-1 custom coaching add-on for business owners, senior leaders, or return-to-work staff in the WRK Training App ($250 + GST per month per leader).',
+            url: `${SITE_URL}/corporate-wellness`,
+          },
+        ],
+      },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: CORPORATE_FAQS.map((item) => ({
+        '@type': 'Question',
+        name: sanitizePlainText(item.question),
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: sanitizePlainText(item.answer),
+        },
+      })),
+    },
+  ],
+});
 
 export const buildToolkitSchema = () => [
   {

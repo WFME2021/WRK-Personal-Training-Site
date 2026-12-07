@@ -60,7 +60,7 @@ Do not duplicate pages under two URLs or index deprecated aliases in `sitemap.xm
 | `/programs` | `pages/Programs.tsx` | WRK Training Programmes | `Training Programmes \| 1:1 & App Plans \| WRK Personal Training` |
 | `/glp-1` | `pages/Glp1Hub.tsx` | GLP-1 Strength Training | `GLP-1 Strength Training & Muscle Support \| WRK Personal Training` |
 | `/toolkit` | `pages/Toolkit.tsx` | GLP-1 Workout Toolkit | `GLP-1 Workout Toolkit ($29 NZD) \| WRK Training App` |
-| `/corporate-wellness` | `pages/Corporate.tsx` | Corporate Wellness NZ | `Corporate Wellness NZ \| WRK Workplace Health & Performance` |
+| `/corporate-wellness` | `pages/Corporate.tsx` | Corporate Wellness Christchurch | `Corporate Wellness Christchurch & NZ \| 12-Week Team Pilot \| WRK` |
 | `/for-referrers` | `pages/ForReferrers.tsx` | Exercise Referral Partner | `Exercise Referral Partner for Clinicians \| WRK Personal Training` |
 | `/summer-momentum` | `pages/SummerMomentum.tsx` | GLP-1 Summer Training Plan | `GLP-1 Summer Training Plan \| 6-Week Intake \| WRK` |
 | `/book` | `pages/Contact.tsx` | Book Personal Training Intro Chat | `Book Personal Training Intro Chat \| WRK Christchurch & Online` |
@@ -106,4 +106,17 @@ Managed centrally in `/src/data/blogSeoOverrides.ts` and rendered via `/componen
 | `/blog/how-often-should-you-train-for-fat-loss` | How Often Should You Train for Fat Loss | `How Often Should You Train for Fat Loss? \| Realistic Weekly Plan` | `How Often Should You Train for Fat Loss? (Realistic Weekly Plan)` | `Browse All 10 Programmes` -> `/plans` |
 | `/blog/personal-trainer-christchurch-what-to-look-for` | Personal Trainer in Christchurch | `How to Choose a Personal Trainer in Christchurch \| 2026 Buyer Guide` | `How to Choose a Personal Trainer in Christchurch (What Actually Matters)` | `Explore 1-on-1 Training in Christchurch` -> `/personal-training` |
 | `/blog/is-a-personal-trainer-worth-it` | Is a Personal Trainer Worth It | `Is a Personal Trainer Worth It? \| Honest Cost vs Results Breakdown` | `Is a Personal Trainer Worth It? Honest Cost vs Results Breakdown` | `Book a Free 15-Min Chat` -> `/book` |
+
+---
+
+## 6. Planned Q1 2027 B2B Corporate Wellness Article Targets
+
+These four New Zealand B2B articles are logged as planned Q1 2027 editorial targets supporting `/corporate-wellness` (using unified `WRK Training App` naming, NZ English, zero em dashes, and non-clinical scope):
+
+| Planned Route (`/blog/:slug`) | Focus Topic | Primary CTA Target |
+| :--- | :--- | :--- |
+| `/blog/reduce-employee-sick-days-nz-workplace-wellness` | Reducing employee absenteeism and sick-day costs across NZ teams | `/corporate-wellness` |
+| `/blog/workplace-wellness-trades-field-staff-nz` | Practical strength and injury-resilience routines for trades and field crews | `/corporate-wellness` |
+| `/blog/corporate-wellness-programmes-christchurch-2027` | Christchurch workplace strength and wellbeing programmes for local employers | `/corporate-wellness` |
+| `/blog/health-and-safety-wellbeing-initiatives-nz` | Supporting workplace Health & Safety and fatigue reduction without generic gym perks | `/corporate-wellness` |
 
