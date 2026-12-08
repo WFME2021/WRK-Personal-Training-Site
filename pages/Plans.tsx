@@ -66,6 +66,16 @@ export const Plans: React.FC = () => {
           <p className="text-sm sm:text-base text-forest/85 leading-relaxed">
             Practical 6- to 12-week programmes built from 20+ years on the gym floor. Every plan is capped at 3 or 4 sessions per week, delivered via The WRK Training App, with video demos, a 7-day example meal plan with swaps, and scheduled weekly guidance notes.
           </p>
+          <p className="text-sm sm:text-base text-forest/85 leading-relaxed mt-3">
+            <a
+              href="https://wrkpersonaltraining.mypthub.net/p/234622"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold underline underline-offset-2 hover:opacity-80"
+            >
+              Free: 7 Core Combos
+            </a>
+          </p>
         </div>
         {PLAN_GROUPS.map((group) => {
           const groupPlans = SELF_GUIDED_PLANS.filter((plan) => plan.group === group);
