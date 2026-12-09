@@ -6,6 +6,7 @@ import { AppPreviewStrip } from '../components/AppPreviewStrip';
 import { ENABLE_SUMMER_MOMENTUM } from '../constants';
 import { useContent } from '../context/ContentContext';
 import { getAppScreens } from '../src/data/appScreens';
+import { trackAssessmentCtaClick, trackGlp1ToolkitClick } from '../utils/analytics';
 
 interface PillarItem {
   index: string;
@@ -214,6 +215,7 @@ export const Glp1Hub: React.FC = () => {
 
             <Link
               to="/assessment"
+              onClick={() => trackAssessmentCtaClick()}
               className="w-full sm:w-auto inline-flex items-center justify-center bg-[#C6E24A] text-[#18181B] hover:brightness-95 border border-[#18181B]/15 rounded-lg px-7 py-3.5 text-sm font-bold tracking-tight transition-all shadow-lg whitespace-nowrap"
             >
               <span>Take the 2-Min Assessment</span>
@@ -351,6 +353,10 @@ export const Glp1Hub: React.FC = () => {
               <div className="pt-4 border-t border-forest/15 mt-auto">
                 <Link
                   to={card.to}
+                  onClick={() => {
+                    if (card.to === '/assessment') trackAssessmentCtaClick();
+                    if (card.to === '/toolkit') trackGlp1ToolkitClick();
+                  }}
                   className={`w-full inline-flex items-center justify-center rounded-xl px-5 py-3.5 text-xs sm:text-sm font-semibold tracking-wide transition-all whitespace-nowrap ${
                     card.highlight
                       ? 'bg-citron text-forest hover:brightness-95 border border-forest/20 shadow-sm'

@@ -18,7 +18,7 @@ export const Privacy: React.FC = () => {
           compact
           eyebrow="WRK PERSONAL TRAINING · POLICIES"
           title="Privacy Policy"
-          subtitle="Last updated: 11 March 2026"
+          subtitle="Last updated: 9 December 2026"
         />
 
         <section className="pt-12 pb-20 px-6 max-w-3xl mx-auto">
@@ -66,8 +66,8 @@ export const Privacy: React.FC = () => {
               <ul className="list-disc pl-6 mt-4 space-y-2">
                 <li>website hosting and analytics providers</li>
                 <li>email marketing / newsletter tools</li>
-                <li>coaching/app platforms used to deliver programmes</li>
-                <li>payment processors (e.g., Stripe) where applicable</li>
+                <li>coaching and training app delivery tools</li>
+                <li>secure payment processors where applicable</li>
               </ul>
               <p className="mt-4">These providers are expected to protect your data.</p>
             </div>
@@ -95,7 +95,7 @@ export const Privacy: React.FC = () => {
 
             <div>
               <h2 className="text-2xl font-bold text-forest mb-4">8) Cookies and analytics</h2>
-              <p>We may use cookies/analytics to understand how people use the site and to improve it. You can control cookies via your browser settings.</p>
+              <p>We use Google Analytics 4 (GA4) and standard browser cookies to understand anonymised site usage, page visits, and key interactions (such as assessment completions and resource downloads) so we can improve the clarity and usefulness of our coaching resources. We do not send personally identifiable health notes or sensitive form inputs in analytics events. You can control or block analytics cookies at any time via your browser settings or browser privacy extensions.</p>
             </div>
 
             <div>

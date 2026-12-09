@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { useLocation, Link } from 'react-router-dom';
 import { SeoHead } from '../components/SeoHead';
 import { PageHeroBanner } from '../components/PageHeroBanner';
+import { trackAssessmentCtaClick } from '../utils/analytics';
 
 export const Resources: React.FC = () => {
   const location = useLocation();
@@ -204,6 +205,7 @@ export const Resources: React.FC = () => {
               </Link>
               <Link
                 to="/assessment"
+                onClick={() => trackAssessmentCtaClick()}
                 className="bg-citron hover:brightness-95 text-forest border border-forest/20 font-sans font-bold text-xs uppercase tracking-widest px-6 py-4 rounded-md transition-all shadow-sm w-full sm:w-auto text-center"
               >
                 Take the 2-Minute Fitness Assessment →

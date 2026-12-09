@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Smartphone, User, BookOpen, CheckCircle, ArrowRight } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
 import { PageHeroBanner } from '../components/PageHeroBanner';
+import { trackGlp1ToolkitClick } from '../utils/analytics';
 
 export const Services: React.FC = () => {
   useEffect(() => {
@@ -200,6 +201,7 @@ export const Services: React.FC = () => {
             </div>
             <Link 
               to="/toolkit"
+              onClick={() => trackGlp1ToolkitClick()}
               className="inline-flex items-center justify-center w-full bg-cream hover:bg-forest hover:text-cream text-forest border border-forest/25 px-6 py-4 rounded-xl font-medium transition-colors text-[16px]"
             >
               Get the GLP-1 Toolkit

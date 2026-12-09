@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { ENABLE_SUMMER_MOMENTUM } from '../constants';
 import { Footer } from './Footer';
+import { trackCorporateEnquiryClick } from '../utils/analytics';
 
 const SUMMER_BANNER_DISMISSED_KEY = 'wrk_summer_momentum_banner_dismissed';
 
@@ -55,6 +56,10 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   }, []);
 
   const handleDiscoveryNavClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    trackCorporateEnquiryClick({
+      action: 'nav_cta_clicked',
+      source_page: typeof window !== 'undefined' ? window.location.pathname : '/corporate-wellness',
+    });
     if (isCorporatePage) {
       e.preventDefault();
       setIsMenuOpen(false);

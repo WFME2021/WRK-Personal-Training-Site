@@ -3,6 +3,7 @@ import { SeoHead } from '../components/SeoHead';
 import { PageHeroBanner } from '../components/PageHeroBanner';
 import { Smartphone, Check, ChevronDown, CheckCircle2, XCircle, ShieldCheck, Quote, ChevronLeft, ChevronRight } from 'lucide-react';
 import { TOOLKIT_FAQS, buildToolkitSchema } from '../src/data/seoSchemas';
+import { trackGlp1ToolkitClick, trackWrkAppClick } from '../utils/analytics';
 
 export const Toolkit: React.FC = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -132,6 +133,10 @@ export const Toolkit: React.FC = () => {
           ctaLabel="Get Instant App Access - $29 NZD"
           ctaHref={checkoutUrl}
           ctaExternal
+          ctaOnClick={() => {
+            trackGlp1ToolkitClick();
+            trackWrkAppClick({ destination: 'glp1_toolkit' });
+          }}
           microTrust="One-off payment. Instant iOS and Android app login."
           rightSlot={
             <div className="bg-quiet/95 rounded-2xl p-4 sm:p-6 border border-cream/25 shadow-xl flex flex-col items-center justify-center relative overflow-hidden">
@@ -459,6 +464,10 @@ export const Toolkit: React.FC = () => {
                 href={checkoutUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => {
+                  trackGlp1ToolkitClick();
+                  trackWrkAppClick({ destination: 'glp1_toolkit' });
+                }}
                 className="bg-cream text-forest hover:bg-quiet w-full py-4 text-center rounded-md font-semibold text-xs uppercase tracking-widest block transition-colors shadow-sm"
               >
                 Get Instant App Access - $29 NZD

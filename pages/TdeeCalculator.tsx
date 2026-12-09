@@ -4,6 +4,7 @@ import { SeoHead } from '../components/SeoHead';
 import { PageHeroBanner } from '../components/PageHeroBanner';
 import { FatLossFoundationsLeadMagnet } from '../components/FatLossFoundationsLeadMagnet';
 import { Calculator, ArrowRight, ArrowLeft, RotateCcw, AlertCircle } from 'lucide-react';
+import { trackAssessmentCtaClick } from '../utils/analytics';
 
 const ACTIVITY_MULTIPLIERS = {
   sedentary: 1.20,
@@ -395,6 +396,7 @@ export const TdeeCalculator: React.FC = () => {
             <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
               <Link 
                 to="/assessment" 
+                onClick={() => trackAssessmentCtaClick()}
                 className="inline-flex items-center justify-center bg-citron text-forest hover:brightness-95 border border-forest/20 px-6 py-3 rounded-xl font-semibold text-[14px] transition-all w-full sm:w-auto"
               >
                 Take the Free GLP-1 Assessment

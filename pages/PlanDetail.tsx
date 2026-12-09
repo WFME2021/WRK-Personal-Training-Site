@@ -17,6 +17,7 @@ import { AppPreviewStrip } from '../components/AppPreviewStrip';
 import { getAppScreens } from '../src/data/appScreens';
 import { getPlanBySlug } from '../src/data/selfGuidedPlans';
 import { buildFaqSchema } from '../src/data/seoSchemas';
+import { trackDiyProgrammeClick, trackWrkAppClick } from '../utils/analytics';
 
 export const PlanDetail: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -166,6 +167,10 @@ export const PlanDetail: React.FC = () => {
                 <a
                   href={plan.checkoutUrl}
                   target="_self"
+                  onClick={() => {
+                    trackDiyProgrammeClick(plan.title);
+                    trackWrkAppClick({ destination: 'diy_programme', programme_name: plan.title });
+                  }}
                   className="w-full inline-flex items-center justify-center bg-citron text-forest hover:brightness-95 border border-forest/25 px-6 py-3.5 text-base sm:text-xs font-semibold sm:uppercase sm:tracking-widest rounded-md transition-all shadow-sm whitespace-nowrap"
                 >
                   View and buy
@@ -378,6 +383,10 @@ export const PlanDetail: React.FC = () => {
           <a
             href={plan.checkoutUrl}
             target="_self"
+            onClick={() => {
+              trackDiyProgrammeClick(plan.title);
+              trackWrkAppClick({ destination: 'diy_programme', programme_name: plan.title });
+            }}
             className="shrink-0 inline-flex items-center justify-center bg-citron text-forest border border-forest/25 px-4 py-2.5 rounded-md text-xs font-semibold uppercase tracking-wider whitespace-nowrap shadow-sm"
           >
             View and buy →

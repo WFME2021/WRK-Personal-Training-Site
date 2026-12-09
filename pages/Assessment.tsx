@@ -6,7 +6,11 @@ import { PageHeroBanner } from '../components/PageHeroBanner';
 import { ASSESSMENT_QUESTIONS } from '../assessment/questions';
 import { calculateAssessmentResult } from '../assessment/scoring';
 import { AssessmentResult } from '../assessment/types';
-import { trackEvent } from '../utils/analytics';
+import {
+  trackEvent,
+  trackAssessmentSubmitted,
+  trackGlp1ToolkitClick,
+} from '../utils/analytics';
 import { ENABLE_SUMMER_MOMENTUM } from '../constants';
 
 export const Assessment: React.FC = () => {
@@ -81,6 +85,7 @@ export const Assessment: React.FC = () => {
       const data = await response.json();
       if (!response.ok || data.success !== true) throw new Error('Delivery failed');
       trackEvent('assessment_completed', { event_category: 'engagement_lead' });
+      trackAssessmentSubmitted({ event_category: 'engagement_lead' });
     } catch {
       setSubmitError('Your results are shown below, but could not be sent to Hayden. Please try the priority review button or email info@wrkpersonaltraining.co.nz.');
     } finally {
@@ -486,7 +491,11 @@ export const Assessment: React.FC = () => {
                 <div className="pt-4 border-t border-white/10 max-w-lg mx-auto">
                   <p className="text-xs text-sand-200/70">
                     Prefer self-directed guidance?{' '}
-                    <Link to="/toolkit" className="underline hover:text-white transition-colors">
+                    <Link
+                      to="/toolkit"
+                      onClick={() => trackGlp1ToolkitClick()}
+                      className="underline hover:text-white transition-colors"
+                    >
                       Explore the $29 Self-Directed GLP-1 Tool Kit →
                     </Link>
                   </p>
@@ -533,6 +542,7 @@ export const Assessment: React.FC = () => {
             </p>
             <Link
               to="/toolkit"
+              onClick={() => trackGlp1ToolkitClick()}
               className="inline-flex items-center justify-center bg-spruce-800 hover:bg-spruce-900 text-sand-50 font-semibold text-xs uppercase tracking-widest px-6 py-3.5 rounded-md transition-colors shadow-sm"
             >
               Get the $29 Self-Directed Tool Kit →

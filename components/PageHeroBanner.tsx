@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
+import { trackAssessmentCtaClick, trackGlp1ToolkitClick } from '../utils/analytics';
 
 interface PageHeroBannerProps {
   imageSrc: string;
@@ -84,7 +85,16 @@ export const PageHeroBanner: React.FC<PageHeroBannerProps> = ({
     return (
       <div className={`mt-6 ${isCentered ? 'flex flex-col items-center' : 'flex flex-col items-start'}`}>
         {ctaLabel && ctaTo && (
-          <Link to={ctaTo} target="_self" className={ctaButtonClass}>
+          <Link
+            to={ctaTo}
+            target="_self"
+            onClick={() => {
+              if (ctaTo === '/assessment') trackAssessmentCtaClick();
+              if (ctaTo === '/toolkit') trackGlp1ToolkitClick();
+              ctaOnClick?.();
+            }}
+            className={ctaButtonClass}
+          >
             <span>{ctaLabel}</span>
             <ArrowRight className="w-4 h-4 ml-2 shrink-0" />
           </Link>
@@ -94,6 +104,7 @@ export const PageHeroBanner: React.FC<PageHeroBannerProps> = ({
             href={ctaHref}
             target={ctaExternal ? '_blank' : undefined}
             rel={ctaExternal ? 'noopener noreferrer' : undefined}
+            onClick={() => ctaOnClick?.()}
             className={ctaButtonClass}
           >
             <span>{ctaLabel}</span>

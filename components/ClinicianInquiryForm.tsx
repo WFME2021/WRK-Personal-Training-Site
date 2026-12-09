@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { CheckCircle2, Send, AlertCircle, Loader2 } from 'lucide-react';
-import { trackEvent } from '../utils/analytics';
+import { trackEvent, trackReferrerResourceClick } from '../utils/analytics';
 
 interface ClinicianFormData {
   clinicianName: string;
@@ -79,6 +79,9 @@ ${formData.clinicalNote.trim() || '(No additional note provided)'}`,
         event_category: 'b2b_referral',
         request_type: formData.requestType,
       });
+      if (formData.requestType.includes('DLE')) {
+        trackReferrerResourceClick('dle_cards');
+      }
 
       setSubmittedClinician(formData.clinicianName.trim());
       setStatus('success');

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { SeoHead } from '../components/SeoHead';
 import { PageHeroBanner } from '../components/PageHeroBanner';
 import { Dna, Droplet, Calculator, ArrowRight, Sparkles } from 'lucide-react';
+import { trackAssessmentCtaClick } from '../utils/analytics';
 
 export const ToolsIndex: React.FC = () => {
   useEffect(() => {
@@ -226,6 +227,7 @@ export const ToolsIndex: React.FC = () => {
           <div className="flex flex-col sm:flex-row justify-center gap-4 max-w-md mx-auto">
             <Link
               to="/assessment"
+              onClick={() => trackAssessmentCtaClick()}
               className="bg-citron text-forest hover:brightness-95 border border-forest/20 px-6 py-3.5 rounded-md font-semibold text-xs uppercase tracking-wider text-center transition-all shadow-sm"
             >
               Take the Free GLP-1 Assessment

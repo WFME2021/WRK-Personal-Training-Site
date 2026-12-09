@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { SeoHead } from '../components/SeoHead';
 import { PageHeroBanner } from '../components/PageHeroBanner';
 import { Droplet, Calculator } from 'lucide-react';
+import { trackAssessmentCtaClick } from '../utils/analytics';
 
 export const HydrationCalculator: React.FC = () => {
   useEffect(() => {
@@ -544,6 +545,7 @@ export const HydrationCalculator: React.FC = () => {
               </Link>
               <Link 
                 to="/assessment" 
+                onClick={() => trackAssessmentCtaClick()}
                 className="inline-flex items-center justify-center bg-white border border-neutral-200 hover:border-[#8A9A86] text-[#2C3539] px-6 py-3 rounded-xl font-medium text-[14px] transition-colors w-full sm:w-auto"
               >
                 Take the Free GLP-1 Assessment

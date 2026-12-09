@@ -33,6 +33,21 @@ import { Corporate } from './pages/Corporate';
 import { ENABLE_SUMMER_MOMENTUM, ENABLE_SELF_GUIDED_PLANS } from './constants';
 import { ContentProvider } from './context/ContentContext';
 import { ThemeProvider } from './context/ThemeContext';
+import { initAnalytics, trackPageView } from './utils/analytics';
+
+const RouteTracker: React.FC = () => {
+  const { pathname, search } = useLocation();
+
+  React.useEffect(() => {
+    initAnalytics();
+  }, []);
+
+  React.useEffect(() => {
+    trackPageView(`${pathname}${search}`);
+  }, [pathname, search]);
+
+  return null;
+};
 
 export const ScrollToTop = () => {
   const { pathname, hash } = useLocation();
@@ -134,6 +149,7 @@ console.log("App mounted, initialData length:", initialData?.blogs?.length);
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Layout>
+        <RouteTracker />
       </ContentProvider>
     </ThemeProvider>
   );

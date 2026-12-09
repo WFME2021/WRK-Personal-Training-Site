@@ -10,6 +10,11 @@ import {
   SELF_GUIDED_PLANS,
   SelfGuidedPlan,
 } from '../src/data/selfGuidedPlans';
+import {
+  trackDiyProgrammeClick,
+  trackGlp1ToolkitClick,
+  trackWrkAppClick,
+} from '../utils/analytics';
 
 const PlanArtwork: React.FC<{ plan: SelfGuidedPlan }> = ({ plan }) => {
   const [hasError, setHasError] = useState(false);
@@ -71,6 +76,7 @@ export const Plans: React.FC = () => {
               href="https://wrkpersonaltraining.mypthub.net/p/234622"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackWrkAppClick({ destination: 'free_7_core_combos' })}
               className="font-semibold underline underline-offset-2 hover:opacity-80"
             >
               Free: 7 Core Combos
@@ -100,6 +106,7 @@ export const Plans: React.FC = () => {
                       <Link
                         to={`/plans/${plan.slug}`}
                         target="_self"
+                        onClick={() => trackDiyProgrammeClick(plan.title)}
                         className="block aspect-video w-full bg-cream border-b border-forest/10 overflow-hidden"
                       >
                         <PlanArtwork plan={plan} />
@@ -109,6 +116,7 @@ export const Plans: React.FC = () => {
                         <Link
                           to={`/plans/${plan.slug}`}
                           target="_self"
+                          onClick={() => trackDiyProgrammeClick(plan.title)}
                           className="font-serif text-xl sm:text-2xl text-forest font-semibold leading-snug hover:opacity-80 transition-opacity block"
                         >
                           {plan.title}
@@ -128,6 +136,7 @@ export const Plans: React.FC = () => {
                       <Link
                         to={`/plans/${plan.slug}`}
                         target="_self"
+                        onClick={() => trackDiyProgrammeClick(plan.title)}
                         className="w-full inline-flex items-center justify-center bg-citron text-forest hover:brightness-95 border border-forest/20 px-4 py-3 text-xs font-semibold uppercase tracking-wider rounded-md transition-all shadow-sm whitespace-nowrap"
                       >
                         View package
@@ -176,6 +185,7 @@ export const Plans: React.FC = () => {
             <Link
               to="/toolkit"
               target="_self"
+              onClick={() => trackGlp1ToolkitClick()}
               className="shrink-0 inline-flex items-center justify-center bg-forest text-cream hover:bg-forest-deep rounded-md px-5 py-3 text-xs font-semibold uppercase tracking-wider transition-colors whitespace-nowrap"
             >
               View GLP-1 Toolkit

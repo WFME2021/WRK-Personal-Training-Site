@@ -9,6 +9,7 @@ import { useContent } from '../context/ContentContext';
 import type { BlogPost as BlogPostData } from '../data/blogs';
 import { BLOG_SEO_OVERRIDES } from '../src/data/blogSeoOverrides';
 import { buildBlogPostSchema } from '../src/data/seoSchemas';
+import { trackAssessmentCtaClick, trackGlp1ToolkitClick } from '../utils/analytics';
 
 // Preserve the existing published guide when the live CMS omits its record.
 const recoveredGuide: BlogPostData = {
@@ -386,6 +387,11 @@ export const BlogPost: React.FC = () => {
                 </p>
                 <Link
                   to={post.ctaLink || "/assessment"}
+                  onClick={() => {
+                    const target = post.ctaLink || "/assessment";
+                    if (target === '/assessment') trackAssessmentCtaClick();
+                    if (target === '/toolkit') trackGlp1ToolkitClick();
+                  }}
                   className="bg-citron text-forest hover:brightness-95 border border-forest/20 px-6 py-3 rounded-md text-xs font-semibold uppercase tracking-wider inline-block transition-all shadow-sm"
                 >
                   Take the Free Assessment

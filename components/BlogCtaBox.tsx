@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
+import { trackAssessmentCtaClick, trackGlp1ToolkitClick } from '../utils/analytics';
 
 export interface BlogCtaBoxProps {
   eyebrow: string;
@@ -33,6 +34,10 @@ export const BlogCtaBox: React.FC<BlogCtaBoxProps> = ({
       </p>
       <Link
         to={ctaHref}
+        onClick={() => {
+          if (ctaHref === '/assessment') trackAssessmentCtaClick();
+          if (ctaHref === '/toolkit') trackGlp1ToolkitClick();
+        }}
         className="inline-flex items-center gap-2 bg-[#C6E24A] hover:brightness-95 text-[#18181B] font-semibold text-xs sm:text-sm px-5 py-3 rounded-lg transition-all shadow-xs"
       >
         <span>{ctaText}</span>

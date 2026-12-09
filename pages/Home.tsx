@@ -6,6 +6,7 @@ import { Testimonials } from '../components/Testimonials';
 import { ENABLE_SUMMER_MOMENTUM } from '../constants';
 import { FindYourFit } from '../src/components/FindYourFit';
 import { HOME_FAQS, buildFaqSchema } from '../src/data/seoSchemas';
+import { trackAssessmentCtaClick } from '../utils/analytics';
 
 interface AccordionItemProps {
   question: string;
@@ -214,6 +215,7 @@ export const Home: React.FC = () => {
               <div className="pt-5 mt-6 border-t border-forest/10">
                 <Link
                   to="/assessment"
+                  onClick={() => trackAssessmentCtaClick()}
                   className="inline-flex items-center text-xs sm:text-sm font-semibold text-forest hover:opacity-75 transition-opacity"
                 >
                   Take the 2-min GLP-1 assessment <ArrowRight className="w-4 h-4 ml-1.5" />
@@ -455,6 +457,7 @@ export const Home: React.FC = () => {
             </Link>
             <Link
               to="/assessment"
+              onClick={() => trackAssessmentCtaClick()}
               className="w-full sm:w-auto inline-flex items-center justify-center bg-forest-deep/60 hover:bg-forest-deep text-cream border border-cream/30 font-semibold text-sm rounded-md px-6 py-3.5 transition-colors"
             >
               Take the 2-Min GLP-1 Score

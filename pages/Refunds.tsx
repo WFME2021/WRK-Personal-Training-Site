@@ -41,7 +41,7 @@ export const Refunds: React.FC = () => {
               <h2 className="text-2xl font-bold text-forest mb-4">3) $29 Self-Directed GLP-1 Tool Kit (one-time payment - NZD $29)</h2>
               <p className="font-bold text-forest mb-2">7-day conditional refund policy:</p>
               <p>You may request a refund within 7 days of purchase if you have not downloaded the digital toolkit materials or accessed the resource files. Due to the immediate delivery of digital goods, downloaded assets are non-refundable.</p>
-              <p className="mt-4 text-sm italic">Note: Payment processing and secure download links are handled via Stripe.</p>
+              <p className="mt-4 text-sm italic">Note: Payment processing and secure download links are handled via our secure online payment processor.</p>
               <p className="mt-4">To request a refund, contact us via the Contact page with your purchase email and the date of purchase.</p>
             </div>
 

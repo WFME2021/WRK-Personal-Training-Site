@@ -86,7 +86,7 @@ export const Terms: React.FC = () => {
 
             <div>
               <h2 className="text-2xl font-bold text-forest mb-4">9) Digital services and third-party platforms</h2>
-              <p>Some services may be delivered through third-party platforms (e.g., training app providers, payment processors). Your use of those platforms may be subject to their own terms. For example, the $29 Self-Directed GLP-1 Tool Kit purchase and digital downloads are delivered securely online and processed via Stripe.</p>
+              <p>Some services may be delivered through third-party infrastructure (such as the WRK training app and secure online payment processing). Your use of those services may be subject to applicable checkout and service terms. For example, the $29 Self-Directed GLP-1 Tool Kit purchase and digital downloads are delivered securely online and processed via our secure payment processor.</p>
             </div>
 
             <div>

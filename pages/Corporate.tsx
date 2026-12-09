@@ -17,7 +17,7 @@ import {
 import { SeoHead } from '../components/SeoHead';
 import { AppPreviewStrip } from '../components/AppPreviewStrip';
 import { APP_SCREENS, getAppScreens } from '../src/data/appScreens';
-import { trackEvent } from '../utils/analytics';
+import { trackEvent, trackCorporateEnquiryClick } from '../utils/analytics';
 import { CORPORATE_FAQS, buildCorporateSchema } from '../src/data/seoSchemas';
 
 interface ComparisonRow {
@@ -255,6 +255,11 @@ export const Corporate: React.FC = () => {
         staff_band: staffBand,
         primary_focus: primaryFocus,
       });
+      trackCorporateEnquiryClick({
+        action: 'form_submitted',
+        staff_band: staffBand,
+        primary_focus: primaryFocus,
+      });
 
       setFormStatus('success');
     } catch (err: any) {
@@ -309,7 +314,10 @@ export const Corporate: React.FC = () => {
           <div className="mb-4">
             <button
               type="button"
-              onClick={() => scrollToSection('discovery-call')}
+              onClick={() => {
+                trackCorporateEnquiryClick({ action: 'hero_cta_clicked' });
+                scrollToSection('discovery-call');
+              }}
               className="bg-[#C6E24A] text-[#18181B] hover:brightness-95 font-bold text-base px-7 py-4 rounded-lg transition-all shadow-sm inline-flex items-center justify-center whitespace-nowrap cursor-pointer"
             >
               Book a 15-min Discovery Call
@@ -564,7 +572,7 @@ export const Corporate: React.FC = () => {
 
           <div className="mt-12 pt-12 border-t border-[#E4E4E7]">
             <AppPreviewStrip
-              eyebrow="INSIDE THE WRK HEALTH APP"
+              eyebrow="INSIDE THE WRK TRAINING APP"
               title="Practical tools staff actually open"
               subtitle="Built for office desks, site vehicles, and shift rosters alike. Clear programmes, daily habit check-ins, and straightforward meal guides in one place."
               items={getAppScreens(['programme-library', 'habits-macros', 'nutrition-plans'])}
@@ -832,7 +840,10 @@ export const Corporate: React.FC = () => {
 
               <button
                 type="button"
-                onClick={() => scrollToSection('discovery-call')}
+                onClick={() => {
+                  trackCorporateEnquiryClick({ action: 'pricing_cta_clicked' });
+                  scrollToSection('discovery-call');
+                }}
                 className="w-full bg-[#C6E24A] text-[#18181B] hover:brightness-95 font-bold text-base px-6 py-4 rounded-lg transition-all shadow-sm inline-flex items-center justify-center whitespace-nowrap cursor-pointer"
               >
                 Book a 15-min Discovery Call
@@ -1196,7 +1207,10 @@ export const Corporate: React.FC = () => {
       >
         <button
           type="button"
-          onClick={() => scrollToSection('discovery-call')}
+          onClick={() => {
+            trackCorporateEnquiryClick({ action: 'sticky_cta_clicked' });
+            scrollToSection('discovery-call');
+          }}
           className="w-full bg-[#C6E24A] text-[#18181B] hover:brightness-95 font-bold text-sm px-5 py-3 rounded-lg transition-all shadow-sm inline-flex items-center justify-center whitespace-nowrap cursor-pointer"
         >
           Book a 15-min Discovery Call

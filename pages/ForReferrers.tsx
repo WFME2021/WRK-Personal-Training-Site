@@ -3,6 +3,7 @@ import { SeoHead } from '../components/SeoHead';
 import { Copy, Check, Download, ShieldCheck, CheckCircle2, Phone, Mail, Clock, MapPin, Building } from 'lucide-react';
 import { ClinicianInquiryForm } from '../components/ClinicianInquiryForm';
 import { buildForReferrersSchema } from '../src/data/seoSchemas';
+import { trackReferrerResourceClick } from '../utils/analytics';
 
 export const ForReferrers: React.FC = () => {
   const [copiedOption, setCopiedOption] = useState<'A' | 'B' | null>(null);
@@ -72,6 +73,7 @@ export const ForReferrers: React.FC = () => {
                 download="Protecting Muscle on GLP-1 - Patient Guide _ WRK Personal Training.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackReferrerResourceClick('a4_handout')}
                 className="bg-[#C6E24A] hover:brightness-95 text-[#18181B] px-7 py-3.5 rounded-md text-xs uppercase tracking-widest font-semibold inline-flex items-center gap-2 transition-all shadow-sm justify-center"
               >
                 <Download size={14} />
@@ -99,6 +101,7 @@ export const ForReferrers: React.FC = () => {
               </p>
               <a
                 href="#clinician-inquiry"
+                onClick={() => trackReferrerResourceClick('dle_cards')}
                 className="border border-cream/35 text-cream hover:bg-forest-deep/60 px-5 py-2.5 rounded-md text-xs uppercase tracking-widest font-semibold inline-flex items-center gap-2 transition-colors shrink-0 justify-center"
               >
                 <span>Request DLE Cards for Clinic</span>
@@ -235,6 +238,7 @@ export const ForReferrers: React.FC = () => {
                     download="Protecting Muscle on GLP-1 - Patient Guide _ WRK Personal Training.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackReferrerResourceClick('a4_handout')}
                     className="inline-flex items-center justify-center gap-2 bg-forest hover:bg-forest-deep text-cream px-5 py-3.5 rounded-md font-semibold uppercase tracking-wider text-xs transition-colors shadow-xs"
                   >
                     <Download size={15} />
@@ -255,6 +259,7 @@ export const ForReferrers: React.FC = () => {
                   </div>
                   <a
                     href="#clinician-inquiry"
+                    onClick={() => trackReferrerResourceClick('dle_cards')}
                     className="inline-flex items-center justify-center gap-2 bg-quiet hover:bg-forest hover:text-cream text-forest border border-forest/20 px-5 py-3.5 rounded-md font-semibold uppercase tracking-wider text-xs transition-colors shadow-xs"
                   >
                     <span>Request Free 25-Pack (DLE) →</span>

@@ -16,7 +16,12 @@ import {
   MYPTHUB_FREE_STARTER_URL,
   isCheckoutUrlConfigured,
 } from '../../constants';
-import { trackEvent } from '../../utils/analytics';
+import {
+  trackEvent,
+  trackAssessmentCtaClick,
+  trackGlp1ToolkitClick,
+  trackWrkAppClick,
+} from '../../utils/analytics';
 
 type PriorityId = 'glp1' | 'strength40' | 'restarting' | 'running';
 type LocationId = 'addington' | 'gym' | 'home';
@@ -456,6 +461,7 @@ export const FindYourFit: React.FC<FindYourFitProps> = ({ context = 'home' }) =>
                     </Link>
                     <Link
                       to="/assessment"
+                      onClick={() => trackAssessmentCtaClick()}
                       className="w-full sm:w-auto inline-flex items-center justify-center bg-cream hover:bg-forest hover:text-cream text-forest border border-forest/25 px-5 py-3.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors"
                     >
                       Take the 2-Min GLP-1 Muscle &amp; Protein Score →
@@ -465,12 +471,14 @@ export const FindYourFit: React.FC<FindYourFitProps> = ({ context = 'home' }) =>
                   <>
                     <Link
                       to="/assessment"
+                      onClick={() => trackAssessmentCtaClick()}
                       className="w-full sm:w-auto inline-flex items-center justify-center bg-citron text-forest hover:brightness-95 border border-forest/25 px-6 py-3.5 rounded-xl text-sm font-semibold tracking-tight transition-all shadow-sm"
                     >
                       Take the 2-Min GLP-1 Muscle &amp; Protein Score →
                     </Link>
                     <Link
                       to="/toolkit"
+                      onClick={() => trackGlp1ToolkitClick()}
                       className="w-full sm:w-auto inline-flex items-center justify-center bg-cream hover:bg-forest hover:text-cream text-forest border border-forest/25 px-5 py-3.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors"
                     >
                       Explore the $29 GLP-1 App Toolkit →
@@ -553,7 +561,7 @@ export const FindYourFit: React.FC<FindYourFitProps> = ({ context = 'home' }) =>
                         starterBoxIsPrimary ? 'text-cream' : 'text-forest'
                       }`}
                     >
-                      Want to test-drive how WRK coaching feels first? Unlock a Free 7-Day Starter Experience inside the WRK app (My PT Hub).
+                      Want to test-drive how WRK coaching feels first? Unlock a Free 7-Day Starter Experience inside the WRK training app.
                     </p>
                   </div>
                 </div>
@@ -655,8 +663,8 @@ export const FindYourFit: React.FC<FindYourFitProps> = ({ context = 'home' }) =>
                       }`}
                     >
                       {starterUrlConfigured
-                        ? 'Your My PT Hub starter access is unlocked below and we have sent a copy to your inbox.'
-                        : 'Your request is confirmed. Check your inbox shortly for your personal My PT Hub starter invite link.'}
+                        ? 'Your WRK training app starter access is unlocked below and we have sent a copy to your inbox.'
+                        : 'Your request is confirmed. Check your inbox shortly for your personal WRK training app starter invite link.'}
                     </p>
                   </div>
                 </div>
@@ -666,6 +674,7 @@ export const FindYourFit: React.FC<FindYourFitProps> = ({ context = 'home' }) =>
                     href={MYPTHUB_FREE_STARTER_URL}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackWrkAppClick({ destination: 'free_starter_pass' })}
                     className="shrink-0 inline-flex items-center justify-center bg-citron text-forest hover:brightness-95 border border-forest/20 px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap shadow-sm"
                   >
                     Open WRK App Pass

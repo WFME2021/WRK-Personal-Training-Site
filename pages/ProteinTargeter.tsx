@@ -4,6 +4,7 @@ import { SeoHead } from '../components/SeoHead';
 import { PageHeroBanner } from '../components/PageHeroBanner';
 import { FatLossFoundationsLeadMagnet } from '../components/FatLossFoundationsLeadMagnet';
 import { Dna, Calculator } from 'lucide-react';
+import { trackAssessmentCtaClick } from '../utils/analytics';
 
 export const ProteinTargeter: React.FC = () => {
   useEffect(() => {
@@ -292,6 +293,7 @@ export const ProteinTargeter: React.FC = () => {
             <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
               <Link 
                 to="/assessment" 
+                onClick={() => trackAssessmentCtaClick()}
                 className="inline-flex items-center justify-center bg-citron hover:brightness-95 border border-forest/20 text-forest px-6 py-3 rounded-xl font-semibold text-[14px] transition-all w-full sm:w-auto"
               >
                 Take the Free GLP-1 Assessment

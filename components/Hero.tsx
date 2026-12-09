@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { Button } from './Button';
+import { trackAssessmentCtaClick, trackGlp1ToolkitClick } from '../utils/analytics';
 
 interface HeroProps {
   image: string;
@@ -89,7 +90,14 @@ export const Hero: React.FC<HeroProps> = ({
               
               {secondaryCta ? (
                 secondaryCta.href ? (
-                  <Link to={secondaryCta.href} className="w-full sm:w-auto flex items-center justify-center gap-3 text-cream hover:text-citron font-bold uppercase tracking-widest text-sm transition-colors mt-4 sm:mt-0">
+                  <Link
+                    to={secondaryCta.href}
+                    onClick={() => {
+                      if (secondaryCta.href === '/assessment') trackAssessmentCtaClick();
+                      if (secondaryCta.href === '/toolkit') trackGlp1ToolkitClick();
+                    }}
+                    className="w-full sm:w-auto flex items-center justify-center gap-3 text-cream hover:text-citron font-bold uppercase tracking-widest text-sm transition-colors mt-4 sm:mt-0"
+                  >
                     <div className="w-12 h-12 rounded-full bg-cream/15 border border-cream/25 flex items-center justify-center backdrop-blur-sm shrink-0">
                       <ArrowRight size={18} />
                     </div>
@@ -104,7 +112,11 @@ export const Hero: React.FC<HeroProps> = ({
                   </button>
                 )
               ) : (
-                <Link to="/assessment" className="w-full sm:w-auto flex items-center justify-center gap-3 text-cream hover:text-citron font-bold uppercase tracking-widest text-sm transition-colors mt-4 sm:mt-0">
+                <Link
+                  to="/assessment"
+                  onClick={() => trackAssessmentCtaClick()}
+                  className="w-full sm:w-auto flex items-center justify-center gap-3 text-cream hover:text-citron font-bold uppercase tracking-widest text-sm transition-colors mt-4 sm:mt-0"
+                >
                   <div className="w-12 h-12 rounded-full bg-cream/15 border border-cream/25 flex items-center justify-center backdrop-blur-sm shrink-0">
                     <ArrowRight size={18} />
                   </div>

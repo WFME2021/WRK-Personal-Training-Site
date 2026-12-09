@@ -17,6 +17,7 @@ import {
   isCheckoutUrlConfigured,
 } from '../constants';
 import { SUMMER_MOMENTUM_FAQS, buildSummerMomentumSchema } from '../src/data/seoSchemas';
+import { trackWrkAppClick } from '../utils/analytics';
 
 interface FaqItem {
   question: string;
@@ -111,7 +112,10 @@ export const SummerMomentum: React.FC = () => {
       if (noticeEl) {
         noticeEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
+      return;
     }
+
+    trackWrkAppClick({ destination: 'summer_momentum' });
   };
 
   return (
