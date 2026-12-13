@@ -6,6 +6,52 @@ export const STRIPE_SUMMER_MOMENTUM_URL = 'https://wrkpersonaltraining.mypthub.n
 
 export const ENABLE_SELF_GUIDED_PLANS = true;
 
+// Second-safeguard production release flag for WRK30 preview.
+// Always false in production builds; local preview requires non-production dev env.
+export const WRK30_PUBLIC_RELEASE = false;
+export const ENABLE_WRK30_PREVIEW = WRK30_PUBLIC_RELEASE;
+export const WRK30_ONBOARDING_URL = '#wrk30-onboarding-placeholder';
+
+declare const __WRK30_IS_PROD_BUILD__: boolean | undefined;
+
+declare global {
+  interface ImportMetaEnv {
+    readonly VITE_WRK30_PREVIEW?: string;
+  }
+}
+
+const isNonProductionRuntime = (() => {
+  if (typeof __WRK30_IS_PROD_BUILD__ !== 'undefined' && __WRK30_IS_PROD_BUILD__ === true) {
+    return false;
+  }
+  if (typeof import.meta !== 'undefined' && import.meta.env) {
+    return import.meta.env.DEV === true && import.meta.env.PROD !== true;
+  }
+  if (typeof process !== 'undefined' && process.env) {
+    return (
+      process.env.NODE_ENV !== 'production' &&
+      process.env.WRK30_DISABLE_PREVIEW !== 'true'
+    );
+  }
+  return false;
+})();
+
+const isLocalEnvPreviewRequested = (() => {
+  if (typeof __WRK30_IS_PROD_BUILD__ !== 'undefined' && __WRK30_IS_PROD_BUILD__ === true) {
+    return false;
+  }
+  if (typeof import.meta !== 'undefined' && import.meta.env) {
+    return import.meta.env.VITE_WRK30_PREVIEW === 'true';
+  }
+  if (typeof process !== 'undefined' && process.env) {
+    return process.env.VITE_WRK30_PREVIEW === 'true';
+  }
+  return false;
+})();
+
+export const IS_WRK30_PREVIEW_ACTIVE =
+  isNonProductionRuntime && (ENABLE_WRK30_PREVIEW || isLocalEnvPreviewRequested);
+
 export const MAILERLITE_STARTER_FORM_URL = '#mailerlite-starter-form-placeholder';
 export const MYPTHUB_FREE_STARTER_URL = '#mypthub-free-starter-placeholder';
 

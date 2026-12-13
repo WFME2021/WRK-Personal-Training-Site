@@ -70,8 +70,23 @@ export const Admin: React.FC = () => {
   const [editingId, setEditingId] = useState<string | null>(null); // Post ID
   const [selectedPage, setSelectedPage] = useState<keyof PageContent | null>(null); // Page Key
   
-  const [postFormData, setPostFormData] = useState<BlogPost>(() => { const saved = localStorage.getItem("wrk_blog_draft"); return saved ? JSON.parse(saved) : EMPTY_POST; });
-  useEffect(() => { localStorage.setItem("wrk_blog_draft", JSON.stringify(postFormData)); }, [postFormData]);
+  const [postFormData, setPostFormData] = useState<BlogPost>(() => {
+    if (typeof window === 'undefined') return EMPTY_POST;
+    try {
+      const saved = window.localStorage.getItem("wrk_blog_draft");
+      return saved ? JSON.parse(saved) : EMPTY_POST;
+    } catch {
+      return EMPTY_POST;
+    }
+  });
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    try {
+      window.localStorage.setItem("wrk_blog_draft", JSON.stringify(postFormData));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [postFormData]);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const imageInputRef = useRef<HTMLInputElement>(null);
 

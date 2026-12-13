@@ -1,18 +1,22 @@
 import { AssessmentData, ContactFormData } from '../types';
-import { db } from '../firebase';
-import { doc, setDoc } from 'firebase/firestore';
+import { db, handleFirestoreError, OperationType } from '../firebase';
+import { doc, setDoc } from 'firebase/firestore/lite';
 
 export const submitAssessment = async (data: { name: string; email: string; answers: Record<string, string>, composedResult: any }): Promise<{ token: string, success: boolean }> => {
   try {
     const token = crypto.randomUUID();
-    // Save to Firestore
-    await setDoc(doc(db, "assessments", token), {
-      name: data.name,
-      email: data.email,
-      answers: data.answers,
-      composedResult: data.composedResult,
-      createdAt: new Date().toISOString()
-    });
+    const assessmentPath = `assessments/${token}`;
+    try {
+      await setDoc(doc(db, "assessments", token), {
+        name: data.name,
+        email: data.email,
+        answers: data.answers,
+        composedResult: data.composedResult,
+        createdAt: new Date().toISOString()
+      });
+    } catch (firestoreError) {
+      handleFirestoreError(firestoreError, OperationType.WRITE, assessmentPath);
+    }
 
     // Push to server for MailerLite
     const response = await fetch('/api/assessment', {

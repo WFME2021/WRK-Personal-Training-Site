@@ -1,10 +1,10 @@
 import "dotenv/config";
 import express from "express";
 import { getFirestore, collection, getDocs } from 'firebase/firestore/lite';
-import { initializeApp } from 'firebase/app';
+import { initializeApp, getApps, getApp } from 'firebase/app';
 import firebaseConfig from './firebase-applet-config.json' with { type: 'json' };
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app, firebaseConfig.firestoreDatabaseId || '(default)');
+const firebaseApp = getApps().length ? getApp() : initializeApp(firebaseConfig);
+const db = getFirestore(firebaseApp, firebaseConfig.firestoreDatabaseId);
 import { createServer as createViteServer } from "vite";
 import path from "path";
 import fs from "fs";
@@ -12,7 +12,7 @@ import { assessmentData } from "./data/assessmentData.ts";
 import { calculateArchetype, calculateRecommendation } from "./services/assessmentLogic.ts";
 
 import { subscribeToNewsletter } from './services/newsletter.ts';
-import { ENABLE_SUMMER_MOMENTUM, ENABLE_SELF_GUIDED_PLANS } from './constants.ts';
+import { ENABLE_SUMMER_MOMENTUM, ENABLE_SELF_GUIDED_PLANS, IS_WRK30_PREVIEW_ACTIVE } from './constants.ts';
 import { getPlanBySlug } from './src/data/selfGuidedPlans.ts';
 import { BLOG_SEO_OVERRIDES } from './src/data/blogSeoOverrides.ts';
 import { getRoutePageSchema } from './src/data/seoSchemas.ts';
@@ -1299,7 +1299,6 @@ Resource: 14-Day Fat Loss Foundations Guide (PDF Lead Magnet)`,
   const getCachedBlogs = async () => {
     if (cachedBlogs && Date.now() - cachedBlogsTime < 60000) return cachedBlogs;
     try {
-      
       const snapshot = await getDocs(collection(db, 'blogs'));
       const blogs = [];
       snapshot.forEach(doc => {
@@ -1315,8 +1314,25 @@ Resource: 14-Day Fat Loss Foundations Guide (PDF Lead Magnet)`,
     } catch(e) {
       console.error('Error fetching blogs for SSR:', e);
       return [];
-      cachedBlogs = [];
-      return [];
+    }
+  };
+
+  let cachedPages = null;
+  let cachedPagesTime = 0;
+  const getCachedPages = async () => {
+    if (cachedPages && Date.now() - cachedPagesTime < 60000) return cachedPages;
+    try {
+      const snapshot = await getDocs(collection(db, 'pages'));
+      const pages: Record<string, any> = {};
+      snapshot.forEach(doc => {
+        pages[doc.id] = doc.data();
+      });
+      cachedPages = pages;
+      cachedPagesTime = Date.now();
+      return pages;
+    } catch (e) {
+      console.error('Error fetching pages for SSR:', e);
+      return null;
     }
   };
   
@@ -1332,7 +1348,7 @@ Resource: 14-Day Fat Loss Foundations Guide (PDF Lead Magnet)`,
       }
       
       // Inject SEO tags based on route
-      const initialBlogs = await getCachedBlogs();
+      const [initialBlogs, initialPages] = await Promise.all([getCachedBlogs(), getCachedPages()]);
       let title = "WRK Personal Training | Addington Christchurch & Online Coaching";
       let desc = "Calm, joint-friendly personal training in Addington, Christchurch and online across NZ. Build strength, energy, and lasting confidence without crowded gyms or burnout.";
       let matchedBlogPost: any = null;
@@ -1434,6 +1450,12 @@ Resource: 14-Day Fat Loss Foundations Guide (PDF Lead Magnet)`,
       } else if (pathOnly === '/corporate-wellness') {
         title = "Corporate Wellness Christchurch & NZ | 12-Week Team Pilot | WRK";
         desc = "Cut employee sick leave and boost team energy across Christchurch and NZ. 12-week corporate wellness pilots from $1,490 + GST in the WRK Training App.";
+      } else if (pathOnly === '/wrk30' && IS_WRK30_PREVIEW_ACTIVE) {
+        title = "WRK30 | Free 30-Day Movement Pilot | WRK Personal Training";
+        desc = "Get back into a routine with 30 minutes of movement at your level, a simple meal idea, a small habit and a short lesson. WRK30 is a free pilot, not yet open.";
+      } else if (pathOnly === '/wrk30' && !IS_WRK30_PREVIEW_ACTIVE) {
+        title = "Page Not Found | WRK Personal Training";
+        desc = "The page you are looking for does not exist.";
       }
       
       templateHtml = templateHtml.replace(
@@ -1456,6 +1478,9 @@ Resource: 14-Day Fat Loss Foundations Guide (PDF Lead Magnet)`,
         <meta name="twitter:title" content="${title}" />
         <meta name="twitter:description" content="${desc}" />
       `;
+      if (pathOnly === '/wrk30' && IS_WRK30_PREVIEW_ACTIVE) {
+        ogTags += `\n        <meta name="robots" content="noindex, nofollow" data-seo-head-noindex="true" />`;
+      }
       const routeSchema = getRoutePageSchema(pathOnly, {
         planFaqs: matchedPlan?.faqs,
         blogPost: matchedBlogPost
@@ -1470,7 +1495,7 @@ Resource: 14-Day Fat Loss Foundations Guide (PDF Lead Magnet)`,
             }
           : undefined,
       });
-      if (routeSchema) {
+      if (routeSchema && pathOnly !== '/wrk30') {
         ogTags += `\n        <script type="application/ld+json" data-seo-head="true">${JSON.stringify(routeSchema).replace(/</g, '\\u003c')}</script>`;
       }
       templateHtml = templateHtml.replace('</title>', `</title>${ogTags}`);
@@ -1486,7 +1511,7 @@ Resource: 14-Day Fat Loss Foundations Guide (PDF Lead Magnet)`,
       console.log("getCachedBlogs returned", initialBlogs.length, "blogs for url", url);
       const postMatch = initialBlogs.find(p => p.slug === url.split('/').pop());
       console.log("Found post matching slug:", !!postMatch);
-      const initialData = { blogs: initialBlogs };
+      const initialData = { blogs: initialBlogs, ...(initialPages ? { pages: initialPages } : {}) };
       console.log("INITIAL DATA PASSED TO APP:", !!initialData.blogs, initialData.blogs.length);
       
       const appHtml = renderToString(
@@ -1503,10 +1528,16 @@ Resource: 14-Day Fat Loss Foundations Guide (PDF Lead Magnet)`,
         `<div id="root">${appHtml}</div><script>window.__INITIAL_DATA__ = ${JSON.stringify(initialData).replace(/</g, '\\u003c')};</script><!-- debug:${appHtml.length} -->`
       );
       
-      res.status(200).set({ 
+      const isDisabledWrk30 = pathOnly === '/wrk30' && !IS_WRK30_PREVIEW_ACTIVE;
+      const responseHeaders: Record<string, string> = {
         'Content-Type': 'text/html',
-        'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate'
-      }).end(finalHtml);
+        'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
+      };
+      if (pathOnly === '/wrk30' && IS_WRK30_PREVIEW_ACTIVE) {
+        responseHeaders['X-Robots-Tag'] = 'noindex, nofollow';
+      }
+
+      res.status(isDisabledWrk30 ? 404 : 200).set(responseHeaders).end(finalHtml);
     } catch (e) {
       if (process.env.NODE_ENV !== "production") vite.ssrFixStacktrace(e);
       console.error(e);

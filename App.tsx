@@ -30,21 +30,25 @@ import { Plans } from './pages/Plans';
 import { PlanDetail } from './pages/PlanDetail';
 import { Glp1Hub } from './pages/Glp1Hub';
 import { Corporate } from './pages/Corporate';
-import { ENABLE_SUMMER_MOMENTUM, ENABLE_SELF_GUIDED_PLANS } from './constants';
+import { Wrk30 } from './pages/Wrk30';
+import { ENABLE_SUMMER_MOMENTUM, ENABLE_SELF_GUIDED_PLANS, IS_WRK30_PREVIEW_ACTIVE } from './constants';
 import { ContentProvider } from './context/ContentContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { initAnalytics, trackPageView } from './utils/analytics';
 
 const RouteTracker: React.FC = () => {
   const { pathname, search } = useLocation();
+  const isWrk30PreviewRoute = pathname === '/wrk30' || pathname.startsWith('/wrk30/');
 
   React.useEffect(() => {
+    if (isWrk30PreviewRoute) return;
     initAnalytics();
-  }, []);
+  }, [isWrk30PreviewRoute]);
 
   React.useEffect(() => {
+    if (isWrk30PreviewRoute) return;
     trackPageView(`${pathname}${search}`);
-  }, [pathname, search]);
+  }, [pathname, search, isWrk30PreviewRoute]);
 
   return null;
 };
@@ -109,6 +113,10 @@ console.log("App mounted, initialData length:", initialData?.blogs?.length);
             <Route
               path="/summer-momentum"
               element={ENABLE_SUMMER_MOMENTUM ? <SummerMomentum /> : <Navigate to="/" replace />}
+            />
+            <Route
+              path="/wrk30"
+              element={IS_WRK30_PREVIEW_ACTIVE ? <Wrk30 /> : <NotFound />}
             />
             <Route
               path="/plans"

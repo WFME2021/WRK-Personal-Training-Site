@@ -11,6 +11,7 @@ interface SeoHeadProps {
   publishedTime?: string;
   authorName?: string;
   canonicalPath?: string;
+  noIndex?: boolean;
 }
 
 export const SeoHead: React.FC<SeoHeadProps> = ({ 
@@ -21,7 +22,8 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
   imageUrl,
   publishedTime,
   authorName,
-  canonicalPath
+  canonicalPath,
+  noIndex = false
 }) => {
   const location = useLocation();
   const rawPath = canonicalPath ?? location.pathname;
@@ -73,7 +75,21 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
       script.remove();
     }
 
-    // 5. Update Canonical Tag
+    // 5. Inject or remove preview robots directive
+    let robotsMeta = document.querySelector('meta[name="robots"][data-seo-head-noindex="true"]');
+    if (noIndex) {
+      if (!robotsMeta) {
+        robotsMeta = document.createElement('meta');
+        robotsMeta.setAttribute('name', 'robots');
+        robotsMeta.setAttribute('data-seo-head-noindex', 'true');
+        document.head.appendChild(robotsMeta);
+      }
+      robotsMeta.setAttribute('content', 'noindex, nofollow');
+    } else if (robotsMeta) {
+      robotsMeta.remove();
+    }
+
+    // 6. Update Canonical Tag
     let canonicalLink = document.querySelector('link[rel="canonical"]');
     if (!canonicalLink) {
       canonicalLink = document.createElement('link');
@@ -85,7 +101,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
     return () => {
       // Stale route scripts are replaced or removed on subsequent SeoHead updates
     };
-  }, [title, description, schemaJson, canonicalUrl, type, imageUrl]);
+  }, [title, description, schemaJson, canonicalUrl, type, imageUrl, noIndex]);
 
   return null; // This component does not render UI
 };

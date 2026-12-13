@@ -4,39 +4,50 @@ import { initializeApp } from 'firebase/app';
 import { getFirestore, collection, getDocs } from 'firebase/firestore/lite';
 import firebaseConfig from './firebase-applet-config.json' assert { type: 'json' };
 
+process.env.WRK30_DISABLE_PREVIEW = 'true';
+
 // We need to import the built App and renderToString
 import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router';
 import React from 'react';
-import App from './App.tsx';
-import { ENABLE_SUMMER_MOMENTUM, ENABLE_SELF_GUIDED_PLANS } from './constants.ts';
 import { SELF_GUIDED_PLANS } from './src/data/selfGuidedPlans.ts';
 import { BLOG_SEO_OVERRIDES } from './src/data/blogSeoOverrides.ts';
 import { getRoutePageSchema } from './src/data/seoSchemas.ts';
 
-// Copy the cached blog fetching logic
-const getCachedBlogs = async () => {
+const getCachedContent = async () => {
   try {
     const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app, firebaseConfig.firestoreDatabaseId || '(default)');
-    const querySnapshot = await getDocs(collection(db, 'blogs'));
-    let blogPosts: any[] = [];
-    querySnapshot.forEach((doc) => {
+    const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+    const [blogsSnapshot, pagesSnapshot] = await Promise.all([
+      getDocs(collection(db, 'blogs')),
+      getDocs(collection(db, 'pages')),
+    ]);
+    const blogPosts: any[] = [];
+    blogsSnapshot.forEach((doc) => {
       const data = doc.data();
       if (data.status !== 'draft' && data.slug) {
         blogPosts.push(data);
       }
     });
-    return blogPosts;
+    const pages: Record<string, any> = {};
+    pagesSnapshot.forEach((doc) => {
+      pages[doc.id] = doc.data();
+    });
+    return { blogs: blogPosts, pages };
   } catch (err) {
     console.error("Error fetching from Firestore:", err);
-    return [];
+    return { blogs: [], pages: undefined };
   }
 };
 
 const run = async () => {
-  const initialBlogs = await getCachedBlogs();
-  const initialData = { blogs: initialBlogs };
+  const [{ default: App }, { ENABLE_SUMMER_MOMENTUM, ENABLE_SELF_GUIDED_PLANS }] = await Promise.all([
+    import('./App.tsx'),
+    import('./constants.ts'),
+  ]);
+
+  const { blogs: initialBlogs, pages: initialPages } = await getCachedContent();
+  const initialData = { blogs: initialBlogs, ...(initialPages ? { pages: initialPages } : {}) };
   
   const templateHtml = fs.readFileSync(path.resolve("dist/index.html"), "utf-8");
   

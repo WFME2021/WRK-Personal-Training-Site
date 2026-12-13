@@ -1,16 +1,18 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
-import { ENABLE_SUMMER_MOMENTUM } from '../constants';
+import { ENABLE_SUMMER_MOMENTUM, IS_WRK30_PREVIEW_ACTIVE } from '../constants';
 import { Footer } from './Footer';
 import { trackCorporateEnquiryClick } from '../utils/analytics';
 
 const SUMMER_BANNER_DISMISSED_KEY = 'wrk_summer_momentum_banner_dismissed';
+const WRK30_PREVIEW_BANNER_DISMISSED_KEY = 'wrk_wrk30_preview_banner_dismissed';
 
 export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isBannerDismissed, setIsBannerDismissed] = useState(false);
+  const [isPreviewBannerDismissed, setIsPreviewBannerDismissed] = useState(false);
   const location = useLocation();
   const isCorporatePage =
     location.pathname === '/corporate-wellness' ||
@@ -22,8 +24,13 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   // Restore banner dismissal state on client only (safe for SSR/prerender)
   useEffect(() => {
     try {
-      if (typeof window !== 'undefined' && window.sessionStorage.getItem(SUMMER_BANNER_DISMISSED_KEY) === 'true') {
-        setIsBannerDismissed(true);
+      if (typeof window !== 'undefined') {
+        if (window.sessionStorage.getItem(SUMMER_BANNER_DISMISSED_KEY) === 'true') {
+          setIsBannerDismissed(true);
+        }
+        if (window.sessionStorage.getItem(WRK30_PREVIEW_BANNER_DISMISSED_KEY) === 'true') {
+          setIsPreviewBannerDismissed(true);
+        }
       }
     } catch {
       // Ignore storage access errors
@@ -31,10 +38,17 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   }, []);
 
   const handleDismissBanner = () => {
-    setIsBannerDismissed(true);
+    if (IS_WRK30_PREVIEW_ACTIVE) {
+      setIsPreviewBannerDismissed(true);
+    } else {
+      setIsBannerDismissed(true);
+    }
     try {
       if (typeof window !== 'undefined') {
-        window.sessionStorage.setItem(SUMMER_BANNER_DISMISSED_KEY, 'true');
+        window.sessionStorage.setItem(
+          IS_WRK30_PREVIEW_ACTIVE ? WRK30_PREVIEW_BANNER_DISMISSED_KEY : SUMMER_BANNER_DISMISSED_KEY,
+          'true'
+        );
       }
     } catch {
       // Ignore storage access errors
@@ -86,11 +100,41 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
     ? 'bg-[#C6E24A] text-[#18181B] hover:brightness-95 border border-[#18181B]/15'
     : 'bg-citron text-forest hover:brightness-95 border border-forest/20';
 
-  const showSummerBanner = ENABLE_SUMMER_MOMENTUM && !isBannerDismissed && !isCorporatePage;
+  const showPreviewBanner = IS_WRK30_PREVIEW_ACTIVE && !isPreviewBannerDismissed && !isCorporatePage;
+  const showSummerBanner = !IS_WRK30_PREVIEW_ACTIVE && ENABLE_SUMMER_MOMENTUM && !isBannerDismissed && !isCorporatePage;
 
   return (
     <div className="min-h-screen flex flex-col bg-cream text-forest transition-colors duration-300 overflow-x-clip selection:bg-forest selection:text-cream">
       
+      {/* WRK30 Private Preview Announcement Bar */}
+      {showPreviewBanner && (
+        <div
+          role="region"
+          aria-label="WRK30 free 30-day pilot announcement"
+          className="bg-[#1B3B2B] text-[#FAF7F2] py-2 px-3 md:px-8 text-xs font-medium tracking-wide z-[60] relative border-b border-cream/15"
+        >
+          <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
+            <p className="flex-1 text-left sm:text-center leading-snug">
+              WRK30: a free 30-day pilot.{' '}
+              <Link
+                to="/wrk30"
+                className="inline-flex items-center font-semibold text-citron underline underline-offset-4 whitespace-nowrap ml-1"
+              >
+                See how it works
+              </Link>
+            </p>
+            <button
+              type="button"
+              onClick={handleDismissBanner}
+              aria-label="Dismiss WRK30 preview announcement"
+              className="shrink-0 p-1 -mr-1 text-[#FAF7F2]/80 hover:text-[#FAF7F2] transition-colors rounded-md"
+            >
+              <X size={15} />
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Summer Momentum Announcement Bar */}
       {showSummerBanner && (
         <div

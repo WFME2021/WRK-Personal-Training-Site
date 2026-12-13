@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ChevronDown, ArrowRight } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
 import { Testimonials } from '../components/Testimonials';
-import { ENABLE_SUMMER_MOMENTUM } from '../constants';
+import { ENABLE_SUMMER_MOMENTUM, IS_WRK30_PREVIEW_ACTIVE } from '../constants';
 import { FindYourFit } from '../src/components/FindYourFit';
 import { HOME_FAQS, buildFaqSchema } from '../src/data/seoSchemas';
 import { trackAssessmentCtaClick } from '../utils/analytics';
@@ -133,8 +133,43 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* Current Summer Intake Callout Card (Controlled via ENABLE_SUMMER_MOMENTUM) */}
-      {ENABLE_SUMMER_MOMENTUM && (
+      {/* Seasonal Offer Callout Card (Swaps to WRK30 in private preview; Summer Momentum when live) */}
+      {IS_WRK30_PREVIEW_ACTIVE ? (
+        <section aria-label="WRK30 free 30-day pilot" className="bg-cream py-10 md:py-12 px-4 md:px-8">
+          <div className="max-w-6xl mx-auto">
+            <div className="bg-quiet border border-forest/15 rounded-2xl p-6 sm:p-9 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+              <div className="max-w-2xl space-y-2.5">
+                <span className="text-xs uppercase tracking-[0.2em] font-semibold text-forest block">
+                  WRK30 · FREE PILOT
+                </span>
+                <h2 className="font-serif text-2xl sm:text-3xl text-forest tracking-tight">
+                  WRK30: Prove you can show up.
+                </h2>
+                <p className="text-sm sm:text-base text-forest/85 leading-relaxed">
+                  Build a routine you can come back to. 30 minutes of movement at your level, with one small habit, a whole-food meal idea and a short lesson each day inside the WRK training app.
+                </p>
+              </div>
+
+              <div className="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end justify-between gap-4 shrink-0 pt-4 lg:pt-0 border-t lg:border-t-0 border-forest/10">
+                <div className="lg:text-right">
+                  <span className="text-xs uppercase tracking-widest font-semibold text-forest/70 block">
+                    WRK TRAINING APP
+                  </span>
+                  <span className="font-serif text-xl sm:text-2xl font-bold text-forest">
+                    Free 30-day pilot
+                  </span>
+                </div>
+                <Link
+                  to="/wrk30"
+                  className="inline-flex items-center justify-center bg-citron text-forest hover:brightness-95 border border-forest/20 px-6 py-3.5 text-xs font-semibold uppercase tracking-widest rounded-md transition-all shadow-sm whitespace-nowrap"
+                >
+                  Start WRK30 Free →
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+      ) : ENABLE_SUMMER_MOMENTUM ? (
         <section aria-label="Current Summer Intake" className="bg-cream py-10 md:py-12 px-4 md:px-8">
           <div className="max-w-6xl mx-auto">
             <div className="bg-quiet border border-forest/15 rounded-2xl p-6 sm:p-9 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
@@ -169,7 +204,7 @@ export const Home: React.FC = () => {
             </div>
           </div>
         </section>
-      )}
+      ) : null}
 
       {/* Find Your Fit Interactive Qualifier (Below Hero & Summer Momentum Card) */}
       <section aria-label="Find Your Fit Interactive Qualifier" className="bg-cream pt-10 pb-16 px-4 md:px-8">

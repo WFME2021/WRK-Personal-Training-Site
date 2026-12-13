@@ -13,7 +13,7 @@ const generateSitemap = async () => {
     // Fetch blogs from Firestore using JS SDK
     try {
       const app = initializeApp(firebaseConfig);
-      const db = getFirestore(app, firebaseConfig.firestoreDatabaseId || '(default)');
+      const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
       
       const querySnapshot = await getDocs(collection(db, 'blogs'));
       querySnapshot.forEach((doc) => {
