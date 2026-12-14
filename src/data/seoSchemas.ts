@@ -495,6 +495,31 @@ export const buildSummerMomentumSchema = () => [
   buildFaqSchema(SUMMER_MOMENTUM_FAQS),
 ];
 
+export const WRK30_FAQS: SchemaFaqItem[] = [
+  {
+    question: 'Is every day hard?',
+    answer:
+      'No. Each day is scaled to your starting point and designed to fit around work and family life. Thirty minutes of steady movement at your own level is enough to build a habit without leaving you exhausted.',
+  },
+  {
+    question: 'Do I have to go to a gym?',
+    answer:
+      'No. When you set up in the WRK training app, you can choose a home option or a gym option depending on the space and equipment you have.',
+  },
+  {
+    question: 'What happens on Day 30?',
+    answer:
+      'On Day 30, you repeat the same simple benchmark from Day 1 so you can notice your own consistency in real life. There are no body photos and no body measurements.',
+  },
+  {
+    question: 'Can I join now?',
+    answer:
+      'Yes. WRK30 is a free 30-day pilot inside the WRK training app with no card or payment required. Select Start WRK30 Free to set up your plan and choose your level.',
+  },
+];
+
+export const buildWrk30Schema = () => buildFaqSchema(WRK30_FAQS);
+
 export const buildAboutSchema = () => [
   {
     '@context': 'https://schema.org',
@@ -604,6 +629,7 @@ export const getRoutePageSchema = (
   if (routePath === '/corporate-wellness') return buildCorporateSchema();
   if (routePath === '/toolkit') return buildToolkitSchema();
   if (routePath === '/summer-momentum') return buildSummerMomentumSchema();
+  if (routePath === '/wrk30') return buildWrk30Schema();
   if (routePath === '/about') return buildAboutSchema();
   if (routePath === '/for-referrers') return buildForReferrersSchema();
   if (routePath === '/contact' || routePath === '/book') {

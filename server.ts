@@ -12,7 +12,7 @@ import { assessmentData } from "./data/assessmentData.ts";
 import { calculateArchetype, calculateRecommendation } from "./services/assessmentLogic.ts";
 
 import { subscribeToNewsletter } from './services/newsletter.ts';
-import { ENABLE_SUMMER_MOMENTUM, ENABLE_SELF_GUIDED_PLANS, IS_WRK30_PREVIEW_ACTIVE } from './constants.ts';
+import { ENABLE_SUMMER_MOMENTUM, ENABLE_SELF_GUIDED_PLANS, IS_WRK30_PREVIEW_ACTIVE, WRK30_PUBLIC_RELEASE } from './constants.ts';
 import { getPlanBySlug } from './src/data/selfGuidedPlans.ts';
 import { BLOG_SEO_OVERRIDES } from './src/data/blogSeoOverrides.ts';
 import { getRoutePageSchema } from './src/data/seoSchemas.ts';
@@ -1452,7 +1452,7 @@ Resource: 14-Day Fat Loss Foundations Guide (PDF Lead Magnet)`,
         desc = "Cut employee sick leave and boost team energy across Christchurch and NZ. 12-week corporate wellness pilots from $1,490 + GST in the WRK Training App.";
       } else if (pathOnly === '/wrk30' && IS_WRK30_PREVIEW_ACTIVE) {
         title = "WRK30 | Free 30-Day Movement Pilot | WRK Personal Training";
-        desc = "Get back into a routine with 30 minutes of movement at your level, a simple meal idea, a small habit and a short lesson. WRK30 is a free pilot, not yet open.";
+        desc = "Get back into a routine with 30 minutes of movement at your level, a simple meal idea, a small habit and a short lesson. Start WRK30 free inside the WRK training app.";
       } else if (pathOnly === '/wrk30' && !IS_WRK30_PREVIEW_ACTIVE) {
         title = "Page Not Found | WRK Personal Training";
         desc = "The page you are looking for does not exist.";
@@ -1478,7 +1478,7 @@ Resource: 14-Day Fat Loss Foundations Guide (PDF Lead Magnet)`,
         <meta name="twitter:title" content="${title}" />
         <meta name="twitter:description" content="${desc}" />
       `;
-      if (pathOnly === '/wrk30' && IS_WRK30_PREVIEW_ACTIVE) {
+      if (pathOnly === '/wrk30' && IS_WRK30_PREVIEW_ACTIVE && !WRK30_PUBLIC_RELEASE) {
         ogTags += `\n        <meta name="robots" content="noindex, nofollow" data-seo-head-noindex="true" />`;
       }
       const routeSchema = getRoutePageSchema(pathOnly, {
@@ -1495,7 +1495,7 @@ Resource: 14-Day Fat Loss Foundations Guide (PDF Lead Magnet)`,
             }
           : undefined,
       });
-      if (routeSchema && pathOnly !== '/wrk30') {
+      if (routeSchema && (pathOnly !== '/wrk30' || WRK30_PUBLIC_RELEASE)) {
         ogTags += `\n        <script type="application/ld+json" data-seo-head="true">${JSON.stringify(routeSchema).replace(/</g, '\\u003c')}</script>`;
       }
       templateHtml = templateHtml.replace('</title>', `</title>${ogTags}`);
@@ -1533,7 +1533,7 @@ Resource: 14-Day Fat Loss Foundations Guide (PDF Lead Magnet)`,
         'Content-Type': 'text/html',
         'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
       };
-      if (pathOnly === '/wrk30' && IS_WRK30_PREVIEW_ACTIVE) {
+      if (pathOnly === '/wrk30' && IS_WRK30_PREVIEW_ACTIVE && !WRK30_PUBLIC_RELEASE) {
         responseHeaders['X-Robots-Tag'] = 'noindex, nofollow';
       }
 
@@ -1556,7 +1556,7 @@ Resource: 14-Day Fat Loss Foundations Guide (PDF Lead Magnet)`,
       // If there is no extension, check if [path].html exists to serve it directly without trailing slash redirect
       if (!path.extname(req.path) && req.path !== '/') {
         const htmlPath = path.resolve("dist", req.path.slice(1) + ".html");
-        if (require('fs').existsSync(htmlPath)) {
+        if (fs.existsSync(htmlPath)) {
           req.url = req.url + '.html';
         }
       }

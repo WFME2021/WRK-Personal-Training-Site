@@ -6,9 +6,10 @@ export const STRIPE_SUMMER_MOMENTUM_URL = 'https://wrkpersonaltraining.mypthub.n
 
 export const ENABLE_SELF_GUIDED_PLANS = true;
 
-// Second-safeguard production release flag for WRK30 preview.
-// Always false in production builds; local preview requires non-production dev env.
-export const WRK30_PUBLIC_RELEASE = false;
+// Production release flag for WRK30.
+// When true, WRK30 banner, homepage card, and /wrk30 route are active in both dev and production builds.
+// When false, production builds strictly hide WRK30 and require local dev preview.
+export const WRK30_PUBLIC_RELEASE = true;
 export const ENABLE_WRK30_PREVIEW = WRK30_PUBLIC_RELEASE;
 export const WRK30_ONBOARDING_URL = '#wrk30-onboarding-placeholder';
 
@@ -50,7 +51,7 @@ const isLocalEnvPreviewRequested = (() => {
 })();
 
 export const IS_WRK30_PREVIEW_ACTIVE =
-  isNonProductionRuntime && (ENABLE_WRK30_PREVIEW || isLocalEnvPreviewRequested);
+  WRK30_PUBLIC_RELEASE || (isNonProductionRuntime && isLocalEnvPreviewRequested);
 
 export const MAILERLITE_STARTER_FORM_URL = '#mailerlite-starter-form-placeholder';
 export const MYPTHUB_FREE_STARTER_URL = '#mypthub-free-starter-placeholder';

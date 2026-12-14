@@ -31,24 +31,25 @@ import { PlanDetail } from './pages/PlanDetail';
 import { Glp1Hub } from './pages/Glp1Hub';
 import { Corporate } from './pages/Corporate';
 import { Wrk30 } from './pages/Wrk30';
-import { ENABLE_SUMMER_MOMENTUM, ENABLE_SELF_GUIDED_PLANS, IS_WRK30_PREVIEW_ACTIVE } from './constants';
+import { ENABLE_SUMMER_MOMENTUM, ENABLE_SELF_GUIDED_PLANS, IS_WRK30_PREVIEW_ACTIVE, WRK30_PUBLIC_RELEASE } from './constants';
 import { ContentProvider } from './context/ContentContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { initAnalytics, trackPageView } from './utils/analytics';
 
 const RouteTracker: React.FC = () => {
   const { pathname, search } = useLocation();
-  const isWrk30PreviewRoute = pathname === '/wrk30' || pathname.startsWith('/wrk30/');
+  const isWrk30PreviewOnlyRoute =
+    !WRK30_PUBLIC_RELEASE && (pathname === '/wrk30' || pathname.startsWith('/wrk30/'));
 
   React.useEffect(() => {
-    if (isWrk30PreviewRoute) return;
+    if (isWrk30PreviewOnlyRoute) return;
     initAnalytics();
-  }, [isWrk30PreviewRoute]);
+  }, [isWrk30PreviewOnlyRoute]);
 
   React.useEffect(() => {
-    if (isWrk30PreviewRoute) return;
+    if (isWrk30PreviewOnlyRoute) return;
     trackPageView(`${pathname}${search}`);
-  }, [pathname, search, isWrk30PreviewRoute]);
+  }, [pathname, search, isWrk30PreviewOnlyRoute]);
 
   return null;
 };

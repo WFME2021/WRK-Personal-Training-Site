@@ -91,6 +91,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.wrkpersonaltraining.co.nz/wrk30</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.wrkpersonaltraining.co.nz/summer-momentum</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

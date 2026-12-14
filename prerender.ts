@@ -4,7 +4,11 @@ import { initializeApp } from 'firebase/app';
 import { getFirestore, collection, getDocs } from 'firebase/firestore/lite';
 import firebaseConfig from './firebase-applet-config.json' assert { type: 'json' };
 
-process.env.WRK30_DISABLE_PREVIEW = 'true';
+import { WRK30_PUBLIC_RELEASE } from './src/config/campaigns.ts';
+
+if (!WRK30_PUBLIC_RELEASE) {
+  process.env.WRK30_DISABLE_PREVIEW = 'true';
+}
 
 // We need to import the built App and renderToString
 import { renderToString } from 'react-dom/server';
@@ -41,7 +45,7 @@ const getCachedContent = async () => {
 };
 
 const run = async () => {
-  const [{ default: App }, { ENABLE_SUMMER_MOMENTUM, ENABLE_SELF_GUIDED_PLANS }] = await Promise.all([
+  const [{ default: App }, { ENABLE_SUMMER_MOMENTUM, ENABLE_SELF_GUIDED_PLANS, IS_WRK30_PREVIEW_ACTIVE }] = await Promise.all([
     import('./App.tsx'),
     import('./constants.ts'),
   ]);
@@ -76,6 +80,7 @@ const run = async () => {
     '/tools/protein-calculator',
     '/tools/hydration-calculator',
     '/blog',
+    ...(IS_WRK30_PREVIEW_ACTIVE ? ['/wrk30'] : []),
     ...(ENABLE_SUMMER_MOMENTUM ? ['/summer-momentum'] : []),
     ...(ENABLE_SELF_GUIDED_PLANS ? ['/plans', ...SELF_GUIDED_PLANS.map(p => `/plans/${p.slug}`)] : [])
   ];
@@ -164,6 +169,9 @@ const run = async () => {
     } else if (url === '/blog') {
       title = "Strength, Nutrition & GLP-1 Articles | WRK Personal Training";
       desc = "Read plain-English guides from WRK Personal Training on strength training, lean muscle preservation, everyday protein habits, and sustainable weight loss.";
+    } else if (url === '/wrk30') {
+      title = "WRK30 | Free 30-Day Movement Pilot | WRK Personal Training";
+      desc = "Get back into a routine with 30 minutes of movement at your level, a simple meal idea, a small habit and a short lesson. Start WRK30 free inside the WRK training app.";
     } else if (url === '/summer-momentum') {
       title = "GLP-1 Summer Training Plan | 6-Week Intake | WRK";
       desc = "A calm 6-week GLP-1 summer training plan from 30 Nov to 8 Jan. Maintain strength, manage holiday BBQs, and stay steady for $149 NZD.";

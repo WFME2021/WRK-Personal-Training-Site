@@ -1,14 +1,11 @@
 import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowDown, ArrowUpRight, ChevronDown, Info, Smartphone } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
 import { AppPreviewStrip } from '../components/AppPreviewStrip';
 import { APP_SCREENS, AppScreenItem } from '../src/data/appScreens';
-import { WRK30_ONBOARDING_URL, isCheckoutUrlConfigured } from '../constants';
-
-interface FaqItem {
-  question: string;
-  answer: string;
-}
+import { WRK30_ONBOARDING_URL, WRK30_PUBLIC_RELEASE, isCheckoutUrlConfigured } from '../constants';
+import { WRK30_FAQS, buildWrk30Schema } from '../src/data/seoSchemas';
 
 const WRK30_STEPS = [
   {
@@ -28,29 +25,6 @@ const WRK30_STEPS = [
     title: 'Repeat Day 1 on Day 30',
     description:
       'Finish by repeating the same simple Day 1 movement check-in on Day 30 so you can see what a month of showing up builds, with no body photos or measurements.',
-  },
-];
-
-const WRK30_FAQS: FaqItem[] = [
-  {
-    question: 'Is every day hard?',
-    answer:
-      'No. Each day is scaled to your starting point and designed to fit around work and family life. Thirty minutes of steady movement at your own level is enough to build a habit without leaving you exhausted.',
-  },
-  {
-    question: 'Do I have to go to a gym?',
-    answer:
-      'No. When you set up in the WRK training app, you can choose a home option or a gym option depending on the space and equipment you have.',
-  },
-  {
-    question: 'What happens on Day 30?',
-    answer:
-      'On Day 30, you repeat the same simple benchmark from Day 1 so you can notice your own consistency in real life. There are no body photos and no body measurements.',
-  },
-  {
-    question: 'Can I join now?',
-    answer:
-      'Yes. WRK30 is a free 30-day pilot inside the WRK training app with no card or payment required. Select Start WRK30 Free to set up your plan and choose your level.',
   },
 ];
 
@@ -119,9 +93,11 @@ const Wrk30OnboardingCta: React.FC<OnboardingCtaProps> = ({ align = 'left' }) =>
         >
           <Info className="w-4 h-4 text-[#D6ED45] shrink-0 mt-0.5" aria-hidden="true" />
           <span>
-            Preview mode: add the live invite URL in{' '}
-            <code className="font-mono text-[#D6ED45]">WRK30_ONBOARDING_URL</code> to launch your
-            free setup in the WRK training app.
+            Direct app onboarding is being finalised.{' '}
+            <Link to="/contact" className="underline underline-offset-2 text-[#D6ED45] font-semibold">
+              Message Hayden
+            </Link>{' '}
+            for your free WRK30 setup link in the WRK training app.
           </span>
         </div>
       )}
@@ -156,7 +132,8 @@ export const Wrk30: React.FC = () => {
       <SeoHead
         title="WRK30 | Free 30-Day Movement Pilot | WRK Personal Training"
         description="Get back into a routine with 30 minutes of movement at your level, a simple meal idea, a small habit and a short lesson. Start WRK30 free inside the WRK training app."
-        noIndex
+        schema={buildWrk30Schema()}
+        noIndex={!WRK30_PUBLIC_RELEASE}
       />
 
       {/* Hero Split using existing WRK Training App asset */}

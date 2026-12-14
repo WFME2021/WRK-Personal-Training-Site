@@ -106,7 +106,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   return (
     <div className="min-h-screen flex flex-col bg-cream text-forest transition-colors duration-300 overflow-x-clip selection:bg-forest selection:text-cream">
       
-      {/* WRK30 Private Preview Announcement Bar */}
+      {/* WRK30 Announcement Bar */}
       {showPreviewBanner && (
         <div
           role="region"
@@ -126,7 +126,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             <button
               type="button"
               onClick={handleDismissBanner}
-              aria-label="Dismiss WRK30 preview announcement"
+              aria-label="Dismiss WRK30 announcement"
               className="shrink-0 p-1 -mr-1 text-[#FAF7F2]/80 hover:text-[#FAF7F2] transition-colors rounded-md"
             >
               <X size={15} />
