@@ -170,8 +170,8 @@ const run = async () => {
       title = "Strength, Nutrition & GLP-1 Articles | WRK Personal Training";
       desc = "Read plain-English guides from WRK Personal Training on strength training, lean muscle preservation, everyday protein habits, and sustainable weight loss.";
     } else if (url === '/wrk30') {
-      title = "WRK30 | Free 30-Day Movement Pilot | WRK Personal Training";
-      desc = "Get back into a routine with 30 minutes of movement at your level, a simple meal idea, a small habit and a short lesson. Start WRK30 free inside the WRK training app.";
+      title = "WRK30 | Free 30-Day Workout & Habit Plan for Busy Schedules";
+      desc = "A 30-day routine built for busy weeks, not perfect ones. Get 30-minute home or gym workouts, positive nutrition ideas, hydration, and recovery habits free—zero resets if you miss a day.";
     } else if (url === '/summer-momentum') {
       title = "GLP-1 Summer Training Plan | 6-Week Intake | WRK";
       desc = "A calm 6-week GLP-1 summer training plan from 30 Nov to 8 Jan. Maintain strength, manage holiday BBQs, and stay steady for $149 NZD.";

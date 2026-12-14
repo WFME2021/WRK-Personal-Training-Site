@@ -11,15 +11,26 @@ export const ENABLE_SELF_GUIDED_PLANS = true;
 // When false, production builds strictly hide WRK30 and require local dev preview.
 export const WRK30_PUBLIC_RELEASE = true;
 export const ENABLE_WRK30_PREVIEW = WRK30_PUBLIC_RELEASE;
-export const WRK30_ONBOARDING_URL = '#wrk30-onboarding-placeholder';
 
 declare const __WRK30_IS_PROD_BUILD__: boolean | undefined;
 
 declare global {
   interface ImportMetaEnv {
     readonly VITE_WRK30_PREVIEW?: string;
+    readonly VITE_WRK30_ONBOARDING_URL?: string;
+    readonly VITE_WRK30_WALKTHROUGH_VIDEO_URL?: string;
   }
 }
+
+export const WRK30_ONBOARDING_URL =
+  (typeof import.meta !== 'undefined' && import.meta.env?.VITE_WRK30_ONBOARDING_URL) ||
+  (typeof process !== 'undefined' && process.env?.WRK30_ONBOARDING_URL) ||
+  '#wrk30-onboarding-placeholder';
+
+export const WRK30_WALKTHROUGH_VIDEO_URL =
+  (typeof import.meta !== 'undefined' && import.meta.env?.VITE_WRK30_WALKTHROUGH_VIDEO_URL) ||
+  (typeof process !== 'undefined' && process.env?.WRK30_WALKTHROUGH_VIDEO_URL) ||
+  '';
 
 const isNonProductionRuntime = (() => {
   if (typeof __WRK30_IS_PROD_BUILD__ !== 'undefined' && __WRK30_IS_PROD_BUILD__ === true) {

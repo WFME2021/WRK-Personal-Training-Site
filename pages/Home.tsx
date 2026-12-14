@@ -135,18 +135,18 @@ export const Home: React.FC = () => {
 
       {/* Seasonal Offer Callout Card (Swaps to WRK30 in private preview; Summer Momentum when live) */}
       {IS_WRK30_PREVIEW_ACTIVE ? (
-        <section aria-label="WRK30 free 30-day pilot" className="bg-cream py-10 md:py-12 px-4 md:px-8">
+        <section aria-label="WRK30 free 30-day foundation" className="bg-cream py-10 md:py-12 px-4 md:px-8">
           <div className="max-w-6xl mx-auto">
             <div className="bg-quiet border border-forest/15 rounded-2xl p-6 sm:p-9 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
               <div className="max-w-2xl space-y-2.5">
                 <span className="text-xs uppercase tracking-[0.2em] font-semibold text-forest block">
-                  WRK30 · FREE PILOT
+                  WRK30 · FREE 30-DAY FOUNDATION
                 </span>
                 <h2 className="font-serif text-2xl sm:text-3xl text-forest tracking-tight">
-                  WRK30: Prove you can show up.
+                  A 30-day routine built for busy weeks, not perfect ones.
                 </h2>
                 <p className="text-sm sm:text-base text-forest/85 leading-relaxed">
-                  Build a routine you can come back to. 30 minutes of movement at your level, with one small habit, a whole-food meal idea and a short lesson each day inside the WRK training app.
+                  30-minute home or gym workouts, one positive nutrition choice, daily hydration, a 30-minute wind-down, and a 2-minute coaching note inside the WRK training app. If life gets in the way and you miss a day, carry straight on with zero resets.
                 </p>
               </div>
 
@@ -156,7 +156,7 @@ export const Home: React.FC = () => {
                     WRK TRAINING APP
                   </span>
                   <span className="font-serif text-xl sm:text-2xl font-bold text-forest">
-                    Free 30-day pilot
+                    Flexible Pace • No Resets
                   </span>
                 </div>
                 <Link

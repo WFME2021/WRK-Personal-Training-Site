@@ -12,7 +12,14 @@ import { assessmentData } from "./data/assessmentData.ts";
 import { calculateArchetype, calculateRecommendation } from "./services/assessmentLogic.ts";
 
 import { subscribeToNewsletter } from './services/newsletter.ts';
-import { ENABLE_SUMMER_MOMENTUM, ENABLE_SELF_GUIDED_PLANS, IS_WRK30_PREVIEW_ACTIVE, WRK30_PUBLIC_RELEASE } from './constants.ts';
+import {
+  ENABLE_SUMMER_MOMENTUM,
+  ENABLE_SELF_GUIDED_PLANS,
+  IS_WRK30_PREVIEW_ACTIVE,
+  WRK30_PUBLIC_RELEASE,
+  WRK30_ONBOARDING_URL,
+  isCheckoutUrlConfigured,
+} from './constants.ts';
 import { getPlanBySlug } from './src/data/selfGuidedPlans.ts';
 import { BLOG_SEO_OVERRIDES } from './src/data/blogSeoOverrides.ts';
 import { getRoutePageSchema } from './src/data/seoSchemas.ts';
@@ -154,6 +161,274 @@ async function startServer() {
     return res.status(200).json({
       success: true,
       message: '7-day starter pass request confirmed.',
+    });
+  });
+
+  // WRK30 Free 30-Day Foundation Opt-In (/wrk30 #join-wrk30)
+  app.post('/api/wrk30-join', async (req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    const { firstName, email, mobile, track, goal } = req.body || {};
+
+    const cleanName = typeof firstName === 'string' ? firstName.trim().slice(0, 80) : '';
+    const cleanEmail = typeof email === 'string' ? email.trim().toLowerCase() : '';
+    const cleanMobile = typeof mobile === 'string' ? mobile.trim().slice(0, 32) : '';
+
+    if (!cleanName || cleanEmail.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      return res.status(400).json({
+        success: false,
+        error: 'Please enter your first name and a valid email address.',
+      });
+    }
+
+    const trackMap: Record<string, string> = {
+      home: 'Home Workouts (Minimal / No Equipment)',
+      gym: 'Gym Workouts (Full Gym Access)',
+    };
+    const goalMap: Record<string, string> = {
+      routine: 'Get back into a consistent routine',
+      strength: 'Build strength, fitness & daily energy',
+      weight_loss: 'Support healthy weight loss & protect muscle',
+      beginner: 'Start fresh as a beginner',
+    };
+
+    const cleanTrackKey = typeof track === 'string' && trackMap[track] ? track : '';
+    const cleanGoalKey = typeof goal === 'string' && goalMap[goal] ? goal : '';
+
+    if (!cleanTrackKey || !cleanGoalKey) {
+      return res.status(400).json({
+        success: false,
+        error: 'Please choose your workout track and main goal.',
+      });
+    }
+
+    const displayTrack = trackMap[cleanTrackKey];
+    const displayGoal = goalMap[cleanGoalKey];
+
+    const escapeHtml = (value: string) =>
+      value
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+
+    const safeName = escapeHtml(cleanName);
+    const safeEmail = escapeHtml(cleanEmail);
+    const safeMobile = escapeHtml(cleanMobile || 'Not provided');
+    const safeTrack = escapeHtml(displayTrack);
+    const safeGoal = escapeHtml(displayGoal);
+
+    const liveAppUrl = (process.env.WRK30_ONBOARDING_URL || WRK30_ONBOARDING_URL || '').trim();
+    const hasAppUrl = isCheckoutUrlConfigured(liveAppUrl);
+
+    const mailerlitePromise = (async () => {
+      const rawKey = process.env.MAILERLITE_API_KEY || '';
+      const mailerliteKey = rawKey.replace(/^"|"$/g, '').trim();
+      const wrk30GroupId = (
+        process.env.MAILERLITE_WRK30_GROUP_ID ||
+        process.env.MAILERLITE_STARTER_GROUP_ID ||
+        '195641787200570883'
+      )
+        .replace(/^"|"$/g, '')
+        .trim();
+
+      if (!mailerliteKey) return;
+
+      try {
+        const fields: Record<string, string> = {
+          name: cleanName,
+          lead_source: 'wrk30_opt_in',
+          primary_goal: displayGoal,
+          interest: `WRK30 - ${displayTrack}`,
+        };
+        if (cleanMobile) {
+          fields.phone = cleanMobile;
+        }
+
+        const payload: { email: string; fields: Record<string, string>; groups?: string[] } = {
+          email: cleanEmail,
+          fields,
+          ...(wrk30GroupId ? { groups: [wrk30GroupId] } : {}),
+        };
+
+        let mlRes = await fetch('https://connect.mailerlite.com/api/subscribers', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${mailerliteKey}`,
+            Accept: 'application/json',
+          },
+          signal: AbortSignal.timeout(8000),
+          body: JSON.stringify(payload),
+        });
+
+        if (!mlRes.ok && mlRes.status !== 401) {
+          const fallbackPayload: { email: string; fields: Record<string, string>; groups?: string[] } = {
+            email: cleanEmail,
+            fields: { name: cleanName },
+            ...(wrk30GroupId ? { groups: [wrk30GroupId] } : {}),
+          };
+          mlRes = await fetch('https://connect.mailerlite.com/api/subscribers', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${mailerliteKey}`,
+              Accept: 'application/json',
+            },
+            signal: AbortSignal.timeout(8000),
+            body: JSON.stringify(fallbackPayload),
+          });
+        }
+
+        if (!mlRes.ok) {
+          console.error('MailerLite WRK30 sync error:', mlRes.status);
+        }
+      } catch {
+        console.error('MailerLite WRK30 sync failed');
+      }
+    })();
+
+    const sheetsPromise = (async () => {
+      const sheetsWebhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL;
+      if (!sheetsWebhookUrl) return;
+      try {
+        await fetch(sheetsWebhookUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: AbortSignal.timeout(8000),
+          body: JSON.stringify({
+            type: 'wrk30_join',
+            date: new Date().toISOString(),
+            firstName: cleanName,
+            email: cleanEmail,
+            mobile: cleanMobile,
+            track: displayTrack,
+            goal: displayGoal,
+            source: '/wrk30',
+          }),
+        });
+      } catch {
+        console.error('Google Sheets WRK30 sync failed');
+      }
+    })();
+
+    const emailPromise = (async () => {
+      if (!process.env.SMTP_HOST || !process.env.SMTP_USER || !process.env.SMTP_PASS) {
+        return;
+      }
+      try {
+        const nodemailer = await import('nodemailer');
+        const port = Number(process.env.SMTP_PORT) || 587;
+        const isSecure = port === 465;
+
+        const transporter = nodemailer.createTransport({
+          host: process.env.SMTP_HOST,
+          port,
+          secure: isSecure,
+          auth: {
+            user: process.env.SMTP_USER,
+            pass: process.env.SMTP_PASS?.replace(/^"|"$/g, '').trim(),
+          },
+          connectionTimeout: 8000,
+          greetingTimeout: 5000,
+          socketTimeout: 8000,
+        });
+
+        const primaryFrom =
+          process.env.SMTP_FROM || process.env.SMTP_USER || '"WRK Personal Training" <info@wrkpersonaltraining.co.nz>';
+        const adminRecipient = `${process.env.CONTACT_EMAIL || 'wfme2021@gmail.com'}, info@wrkpersonaltraining.co.nz`;
+
+        const adminMail = {
+          from: primaryFrom,
+          to: adminRecipient,
+          replyTo: cleanEmail,
+          subject: `New WRK30 Sign-Up: ${cleanName} (${cleanTrackKey === 'home' ? 'Home' : 'Gym'})`,
+          text: [
+            'New WRK30 Opt-In Submission',
+            `First Name: ${cleanName}`,
+            `Email: ${cleanEmail}`,
+            `Mobile: ${cleanMobile || 'Not provided'}`,
+            `Track: ${displayTrack}`,
+            `Main Goal: ${displayGoal}`,
+          ].join('\n'),
+          html: `
+            <h2>New WRK30 Opt-In</h2>
+            <p><strong>First Name:</strong> ${safeName}</p>
+            <p><strong>Email:</strong> ${safeEmail}</p>
+            <p><strong>Mobile:</strong> ${safeMobile}</p>
+            <p><strong>Track:</strong> ${safeTrack}</p>
+            <p><strong>Main Goal:</strong> ${safeGoal}</p>
+          `,
+        };
+
+        const appSectionHtml = hasAppUrl
+          ? `
+            <p style="margin: 24px 0;">
+              <a href="${escapeHtml(liveAppUrl)}" style="display: inline-block; background-color: #047857; color: #ffffff; padding: 14px 24px; border-radius: 8px; text-decoration: none; font-weight: 700;">
+                Open WRK30 in the WRK Training App &rarr;
+              </a>
+            </p>
+            <p style="font-size: 13px; color: #475569;">Direct link: <a href="${escapeHtml(liveAppUrl)}">${escapeHtml(liveAppUrl)}</a></p>
+          `
+          : `
+            <p style="margin: 20px 0; padding: 14px 16px; background-color: #f5f0e7; border-radius: 8px; color: #1f3325;">
+              Hayden will send your direct WRK training app invite link shortly so you can open your ${safeTrack} plan and log Day 1.
+            </p>
+          `;
+
+        const userMail = {
+          from: primaryFrom,
+          to: cleanEmail,
+          subject: 'Your Free WRK30 Setup Details (Home or Gym)',
+          text: [
+            `Hi ${cleanName},`,
+            '',
+            'Welcome to WRK30 - 30 days to build a steady training and habit routine inside the WRK training app.',
+            `Selected Track: ${displayTrack}`,
+            `Main Goal: ${displayGoal}`,
+            '',
+            hasAppUrl
+              ? `Open your free setup in the WRK training app: ${liveAppUrl}`
+              : 'Your direct WRK training app setup link will arrive from Hayden shortly.',
+            '',
+            'Your daily routine is simple: 30 minutes of movement, one whole-food meal idea, one small habit, and a 2-minute lesson. If you miss a day, there is no reset to Day 1 - carry straight on.',
+            '',
+            'Hayden Richards',
+            'WRK Personal Training',
+          ].join('\n'),
+          html: `
+            <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 580px; margin: 0 auto; color: #1f3325; line-height: 1.6; padding: 20px;">
+              <p style="font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #047857; font-weight: 700; margin-bottom: 8px;">WRK30 | FREE 30-DAY FOUNDATION</p>
+              <h2 style="margin-top: 0; color: #1f3325;">Welcome to WRK30, ${safeName}.</h2>
+              <p>You are in. Here is a quick summary of your setup inside the WRK training app:</p>
+              <ul>
+                <li><strong>Workout Track:</strong> ${safeTrack}</li>
+                <li><strong>Main Goal:</strong> ${safeGoal}</li>
+                <li><strong>Pace:</strong> Flexible pace with zero resets to Day 1</li>
+              </ul>
+              ${appSectionHtml}
+              <p style="font-size: 14px; color: #475569;">General fitness coaching only, not medical advice.</p>
+              <p style="margin-top: 24px;">Hayden Richards<br/><strong>WRK Personal Training</strong></p>
+            </div>
+          `,
+        };
+
+        await Promise.allSettled([
+          transporter.sendMail(adminMail),
+          transporter.sendMail(userMail),
+        ]);
+      } catch (mailError) {
+        console.warn('WRK30 email dispatch skipped or failed:', mailError instanceof Error ? mailError.message : 'unknown error');
+      }
+    })();
+
+    await Promise.allSettled([mailerlitePromise, sheetsPromise, emailPromise]);
+
+    return res.status(200).json({
+      success: true,
+      message: 'Your WRK30 details are confirmed.',
+      track: cleanTrackKey,
+      hasAppUrl,
     });
   });
 
@@ -1451,8 +1726,8 @@ Resource: 14-Day Fat Loss Foundations Guide (PDF Lead Magnet)`,
         title = "Corporate Wellness Christchurch & NZ | 12-Week Team Pilot | WRK";
         desc = "Cut employee sick leave and boost team energy across Christchurch and NZ. 12-week corporate wellness pilots from $1,490 + GST in the WRK Training App.";
       } else if (pathOnly === '/wrk30' && IS_WRK30_PREVIEW_ACTIVE) {
-        title = "WRK30 | Free 30-Day Movement Pilot | WRK Personal Training";
-        desc = "Get back into a routine with 30 minutes of movement at your level, a simple meal idea, a small habit and a short lesson. Start WRK30 free inside the WRK training app.";
+        title = "WRK30 | Free 30-Day Workout & Habit Plan for Busy Schedules";
+        desc = "A 30-day routine built for busy weeks, not perfect ones. Get 30-minute home or gym workouts, positive nutrition ideas, hydration, and recovery habits free—zero resets if you miss a day.";
       } else if (pathOnly === '/wrk30' && !IS_WRK30_PREVIEW_ACTIVE) {
         title = "Page Not Found | WRK Personal Training";
         desc = "The page you are looking for does not exist.";

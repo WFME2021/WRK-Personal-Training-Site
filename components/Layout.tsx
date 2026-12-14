@@ -110,24 +110,34 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
       {showPreviewBanner && (
         <div
           role="region"
-          aria-label="WRK30 free 30-day pilot announcement"
-          className="bg-[#1B3B2B] text-[#FAF7F2] py-2 px-3 md:px-8 text-xs font-medium tracking-wide z-[60] relative border-b border-cream/15"
+          aria-label="WRK30 free 30-day foundation announcement"
+          className="bg-[#0F172A] text-[#F8FAFC] py-2 px-3 md:px-8 text-[11px] sm:text-xs font-medium tracking-wider uppercase z-[60] relative border-b border-[#F8FAFC]/15"
         >
           <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
             <p className="flex-1 text-left sm:text-center leading-snug">
-              WRK30: a free 30-day pilot.{' '}
               <Link
                 to="/wrk30"
-                className="inline-flex items-center font-semibold text-citron underline underline-offset-4 whitespace-nowrap ml-1"
+                className="hover:text-[#34D399] transition-colors"
               >
-                See how it works
+                <span className="sm:hidden">
+                  WRK30 • FREE 30-DAY FOUNDATION • HOME OR GYM{' '}
+                  <span className="font-semibold text-[#34D399] underline underline-offset-4 whitespace-nowrap ml-1">
+                    Start Free →
+                  </span>
+                </span>
+                <span className="hidden sm:inline">
+                  WRK30 • FREE 30-DAY FOUNDATION • HOME OR GYM OPTIONS INSIDE THE WRK TRAINING APP{' '}
+                  <span className="font-semibold text-[#34D399] underline underline-offset-4 whitespace-nowrap ml-1.5">
+                    Start Free →
+                  </span>
+                </span>
               </Link>
             </p>
             <button
               type="button"
               onClick={handleDismissBanner}
               aria-label="Dismiss WRK30 announcement"
-              className="shrink-0 p-1 -mr-1 text-[#FAF7F2]/80 hover:text-[#FAF7F2] transition-colors rounded-md"
+              className="shrink-0 p-1 -mr-1 text-[#F8FAFC]/80 hover:text-[#F8FAFC] transition-colors rounded-md"
             >
               <X size={15} />
             </button>

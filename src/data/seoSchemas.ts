@@ -499,22 +499,27 @@ export const WRK30_FAQS: SchemaFaqItem[] = [
   {
     question: 'Is every day hard?',
     answer:
-      'No. Each day is scaled to your starting point and designed to fit around work and family life. Thirty minutes of steady movement at your own level is enough to build a habit without leaving you exhausted.',
+      'No. Every session is capped at 30 minutes of manageable, level-appropriate movement—and on hectic days you can swap in a 30-minute brisk walk. The goal is consistency you can recover from, not boot-camp exhaustion.',
   },
   {
     question: 'Do I have to go to a gym?',
     answer:
-      'No. When you set up in the WRK training app, you can choose a home option or a gym option depending on the space and equipment you have.',
+      'Not at all. Inside the WRK training app, you choose either the Home option (minimal or no equipment) or the Gym option.',
   },
   {
-    question: 'What happens on Day 30?',
+    question: 'What happens if I miss a day?',
     answer:
-      'On Day 30, you repeat the same simple benchmark from Day 1 so you can notice your own consistency in real life. There are no body photos and no body measurements.',
+      'Nothing breaks. There is no reset back to Day 1 and no doubling up tomorrow. You carry straight on from where you left off.',
   },
   {
-    question: 'Can I join now?',
+    question: 'Are there weigh-ins, calorie counting, or progress photos?',
     answer:
-      'Yes. WRK30 is a free 30-day pilot inside the WRK training app with no card or payment required. Select Start WRK30 Free to set up your plan and choose your level.',
+      'None. WRK30 focuses on one positive nutrition choice a day (with optional whole-food recipes) and a Day-1 vs. Day-30 movement check-in—zero scales, zero food-weighing, and zero body photos.',
+  },
+  {
+    question: 'What happens after Day 30?',
+    answer:
+      "You keep the habits you've built. If you want a personalised 90-day strength or nutrition coaching plan (online worldwide or 1-on-1 in Addington, Christchurch), you'll have the option to apply—with zero pressure.",
   },
 ];
 
