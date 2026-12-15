@@ -434,11 +434,14 @@ async function startServer() {
 
   // Contact Form Submission
   app.post("/api/contact", async (req, res) => {
-    const { name, email, phone, message, interest, referralSource, phase, goal } = req.body;
+    const { name, email, phone, message, interest, referralSource, phase, goal, training_location } = req.body;
 
     if (!name || !email) {
       return res.status(400).json({ error: "Missing required fields" });
     }
+
+    const safeMessage = typeof message === "string" ? message : "";
+    const cleanTrainingLocation = typeof training_location === "string" ? training_location.trim() : "";
 
     try {
       // Lazy load nodemailer
@@ -457,7 +460,7 @@ async function startServer() {
       // Port 465 MUST use secure: true (Implicit SSL)
       const isSecure = port === 465;
 
-      const transporter = nodemailer.createTransport({
+      const transporter = nodemailer?.createTransport({
         host: process.env.SMTP_HOST,
         port: port,
         secure: isSecure,
@@ -475,23 +478,24 @@ async function startServer() {
         text: `
 Name: ${name}
 Email: ${email}
-Phone: ${phone}
-Interest: ${interest}
-Referral Source: ${referralSource}
-
+Phone: ${phone || ''}
+Interest: ${interest || ''}
+Referral Source: ${referralSource || ''}
+${cleanTrainingLocation ? `Training Location: ${cleanTrainingLocation}\n` : ''}
 Message:
-${message}
+${safeMessage}
         `,
         html: `
 <h3>New Inquiry from Website</h3>
 <p><strong>Name:</strong> ${name}</p>
 <p><strong>Email:</strong> ${email}</p>
-<p><strong>Phone:</strong> ${phone}</p>
-<p><strong>Interest:</strong> ${interest}</p>
-<p><strong>Referral Source:</strong> ${referralSource}</p>
+<p><strong>Phone:</strong> ${phone || ''}</p>
+<p><strong>Interest:</strong> ${interest || ''}</p>
+<p><strong>Referral Source:</strong> ${referralSource || ''}</p>
+${cleanTrainingLocation ? `<p><strong>Training Location:</strong> ${cleanTrainingLocation}</p>` : ''}
 <br/>
 <p><strong>Message:</strong></p>
-<p>${message.replace(/\n/g, '<br/>')}</p>
+<p>${safeMessage.replace(/\n/g, '<br/>')}</p>
         `,
       };
 
@@ -520,9 +524,25 @@ ${message}
       };
 
       try {
-        await sendMailRobust(transporter, mailOptions, process.env.SMTP_USER);
-        console.log("Email sent successfully");
-      } catch (emailError) {
+        if (transporter) {
+          await sendMailRobust(transporter, mailOptions, process.env.SMTP_USER);
+          if (cleanTrainingLocation) {
+            const wrk30Url = (process.env.WRK30_ONBOARDING_URL || WRK30_ONBOARDING_URL || 'https://wrkpersonaltraining.mypthub.net/p/243877').trim();
+            await sendMailRobust(
+              transporter,
+              {
+                from: process.env.SMTP_FROM || process.env.SMTP_USER || '"WRK Personal Training" <info@wrkpersonaltraining.co.nz>',
+                to: email,
+                subject: 'Your Free WRK30 Access & Backup Login Link',
+                text: `Hi ${name},\n\nYou're in for WRK30.\n\nOpen your WRK30 setup inside the WRK training app here:\n${wrk30Url}\n\nTraining preference noted: ${cleanTrainingLocation}.\n\nHayden Richards\nWRK Personal Training`,
+                html: `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 560px; margin: 0 auto; color: #18181B; line-height: 1.6;"><p style="font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #1E3B2F; font-weight: 700;">WRK30 • FREE 30-DAY PROGRAMME</p><h2 style="color: #18181B;">You&apos;re in, ${name}.</h2><p>Here is your backup link to open your WRK30 setup inside the WRK training app anytime:</p><p style="margin: 24px 0;"><a href="${wrk30Url}" style="display: inline-block; background-color: #C6E24A; color: #18181B; padding: 14px 24px; border-radius: 8px; text-decoration: none; font-weight: 700;">Open WRK30 Setup &rarr;</a></p><p style="font-size: 13px; color: #52525B;">Direct link: <a href="${wrk30Url}">${wrk30Url}</a></p><p>Hayden Richards<br/><strong>WRK Personal Training</strong></p></div>`,
+              },
+              process.env.SMTP_USER
+            );
+          }
+          console.log("Email sent successfully");
+        }
+      } catch (emailError: any) {
         if (emailError.message && emailError.message.includes("SMTP Authentication Failed")) { console.warn("Skipping contact email: SMTP Authentication Failed (check Settings)"); } else { console.error("Failed to send email:", emailError); }
       }
 
@@ -635,14 +655,15 @@ ${message}
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-              type: 'contact',
+              type: cleanTrainingLocation ? 'wrk30_signup' : 'contact',
               date: new Date().toISOString(),
               name,
               email,
               phone,
               interest,
               referralSource,
-              message
+              ...(cleanTrainingLocation ? { training_location: cleanTrainingLocation } : {}),
+              message: safeMessage
             })
           });
           console.log('Successfully sent to Google Sheets Webhook');
@@ -1727,7 +1748,7 @@ Resource: 14-Day Fat Loss Foundations Guide (PDF Lead Magnet)`,
         desc = "Cut employee sick leave and boost team energy across Christchurch and NZ. 12-week corporate wellness pilots from $1,490 + GST in the WRK Training App.";
       } else if (pathOnly === '/wrk30' && IS_WRK30_PREVIEW_ACTIVE) {
         title = "WRK30 | Free 30-Day Workout & Habit Plan for Real Life";
-        desc = "Keep the promises you make to yourself, 30 minutes at a time. Get a realistic 30-day plan inside the WRK training app—built-in home workout alternatives, zero weigh-ins, and no resets if you miss a day.";
+        desc = "A realistic 30-day workout and habit plan inside the WRK training app. 30-minute home or gym sessions, zero weigh-ins, and no resets if you miss a day.";
       } else if (pathOnly === '/wrk30' && !IS_WRK30_PREVIEW_ACTIVE) {
         title = "Page Not Found | WRK Personal Training";
         desc = "The page you are looking for does not exist.";

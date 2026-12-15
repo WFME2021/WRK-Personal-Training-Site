@@ -1,22 +1,25 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   Check,
+  CheckCircle2,
   ChevronDown,
   Clock,
   Dumbbell,
   Home,
   ShieldCheck,
   Smartphone,
+  X,
 } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
 import {
-  WRK30_ONBOARDING_URL,
   WRK30_PUBLIC_RELEASE,
 } from '../constants';
 import { APP_SCREENS, AppScreenId, AppScreenItem } from '../src/data/appScreens';
 import { WRK30_FAQS, buildWrk30Schema } from '../src/data/seoSchemas';
+import { trackEvent } from '../utils/analytics';
 
 type SessionVariant = 'gym' | 'home';
+type TrainingLocation = 'home' | 'gym' | 'mix';
 
 interface PromiseItem {
   id: string;
@@ -180,7 +183,7 @@ const HOW_IT_WORKS_STEPS = [
   {
     number: '01',
     title: 'Unlock your free account',
-    copy: 'Click any button on this page to create your free WRK30 account in the WRK training app and complete a gentle Day 1 baseline.',
+    copy: 'Choose where you will mostly train below, enter your name and email, and open your free WRK30 account in the WRK training app with a gentle Day 1 baseline.',
   },
   {
     number: '02',
@@ -201,12 +204,35 @@ const WHO_ITS_FOR_ITEMS = [
   "You're tired of weigh-ins, progress photos, and all-or-nothing rules.",
 ];
 
+const WHO_ITS_NOT_FOR_ITEMS = [
+  'You\u2019re chasing an extreme 30-day "shred" or punishing two-a-day workouts.',
+  'You want strict meal plans, daily scale weigh-ins, or progress photos.',
+  'You need clinical physiotherapy, ACC injury rehabilitation, or medical dosing advice (always work with your GP or prescribing clinician for medical care).',
+];
+
+const TRAINING_LOCATION_OPTIONS: { id: TrainingLocation; label: string }[] = [
+  { id: 'home', label: 'At home (bodyweight or light gear)' },
+  { id: 'gym', label: 'At a gym' },
+  { id: 'mix', label: 'A mix of both' },
+];
+
+const WRK30_DIRECT_ACCESS_URL = 'https://wrkpersonaltraining.mypthub.net/p/243877';
+
 export const Wrk30: React.FC = () => {
   const [checkedPromises, setCheckedPromises] = useState<Record<string, boolean>>(() =>
     Object.fromEntries(HERO_PROMISES.map((item) => [item.id, true]))
   );
   const [sessionVariant, setSessionVariant] = useState<SessionVariant>('home');
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+
+  // Inline 2-step opt-in form state
+  const [formStep, setFormStep] = useState<1 | 2>(1);
+  const [trainingLocation, setTrainingLocation] = useState<TrainingLocation | null>(null);
+  const [firstName, setFirstName] = useState('');
+  const [email, setEmail] = useState('');
+  const [submitStatus, setSubmitStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [submitError, setSubmitError] = useState('');
+  const redirectTimerRef = useRef<number | null>(null);
 
   // Sticky Mobile Bar Visibility
   const heroRef = useRef<HTMLElement | null>(null);
@@ -215,6 +241,11 @@ export const Wrk30: React.FC = () => {
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    return () => {
+      if (redirectTimerRef.current !== null) {
+        window.clearTimeout(redirectTimerRef.current);
+      }
+    };
   }, []);
 
   useEffect(() => {
@@ -274,11 +305,82 @@ export const Wrk30: React.FC = () => {
     setOpenFaqIndex((prev) => (prev === index ? null : index));
   };
 
+  const selectedLocationOption = TRAINING_LOCATION_OPTIONS.find(
+    (opt) => opt.id === trainingLocation
+  );
+
+  const handleLocationSelect = (locationId: TrainingLocation) => {
+    setTrainingLocation(locationId);
+    setSubmitError('');
+    setFormStep(2);
+  };
+
+  const handleWrk30Submit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!trainingLocation) {
+      setFormStep(1);
+      setSubmitError('Please select where you will mostly train.');
+      return;
+    }
+
+    const cleanName = firstName.trim();
+    const cleanEmail = email.trim();
+    if (!cleanName || !cleanEmail) {
+      setSubmitError('Please enter your first name and email address.');
+      return;
+    }
+
+    setSubmitStatus('submitting');
+    setSubmitError('');
+
+    const locationLabel = selectedLocationOption?.label || trainingLocation;
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: cleanName,
+          email: cleanEmail,
+          phone: '',
+          training_location: trainingLocation,
+          interest: `WRK30 Free 30-Day Programme (${locationLabel})`,
+          referralSource: '/wrk30',
+          phase: `WRK30 (${trainingLocation})`,
+          goal: 'WRK30 Free 30-Day Programme',
+          message: `WRK30 inline opt-in from /wrk30. Training location: ${locationLabel} (${trainingLocation}).`,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error('Could not submit your details right now. Please try again.');
+      }
+
+      trackEvent('wrk30_signup_submitted', {
+        training_location: trainingLocation,
+      });
+
+      setSubmitStatus('success');
+      redirectTimerRef.current = window.setTimeout(() => {
+        window.location.assign(WRK30_DIRECT_ACCESS_URL);
+      }, 1500);
+    } catch (err: unknown) {
+      setSubmitStatus('error');
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : 'Could not submit your details right now. Please try again.'
+      );
+    }
+  };
+
   return (
     <div className="bg-[#FAF8F5] text-[#18181B] min-h-screen font-sans selection:bg-[#1E3B2F] selection:text-[#FAF8F5]">
       <SeoHead
         title="WRK30 | Free 30-Day Workout & Habit Plan for Real Life"
-        description="Keep the promises you make to yourself, 30 minutes at a time. Get a realistic 30-day plan inside the WRK training app—built-in home workout alternatives, zero weigh-ins, and no resets if you miss a day."
+        description="A realistic 30-day workout and habit plan inside the WRK training app. 30-minute home or gym sessions, zero weigh-ins, and no resets if you miss a day."
         schema={buildWrk30Schema()}
         noIndex={!WRK30_PUBLIC_RELEASE}
       />
@@ -312,9 +414,8 @@ export const Wrk30: React.FC = () => {
 
             <div className="flex flex-col sm:flex-row sm:items-center gap-3.5 sm:gap-5 mb-6">
               <a
-                href={WRK30_ONBOARDING_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#join-wrk30"
+                onClick={(e) => scrollToSection(e, 'join-wrk30')}
                 className="w-full sm:w-auto inline-flex items-center justify-center bg-[#C6E24A] hover:brightness-95 text-[#18181B] border border-[#1E3B2F]/20 px-7 py-3.5 min-h-[48px] text-sm font-bold tracking-tight rounded-lg transition-all shadow-sm whitespace-nowrap shrink-0"
               >
                 Start WRK30 Free →
@@ -329,19 +430,24 @@ export const Wrk30: React.FC = () => {
               </a>
             </div>
 
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-[#3F3F46] border-t border-[#1E3B2F]/15 pt-4">
-              <span className="inline-flex items-center gap-1.5">
-                <Check className="w-4 h-4 text-[#1E3B2F] shrink-0" aria-hidden="true" />
-                Free to join
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Check className="w-4 h-4 text-[#1E3B2F] shrink-0" aria-hidden="true" />
-                No card required
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Check className="w-4 h-4 text-[#1E3B2F] shrink-0" aria-hidden="true" />
-                Home workout alternatives included
-              </span>
+            <div className="border-t border-[#1E3B2F]/15 pt-4 space-y-2.5">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-[#3F3F46]">
+                <span className="inline-flex items-center gap-1.5">
+                  <Check className="w-4 h-4 text-[#1E3B2F] shrink-0" aria-hidden="true" />
+                  Free to join
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Check className="w-4 h-4 text-[#1E3B2F] shrink-0" aria-hidden="true" />
+                  No card required
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Check className="w-4 h-4 text-[#1E3B2F] shrink-0" aria-hidden="true" />
+                  Home workout alternatives included
+                </span>
+              </div>
+              <p className="text-xs sm:text-sm text-[#3F3F46]/90 font-medium">
+                20+ years coaching in NZ • 30-minute sessions • Zero weigh-ins or calorie math
+              </p>
             </div>
           </div>
 
@@ -717,13 +823,13 @@ export const Wrk30: React.FC = () => {
         </div>
       </section>
 
-      {/* SECTION 8: WHO IT'S FOR */}
+      {/* SECTION 8: WHO IT'S FOR & NOT FOR */}
       <section
         aria-labelledby="wrk30-who-heading"
         className="py-16 md:py-20 px-4 sm:px-6 md:px-8 bg-[#FAF8F5] border-b border-[#1E3B2F]/10"
       >
-        <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          <div className="lg:col-span-5">
+        <div className="max-w-5xl mx-auto">
+          <div className="max-w-2xl mb-10 md:mb-12">
             <p className="text-xs uppercase tracking-[0.18em] font-semibold text-[#1E3B2F] mb-2">
               WHO IT&apos;S FOR
             </p>
@@ -735,24 +841,45 @@ export const Wrk30: React.FC = () => {
             </h2>
           </div>
 
-          <ul className="lg:col-span-7 space-y-4">
-            {WHO_ITS_FOR_ITEMS.map((item) => (
-              <li
-                key={item}
-                className="flex items-start gap-3.5 bg-[#FFFFFF] rounded-xl border border-[#1E3B2F]/12 p-5"
-              >
-                <span
-                  aria-hidden="true"
-                  className="w-5 h-5 rounded-md bg-[#C6E24A] text-[#18181B] flex items-center justify-center shrink-0 mt-0.5"
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+            <ul className="lg:col-span-7 space-y-4">
+              {WHO_ITS_FOR_ITEMS.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-3.5 bg-[#FFFFFF] rounded-xl border border-[#1E3B2F]/12 p-5"
                 >
-                  <Check className="w-3.5 h-3.5 stroke-[2.5]" />
-                </span>
-                <p className="text-sm sm:text-base text-[#3F3F46] leading-relaxed font-medium">
-                  {item}
-                </p>
-              </li>
-            ))}
-          </ul>
+                  <span
+                    aria-hidden="true"
+                    className="w-5 h-5 rounded-md bg-[#C6E24A] text-[#18181B] flex items-center justify-center shrink-0 mt-0.5"
+                  >
+                    <Check className="w-3.5 h-3.5 stroke-[2.5]" />
+                  </span>
+                  <p className="text-sm sm:text-base text-[#3F3F46] leading-relaxed font-medium">
+                    {item}
+                  </p>
+                </li>
+              ))}
+            </ul>
+
+            <div className="lg:col-span-5 bg-[#FFFFFF] rounded-2xl border border-[#1E3B2F]/15 p-6 sm:p-7">
+              <h3 className="font-serif text-xl sm:text-2xl text-[#18181B] font-semibold tracking-tight mb-4">
+                WRK30 probably isn&apos;t for you if...
+              </h3>
+              <ul className="space-y-4">
+                {WHO_ITS_NOT_FOR_ITEMS.map((item) => (
+                  <li key={item} className="flex items-start gap-3">
+                    <span
+                      aria-hidden="true"
+                      className="w-5 h-5 rounded-md bg-[#F5F5F4] border border-[#1E3B2F]/20 text-[#3F3F46] flex items-center justify-center shrink-0 mt-0.5"
+                    >
+                      <X className="w-3.5 h-3.5 stroke-[2.25]" />
+                    </span>
+                    <p className="text-sm sm:text-base text-[#3F3F46] leading-relaxed">{item}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -817,43 +944,185 @@ export const Wrk30: React.FC = () => {
         </div>
       </section>
 
-      {/* SECTION 10: DIRECT-ACCESS CTA CARD (#join-wrk30 — NO FORM) */}
+      {/* SECTION 10: INLINE 2-STEP OPT-IN FORM (#join-wrk30) */}
       <section
         ref={joinRef}
         id="join-wrk30"
         aria-labelledby="wrk30-join-heading"
         className="scroll-mt-20 md:scroll-mt-24 bg-[#FAF8F5] py-16 md:py-24 px-4 sm:px-6 md:px-8"
       >
-        <div className="max-w-3xl mx-auto">
-          <div className="rounded-3xl bg-[#FFFFFF] text-[#18181B] border-2 border-[#1E3B2F]/25 p-7 sm:p-10 md:p-12 shadow-xl text-center">
-            <p className="text-[#1E3B2F] text-xs font-semibold tracking-[0.18em] uppercase mb-3">
-              FREE ACCESS • STARTS IMMEDIATELY
-            </p>
-            <h2
-              id="wrk30-join-heading"
-              className="font-serif text-3xl sm:text-4xl md:text-[2.75rem] text-[#18181B] tracking-tight text-balance mb-4"
-            >
-              Ready for 30 days you can actually stick to?
-            </h2>
-            <p className="text-[#3F3F46] text-base sm:text-lg leading-relaxed max-w-[54ch] mx-auto mb-8">
-              Click the button below to open your free WRK30 setup page, create your login for the
-              WRK training app in 60 seconds, and start at your own pace.
-            </p>
-
-            <a
-              href={WRK30_ONBOARDING_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center bg-[#C6E24A] hover:brightness-95 text-[#18181B] border border-[#1E3B2F]/20 px-4 sm:px-8 py-4 min-h-[54px] text-[13px] sm:text-base font-bold rounded-xl transition-all shadow-sm whitespace-nowrap"
-            >
-              Access the Free WRK30 Challenge →
-            </a>
-
-            <div className="mt-8 pt-6 border-t border-[#1E3B2F]/15 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm font-medium text-[#18181B]">
-              <p>1. Click the button above</p>
-              <p>2. Create your free WRK training app login ($0.00)</p>
-              <p>3. Start Day 1 whenever you&apos;re ready</p>
+        <div className="max-w-2xl mx-auto">
+          <div className="rounded-3xl bg-[#FFFFFF] text-[#18181B] border-2 border-[#1E3B2F]/25 p-6 sm:p-10 md:p-12 shadow-xl">
+            <div className="text-center mb-7">
+              <p className="text-[#1E3B2F] text-xs font-semibold tracking-[0.18em] uppercase mb-3">
+                FREE ACCESS • STARTS IMMEDIATELY
+              </p>
+              <h2
+                id="wrk30-join-heading"
+                className="font-serif text-3xl sm:text-4xl text-[#18181B] tracking-tight text-balance mb-3"
+              >
+                Ready for 30 days you can actually stick to?
+              </h2>
+              <p className="text-[#3F3F46] text-sm sm:text-base leading-relaxed max-w-[50ch] mx-auto">
+                Tell us where you plan to train, pop in your details, and head straight to your free
+                WRK training app setup.
+              </p>
             </div>
+
+            {submitStatus === 'success' ? (
+              <div
+                role="status"
+                aria-live="polite"
+                className="rounded-2xl bg-[#1E3B2F] text-[#FAF8F5] p-6 sm:p-8 text-center space-y-4"
+              >
+                <div className="w-12 h-12 rounded-full bg-[#C6E24A] text-[#18181B] flex items-center justify-center mx-auto">
+                  <CheckCircle2 className="w-6 h-6" aria-hidden="true" />
+                </div>
+                <p className="font-serif text-xl sm:text-2xl text-[#FAF8F5] font-semibold leading-snug">
+                  You&apos;re in. Opening your WRK30 setup now... We&apos;ve also emailed your login
+                  link so you can come back anytime.
+                </p>
+                <div className="pt-2">
+                  <a
+                    href={WRK30_DIRECT_ACCESS_URL}
+                    className="inline-flex items-center justify-center bg-[#C6E24A] hover:brightness-95 text-[#18181B] font-bold text-sm px-6 py-3 rounded-xl transition-all"
+                  >
+                    Open WRK30 Setup →
+                  </a>
+                </div>
+              </div>
+            ) : (
+              <div>
+                {/* Step Indicator */}
+                <div className="flex items-center justify-between gap-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#1E3B2F] mb-5 pb-3 border-b border-[#1E3B2F]/12">
+                  <span className="whitespace-nowrap">Step {formStep} of 2</span>
+                  {formStep === 2 && selectedLocationOption && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setFormStep(1);
+                        setSubmitError('');
+                      }}
+                      className="text-xs font-semibold text-[#1E3B2F] hover:opacity-75 underline underline-offset-4 cursor-pointer normal-case tracking-normal whitespace-nowrap"
+                    >
+                      ← Change preference
+                    </button>
+                  )}
+                </div>
+
+                {formStep === 1 ? (
+                  <div>
+                    <h3
+                      id="wrk30-step1-label"
+                      className="font-serif text-xl sm:text-2xl text-[#18181B] font-semibold tracking-tight mb-4"
+                    >
+                      Where will you mostly train over the next 30 days?
+                    </h3>
+                    <div
+                      role="radiogroup"
+                      aria-labelledby="wrk30-step1-label"
+                      className="space-y-3"
+                    >
+                      {TRAINING_LOCATION_OPTIONS.map((option) => {
+                        const isSelected = trainingLocation === option.id;
+                        return (
+                          <button
+                            key={option.id}
+                            type="button"
+                            role="radio"
+                            aria-checked={isSelected}
+                            onClick={() => handleLocationSelect(option.id)}
+                            className={`w-full min-h-[54px] rounded-xl border px-5 py-3.5 text-left flex items-center justify-between gap-4 transition-all cursor-pointer ${
+                              isSelected
+                                ? 'bg-[#1E3B2F] text-[#FAF8F5] border-[#1E3B2F] shadow-sm'
+                                : 'bg-[#FAF8F5] text-[#18181B] border-[#1E3B2F]/20 hover:border-[#1E3B2F]'
+                            }`}
+                          >
+                            <span className="text-sm sm:text-base font-semibold leading-snug">
+                              {option.label}
+                            </span>
+                            <span
+                              aria-hidden="true"
+                              className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 ${
+                                isSelected
+                                  ? 'bg-[#C6E24A] border-[#C6E24A] text-[#18181B]'
+                                  : 'border-[#1E3B2F]/35 bg-[#FFFFFF]'
+                              }`}
+                            >
+                              {isSelected && <Check className="w-3.5 h-3.5 stroke-[2.75]" />}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ) : (
+                  <form onSubmit={handleWrk30Submit} className="space-y-4">
+                    <div>
+                      <label
+                        htmlFor="wrk30-first-name"
+                        className="block text-xs uppercase tracking-[0.14em] font-semibold text-[#1E3B2F] mb-1.5"
+                      >
+                        First Name *
+                      </label>
+                      <input
+                        id="wrk30-first-name"
+                        type="text"
+                        required
+                        autoComplete="given-name"
+                        value={firstName}
+                        onChange={(e) => setFirstName(e.target.value)}
+                        placeholder="Your first name"
+                        className="w-full min-h-[48px] bg-[#FAF8F5] border border-[#1E3B2F]/20 rounded-xl px-4 py-3 text-sm sm:text-base text-[#18181B] placeholder:text-[#71717A] focus:outline-none focus:ring-2 focus:ring-[#1E3B2F] focus:border-[#1E3B2F]"
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="wrk30-email"
+                        className="block text-xs uppercase tracking-[0.14em] font-semibold text-[#1E3B2F] mb-1.5"
+                      >
+                        Email Address *
+                      </label>
+                      <input
+                        id="wrk30-email"
+                        type="email"
+                        required
+                        autoComplete="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="you@example.co.nz"
+                        className="w-full min-h-[48px] bg-[#FAF8F5] border border-[#1E3B2F]/20 rounded-xl px-4 py-3 text-sm sm:text-base text-[#18181B] placeholder:text-[#71717A] focus:outline-none focus:ring-2 focus:ring-[#1E3B2F] focus:border-[#1E3B2F]"
+                      />
+                    </div>
+
+                    {submitStatus === 'error' && submitError && (
+                      <p
+                        role="alert"
+                        className="rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-xs sm:text-sm font-medium text-red-800"
+                      >
+                        {submitError}
+                      </p>
+                    )}
+
+                    <button
+                      type="submit"
+                      disabled={submitStatus === 'submitting'}
+                      className="w-full min-h-[54px] bg-[#C6E24A] hover:brightness-95 text-[#18181B] border border-[#1E3B2F]/20 px-6 py-3.5 text-sm sm:text-base font-bold rounded-xl transition-all shadow-sm cursor-pointer disabled:opacity-60"
+                    >
+                      {submitStatus === 'submitting'
+                        ? 'Sending Your Free WRK30 Access...'
+                        : 'Send My Free WRK30 Access →'}
+                    </button>
+
+                    <p className="text-xs sm:text-sm text-[#3F3F46] text-center leading-relaxed pt-1">
+                      No spam, no card required. You&apos;ll go straight to your WRK training app
+                      setup page and get a backup link by email.
+                    </p>
+                  </form>
+                )}
+              </div>
+            )}
           </div>
 
           <p className="mt-5 text-center text-xs text-[#3F3F46] leading-relaxed flex items-center justify-center gap-1.5">
@@ -884,9 +1153,8 @@ export const Wrk30: React.FC = () => {
       {showMobileStickyCta && (
         <div className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#1E3B2F]/95 backdrop-blur-md border-t border-[#FAF8F5]/15 px-4 py-2">
           <a
-            href={WRK30_ONBOARDING_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#join-wrk30"
+            onClick={(e) => scrollToSection(e, 'join-wrk30')}
             className="w-full inline-flex items-center justify-center bg-[#C6E24A] hover:brightness-95 text-[#18181B] border border-[#1E3B2F]/20 min-h-[44px] py-2.5 px-4 text-sm font-bold rounded-lg shadow-sm transition-all"
           >
             Start WRK30 Free →

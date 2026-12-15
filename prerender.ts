@@ -171,7 +171,7 @@ const run = async () => {
       desc = "Read plain-English guides from WRK Personal Training on strength training, lean muscle preservation, everyday protein habits, and sustainable weight loss.";
     } else if (url === '/wrk30') {
       title = "WRK30 | Free 30-Day Workout & Habit Plan for Real Life";
-      desc = "Keep the promises you make to yourself, 30 minutes at a time. Get a realistic 30-day plan inside the WRK training app—built-in home workout alternatives, zero weigh-ins, and no resets if you miss a day.";
+      desc = "A realistic 30-day workout and habit plan inside the WRK training app. 30-minute home or gym sessions, zero weigh-ins, and no resets if you miss a day.";
     } else if (url === '/summer-momentum') {
       title = "GLP-1 Summer Training Plan | 6-Week Intake | WRK";
       desc = "A calm 6-week GLP-1 summer training plan from 30 Nov to 8 Jan. Maintain strength, manage holiday BBQs, and stay steady for $149 NZD.";

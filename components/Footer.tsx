@@ -1,9 +1,11 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { BRAND_NAME } from '../constants';
 import { trackAssessmentCtaClick } from '../utils/analytics';
 
 export const Footer: React.FC = () => {
+  const { pathname } = useLocation();
+  const isWrk30Route = pathname === '/wrk30' || pathname === '/wrk30/';
   return (
     <footer className="bg-forest text-cream relative overflow-hidden pt-16 md:pt-20 pb-24 md:pb-12 border-t border-forest-deep">
       {/* Massive Background Text */}
@@ -33,10 +35,22 @@ export const Footer: React.FC = () => {
               <div className="relative">
                 <select name="phase" defaultValue="" className="w-full bg-forest-deep border border-cream/25 text-cream placeholder:text-cream/45 rounded-md px-3 py-2.5 text-sm focus:outline-none focus:border-citron appearance-none cursor-pointer">
                   <option value="" disabled className="bg-forest-deep text-cream/75">Select your current phase...</option>
-                  <option value="I am currently in the active weight loss phase" className="bg-forest-deep text-cream">I am currently in the active weight loss phase</option>
-                  <option value="I am preparing to transition/wean off medication" className="bg-forest-deep text-cream">I am preparing to transition/wean off medication</option>
-                  <option value="I am post-medication and looking to maintain my habits" className="bg-forest-deep text-cream">I am post-medication and looking to maintain my habits</option>
-                  <option value="General personal training enquiry" className="bg-forest-deep text-cream">General personal training enquiry</option>
+                  {isWrk30Route ? (
+                    <>
+                      <option value="Getting started again / building 40+ strength" className="bg-forest-deep text-cream">Getting started again / building 40+ strength</option>
+                      <option value="General personal training enquiry" className="bg-forest-deep text-cream">General personal training enquiry</option>
+                      <option value="I am currently in the active weight loss phase (GLP-1)" className="bg-forest-deep text-cream">I am currently in the active weight loss phase (GLP-1)</option>
+                      <option value="I am preparing to transition or wean off medication" className="bg-forest-deep text-cream">I am preparing to transition or wean off medication</option>
+                      <option value="I am post-medication and looking to maintain my habits" className="bg-forest-deep text-cream">I am post-medication and looking to maintain my habits</option>
+                    </>
+                  ) : (
+                    <>
+                      <option value="I am currently in the active weight loss phase" className="bg-forest-deep text-cream">I am currently in the active weight loss phase</option>
+                      <option value="I am preparing to transition/wean off medication" className="bg-forest-deep text-cream">I am preparing to transition/wean off medication</option>
+                      <option value="I am post-medication and looking to maintain my habits" className="bg-forest-deep text-cream">I am post-medication and looking to maintain my habits</option>
+                      <option value="General personal training enquiry" className="bg-forest-deep text-cream">General personal training enquiry</option>
+                    </>
+                  )}
                 </select>
                 <div className="absolute inset-y-0 right-4 flex items-center pointer-events-none text-cream/70">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6"/></svg>

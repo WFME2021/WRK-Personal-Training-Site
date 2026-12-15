@@ -519,7 +519,7 @@ export const WRK30_FAQS: SchemaFaqItem[] = [
   {
     question: 'What happens after Day 30?',
     answer:
-      "You keep the habits you've built. If you want help mapping out your next chapter—online worldwide or 1-on-1 in Addington, Christchurch—we can chat then with zero pressure.",
+      'You keep every habit you built, with zero obligation. If you want to keep momentum going inside the WRK training app, you can step into one of our self-guided DIY programmes, grab the $29 GLP-1 Workout Toolkit, or book a free 15-minute chat to map out 1:1 coaching (online across NZ or in Addington, Christchurch).',
   },
 ];
 
