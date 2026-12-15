@@ -185,10 +185,10 @@ async function startServer() {
       gym: 'Gym Workouts (Full Gym Access)',
     };
     const goalMap: Record<string, string> = {
-      routine: 'Get back into a consistent routine',
-      strength: 'Build strength, fitness & daily energy',
-      weight_loss: 'Support healthy weight loss & protect muscle',
-      beginner: 'Start fresh as a beginner',
+      routine: 'Getting back into a consistent routine',
+      strength: 'Building everyday strength & energy',
+      weight_loss: 'Supporting healthy weight loss & keeping strength',
+      beginner: 'Starting fresh as a beginner',
     };
 
     const cleanTrackKey = typeof track === 'string' && trackMap[track] ? track : '';
@@ -383,7 +383,7 @@ async function startServer() {
           text: [
             `Hi ${cleanName},`,
             '',
-            'Welcome to WRK30 - 30 days to build a steady training and habit routine inside the WRK training app.',
+            'Welcome to WRK30 - 30 days to build a consistent training and habit routine inside the WRK training app.',
             `Selected Track: ${displayTrack}`,
             `Main Goal: ${displayGoal}`,
             '',
@@ -391,14 +391,14 @@ async function startServer() {
               ? `Open your free setup in the WRK training app: ${liveAppUrl}`
               : 'Your direct WRK training app setup link will arrive from Hayden shortly.',
             '',
-            'Your daily routine is simple: 30 minutes of movement, one whole-food meal idea, one small habit, and a 2-minute lesson. If you miss a day, there is no reset to Day 1 - carry straight on.',
+            'Your daily promises are simple: 30 minutes of movement, one positive nutrition choice, your daily water target, a 30-minute screen-free wind-down, and a two-minute daily note. If you miss a day, there is no reset to Day 1 - carry straight on.',
             '',
             'Hayden Richards',
             'WRK Personal Training',
           ].join('\n'),
           html: `
             <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 580px; margin: 0 auto; color: #1f3325; line-height: 1.6; padding: 20px;">
-              <p style="font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #047857; font-weight: 700; margin-bottom: 8px;">WRK30 | FREE 30-DAY FOUNDATION</p>
+              <p style="font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #047857; font-weight: 700; margin-bottom: 8px;">WRK30 | FREE 30-DAY PROGRAMME</p>
               <h2 style="margin-top: 0; color: #1f3325;">Welcome to WRK30, ${safeName}.</h2>
               <p>You are in. Here is a quick summary of your setup inside the WRK training app:</p>
               <ul>
@@ -1726,8 +1726,8 @@ Resource: 14-Day Fat Loss Foundations Guide (PDF Lead Magnet)`,
         title = "Corporate Wellness Christchurch & NZ | 12-Week Team Pilot | WRK";
         desc = "Cut employee sick leave and boost team energy across Christchurch and NZ. 12-week corporate wellness pilots from $1,490 + GST in the WRK Training App.";
       } else if (pathOnly === '/wrk30' && IS_WRK30_PREVIEW_ACTIVE) {
-        title = "WRK30 | Free 30-Day Workout & Habit Plan for Busy Schedules";
-        desc = "A 30-day routine built for busy weeks, not perfect ones. Get 30-minute home or gym workouts, positive nutrition ideas, hydration, and recovery habits free—zero resets if you miss a day.";
+        title = "WRK30 | Free 30-Day Workout & Habit Plan for Real Life";
+        desc = "Keep the promises you make to yourself, 30 minutes at a time. Get a realistic 30-day plan inside the WRK training app—built-in home workout alternatives, zero weigh-ins, and no resets if you miss a day.";
       } else if (pathOnly === '/wrk30' && !IS_WRK30_PREVIEW_ACTIVE) {
         title = "Page Not Found | WRK Personal Training";
         desc = "The page you are looking for does not exist.";

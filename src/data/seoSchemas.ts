@@ -504,7 +504,7 @@ export const WRK30_FAQS: SchemaFaqItem[] = [
   {
     question: 'Do I have to go to a gym?',
     answer:
-      'Not at all. Inside the WRK training app, you choose either the Home option (minimal or no equipment) or the Gym option.',
+      'Not at all. Every scheduled training day inside the WRK training app includes a built-in home workout alternative with minimal or no equipment—so you can train at home, at the gym, or mix both depending on your day.',
   },
   {
     question: 'What happens if I miss a day?',
@@ -514,12 +514,12 @@ export const WRK30_FAQS: SchemaFaqItem[] = [
   {
     question: 'Are there weigh-ins, calorie counting, or progress photos?',
     answer:
-      'None. WRK30 focuses on one positive nutrition choice a day (with optional whole-food recipes) and a Day-1 vs. Day-30 movement check-in—zero scales, zero food-weighing, and zero body photos.',
+      'None. WRK30 focuses on one positive nutrition choice a day (with optional whole-food recipes) and a Day 1 vs. Day 30 movement check-in—zero scales, zero food-weighing, and zero body photos.',
   },
   {
     question: 'What happens after Day 30?',
     answer:
-      "You keep the habits you've built. If you want a personalised 90-day strength or nutrition coaching plan (online worldwide or 1-on-1 in Addington, Christchurch), you'll have the option to apply—with zero pressure.",
+      "You keep the habits you've built. If you want help mapping out your next chapter—online worldwide or 1-on-1 in Addington, Christchurch—we can chat then with zero pressure.",
   },
 ];
 

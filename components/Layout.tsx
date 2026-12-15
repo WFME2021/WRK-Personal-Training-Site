@@ -6,13 +6,11 @@ import { Footer } from './Footer';
 import { trackCorporateEnquiryClick } from '../utils/analytics';
 
 const SUMMER_BANNER_DISMISSED_KEY = 'wrk_summer_momentum_banner_dismissed';
-const WRK30_PREVIEW_BANNER_DISMISSED_KEY = 'wrk_wrk30_preview_banner_dismissed';
 
 export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isBannerDismissed, setIsBannerDismissed] = useState(false);
-  const [isPreviewBannerDismissed, setIsPreviewBannerDismissed] = useState(false);
   const location = useLocation();
   const isCorporatePage =
     location.pathname === '/corporate-wellness' ||
@@ -28,9 +26,6 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
         if (window.sessionStorage.getItem(SUMMER_BANNER_DISMISSED_KEY) === 'true') {
           setIsBannerDismissed(true);
         }
-        if (window.sessionStorage.getItem(WRK30_PREVIEW_BANNER_DISMISSED_KEY) === 'true') {
-          setIsPreviewBannerDismissed(true);
-        }
       }
     } catch {
       // Ignore storage access errors
@@ -38,17 +33,10 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   }, []);
 
   const handleDismissBanner = () => {
-    if (IS_WRK30_PREVIEW_ACTIVE) {
-      setIsPreviewBannerDismissed(true);
-    } else {
-      setIsBannerDismissed(true);
-    }
+    setIsBannerDismissed(true);
     try {
       if (typeof window !== 'undefined') {
-        window.sessionStorage.setItem(
-          IS_WRK30_PREVIEW_ACTIVE ? WRK30_PREVIEW_BANNER_DISMISSED_KEY : SUMMER_BANNER_DISMISSED_KEY,
-          'true'
-        );
+        window.sessionStorage.setItem(SUMMER_BANNER_DISMISSED_KEY, 'true');
       }
     } catch {
       // Ignore storage access errors
@@ -100,48 +88,28 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
     ? 'bg-[#C6E24A] text-[#18181B] hover:brightness-95 border border-[#18181B]/15'
     : 'bg-citron text-forest hover:brightness-95 border border-forest/20';
 
-  const showPreviewBanner = IS_WRK30_PREVIEW_ACTIVE && !isPreviewBannerDismissed && !isCorporatePage;
+  const showPreviewBanner = IS_WRK30_PREVIEW_ACTIVE;
   const showSummerBanner = !IS_WRK30_PREVIEW_ACTIVE && ENABLE_SUMMER_MOMENTUM && !isBannerDismissed && !isCorporatePage;
 
   return (
     <div className="min-h-screen flex flex-col bg-cream text-forest transition-colors duration-300 overflow-x-clip selection:bg-forest selection:text-cream">
       
-      {/* WRK30 Announcement Bar */}
+      {/* Sitewide WRK30 Top Bar */}
       {showPreviewBanner && (
         <div
           role="region"
-          aria-label="WRK30 free 30-day foundation announcement"
-          className="bg-[#0F172A] text-[#F8FAFC] py-2 px-3 md:px-8 text-[11px] sm:text-xs font-medium tracking-wider uppercase z-[60] relative border-b border-[#F8FAFC]/15"
+          aria-label="WRK30 free 30-day programme announcement"
+          className="bg-[#18181B] text-[#FAF8F5] text-xs py-2.5 px-4 text-center relative z-[60] border-b border-[#FAF8F5]/10"
         >
-          <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
-            <p className="flex-1 text-left sm:text-center leading-snug">
-              <Link
-                to="/wrk30"
-                className="hover:text-[#34D399] transition-colors"
-              >
-                <span className="sm:hidden">
-                  WRK30 • FREE 30-DAY FOUNDATION • HOME OR GYM{' '}
-                  <span className="font-semibold text-[#34D399] underline underline-offset-4 whitespace-nowrap ml-1">
-                    Start Free →
-                  </span>
-                </span>
-                <span className="hidden sm:inline">
-                  WRK30 • FREE 30-DAY FOUNDATION • HOME OR GYM OPTIONS INSIDE THE WRK TRAINING APP{' '}
-                  <span className="font-semibold text-[#34D399] underline underline-offset-4 whitespace-nowrap ml-1.5">
-                    Start Free →
-                  </span>
-                </span>
-              </Link>
-            </p>
-            <button
-              type="button"
-              onClick={handleDismissBanner}
-              aria-label="Dismiss WRK30 announcement"
-              className="shrink-0 p-1 -mr-1 text-[#F8FAFC]/80 hover:text-[#F8FAFC] transition-colors rounded-md"
-            >
-              <X size={15} />
-            </button>
-          </div>
+          <Link
+            to="/wrk30"
+            className="inline-block font-medium hover:text-[#C6E24A] transition-colors whitespace-nowrap"
+          >
+            Free 30-day programme:{' '}
+            <span className="font-semibold text-[#C6E24A] underline underline-offset-4">
+              Start WRK30 →
+            </span>
+          </Link>
         </div>
       )}
 

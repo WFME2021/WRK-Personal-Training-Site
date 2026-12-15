@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronDown, ArrowRight } from 'lucide-react';
+import { ChevronDown, ArrowRight, Check } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
 import { Testimonials } from '../components/Testimonials';
 import { ENABLE_SUMMER_MOMENTUM, IS_WRK30_PREVIEW_ACTIVE } from '../constants';
@@ -135,36 +135,72 @@ export const Home: React.FC = () => {
 
       {/* Seasonal Offer Callout Card (Swaps to WRK30 in private preview; Summer Momentum when live) */}
       {IS_WRK30_PREVIEW_ACTIVE ? (
-        <section aria-label="WRK30 free 30-day foundation" className="bg-cream py-10 md:py-12 px-4 md:px-8">
+        <section aria-label="WRK30 free 30-day programme" className="bg-cream py-8 sm:py-10 md:py-12 px-4 md:px-8">
           <div className="max-w-6xl mx-auto">
-            <div className="bg-quiet border border-forest/15 rounded-2xl p-6 sm:p-9 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-              <div className="max-w-2xl space-y-2.5">
-                <span className="text-xs uppercase tracking-[0.2em] font-semibold text-forest block">
-                  WRK30 · FREE 30-DAY FOUNDATION
-                </span>
-                <h2 className="font-serif text-2xl sm:text-3xl text-forest tracking-tight">
-                  A 30-day routine built for busy weeks, not perfect ones.
-                </h2>
-                <p className="text-sm sm:text-base text-forest/85 leading-relaxed">
-                  30-minute home or gym workouts, one positive nutrition choice, daily hydration, a 30-minute wind-down, and a 2-minute coaching note inside the WRK training app. If life gets in the way and you miss a day, carry straight on with zero resets.
+            <div className="bg-[#1E3B2F] text-[#FAF8F5] rounded-2xl p-6 sm:p-10 lg:p-12 border border-[#FAF8F5]/10 shadow-md grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+              <div className="lg:col-span-7">
+                <p className="text-[11px] tracking-[0.14em] uppercase text-[#C6E24A] font-semibold">
+                  WRK30 • FREE 30-DAY PROGRAMME
                 </p>
-              </div>
+                <h2 className="text-[26px] leading-[1.18] sm:text-4xl font-serif text-[#FAF8F5] tracking-tight text-balance mt-2">
+                  Stop starting over every Monday. Give yourself 30 days you can actually finish.
+                </h2>
+                <p className="text-[15px] leading-[1.6] text-[#FAF8F5]/85 mt-3 max-w-[58ch]">
+                  Starting again is harder than the workout itself. WRK30 gives you a realistic 30-day plan inside the WRK training app—30-minute sessions with built-in home workout alternatives, simple daily habits, zero weigh-ins, and no resets if life gets in the way.
+                </p>
 
-              <div className="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end justify-between gap-4 shrink-0 pt-4 lg:pt-0 border-t lg:border-t-0 border-forest/10">
-                <div className="lg:text-right">
-                  <span className="text-xs uppercase tracking-widest font-semibold text-forest/70 block">
-                    WRK TRAINING APP
+                <div className="border-t border-[#FAF8F5]/15 pt-3 mt-4 sm:pt-4 sm:mt-5">
+                  <span className="block text-[11px] tracking-wider uppercase font-semibold text-[#FAF8F5]/65">
+                    THE WRK TRAINING APP
                   </span>
-                  <span className="font-serif text-xl sm:text-2xl font-bold text-forest">
-                    Flexible Pace • No Resets
+                  <span className="block text-base font-semibold text-[#FAF8F5] mt-0.5">
+                    At Your Own Pace • No Resets
                   </span>
                 </div>
+
                 <Link
                   to="/wrk30"
-                  className="inline-flex items-center justify-center bg-citron text-forest hover:brightness-95 border border-forest/20 px-6 py-3.5 text-xs font-semibold uppercase tracking-widest rounded-md transition-all shadow-sm whitespace-nowrap"
+                  className="w-full sm:w-auto min-h-[52px] mt-4 sm:mt-5 bg-[#C6E24A] hover:brightness-95 text-[#18181B] font-bold text-sm tracking-wide uppercase rounded-xl px-7 inline-flex items-center justify-center transition-all shadow-sm whitespace-nowrap"
                 >
                   Start WRK30 Free →
                 </Link>
+              </div>
+
+              <div className="hidden lg:block lg:col-span-5">
+                <div className="rounded-2xl bg-[#162B22] border border-[#FAF8F5]/15 p-5 shadow-lg">
+                  <div className="flex items-center justify-between gap-3 pb-3 border-b border-[#FAF8F5]/15">
+                    <div>
+                      <p className="text-[11px] uppercase tracking-[0.14em] font-semibold text-[#C6E24A]">
+                        The WRK training app
+                      </p>
+                      <p className="font-serif text-lg font-semibold text-[#FAF8F5] mt-0.5">
+                        Day 1 • Today&apos;s Five Promises
+                      </p>
+                    </div>
+                  </div>
+                  <ul className="mt-3.5 space-y-2 text-xs text-[#FAF8F5]" aria-label="WRK30 daily promises preview">
+                    {[
+                      '30 minutes of movement (Gym or Home)',
+                      'One positive nutrition choice',
+                      'Your daily water target',
+                      '30-minute screen-free wind-down',
+                      'A two-minute daily note',
+                    ].map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-center gap-2.5 rounded-xl bg-[#1E3B2F]/90 border border-[#FAF8F5]/10 px-3 py-2"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="w-4 h-4 rounded bg-[#C6E24A] text-[#18181B] flex items-center justify-center shrink-0"
+                        >
+                          <Check className="w-3 h-3 stroke-[2.5]" />
+                        </span>
+                        <span className="font-medium leading-snug">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </div>
           </div>

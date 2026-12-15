@@ -25,7 +25,7 @@ declare global {
 export const WRK30_ONBOARDING_URL =
   (typeof import.meta !== 'undefined' && import.meta.env?.VITE_WRK30_ONBOARDING_URL) ||
   (typeof process !== 'undefined' && process.env?.WRK30_ONBOARDING_URL) ||
-  '#wrk30-onboarding-placeholder';
+  'https://wrkpersonaltraining.mypthub.net/p/243877';
 
 export const WRK30_WALKTHROUGH_VIDEO_URL =
   (typeof import.meta !== 'undefined' && import.meta.env?.VITE_WRK30_WALKTHROUGH_VIDEO_URL) ||
