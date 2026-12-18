@@ -22,6 +22,10 @@ export interface SelfGuidedPlan {
   group: PlanGroup;
   price: string;
   shortText: string;
+  seoDescription?: string;
+  heroCopy?: string;
+  weeklyBadge?: string;
+  weeklyHeading?: string;
   imageUrl: string;
   checkoutUrl: string;
   durationWeeks: number;
@@ -51,6 +55,12 @@ export const SELF_GUIDED_PLANS: SelfGuidedPlan[] = [
     price: 'NZ$56 once',
     shortText:
       'An eight-week plan that builds from walking to running, in the WRK training app. NZ$56 once, the equivalent of NZ$1 a day.',
+    seoDescription:
+      'Start with walk-run intervals and build toward 5K over eight weeks. Three sessions a week in the WRK training app, outdoors or on a treadmill. NZ$56 once.',
+    heroCopy:
+      'Start from walking or get back into running with a self-guided eight-week plan. Begin with short runs and walking breaks. Follow three sessions a week, outdoors or on a treadmill, in the WRK training app. NZ$56 once.',
+    weeklyBadge: 'TYPICAL WEEK · 3 RUN SESSIONS',
+    weeklyHeading: 'What a training week looks like.',
     imageUrl:
       'https://d3qcjjq30235ix.cloudfront.net/image-assets/16/e75715a4-66cf-4206-9665-e6755fc8f9d6.png',
     checkoutUrl: 'https://wrkpersonaltraining.mypthub.net/p/242713',

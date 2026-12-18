@@ -1741,7 +1741,7 @@ Resource: 14-Day Fat Loss Foundations Guide (PDF Lead Magnet)`,
         matchedPlan = planMatch;
         if (planMatch) {
           title = `${planMatch.title} Training Plan | WRK Training App NZ`;
-          desc = planMatch.shortText;
+          desc = planMatch.seoDescription || planMatch.shortText;
         }
       } else if (pathOnly === '/corporate-wellness') {
         title = "Corporate Wellness Christchurch & NZ | 12-Week Team Pilot | WRK";

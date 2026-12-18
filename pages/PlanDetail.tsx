@@ -67,7 +67,7 @@ export const PlanDetail: React.FC = () => {
     <div className="bg-cream text-forest min-h-screen font-sans selection:bg-forest selection:text-cream overflow-x-clip">
       <SeoHead
         title={`${plan.title} Training Plan | WRK Training App NZ`}
-        description={plan.shortText}
+        description={plan.seoDescription || plan.shortText}
         schema={plan.faqs?.length ? buildFaqSchema(plan.faqs) : undefined}
       />
 
@@ -78,7 +78,7 @@ export const PlanDetail: React.FC = () => {
         imageAlt={`${plan.title} self-guided training programme`}
         eyebrow={`SELF-GUIDED PLAN · ${plan.group.toUpperCase()}`}
         title={`${plan.title} Training Plan`}
-        subtitle={plan.shortText}
+        subtitle={plan.heroCopy || plan.shortText}
         ctaLabel="View Plan Details"
         ctaHref="#plan-overview"
         microTrust={`${plan.price} · ${plan.durationBadge} · In The WRK Training App`}
@@ -271,10 +271,10 @@ export const PlanDetail: React.FC = () => {
       <section className="py-12 md:py-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
         <div className="mb-6 md:mb-8 max-w-2xl">
           <span className="text-xs uppercase tracking-widest font-semibold text-forest block mb-2">
-            TYPICAL WEEK · 3 TO 4 SESSIONS MAX
+            {plan.weeklyBadge || 'TYPICAL WEEK · 3 TO 4 SESSIONS MAX'}
           </span>
           <h2 className="font-serif text-3xl text-forest tracking-tight">
-            Visual 7-Day Weekly Rhythm
+            {plan.weeklyHeading || 'Visual 7-Day Weekly Rhythm'}
           </h2>
           <p className="text-sm sm:text-base text-forest/80 mt-2 leading-relaxed">
             {plan.rhythmNote}

@@ -184,7 +184,7 @@ const run = async () => {
       matchedPlan = planMatch;
       if (planMatch) {
         title = `${planMatch.title} Training Plan | WRK Training App NZ`;
-        desc = planMatch.shortText;
+        desc = planMatch.seoDescription || planMatch.shortText;
       }
     } else if (url === '/corporate-wellness') {
       title = "Corporate Wellness Christchurch & NZ | 12-Week Team Pilot | WRK";
