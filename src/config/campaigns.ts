@@ -1,7 +1,7 @@
 // Centralised campaign & product hub feature flags and checkout links.
 // Flip booleans to false to cleanly hide seasonal intakes or the self-guided catalog.
 
-export const ENABLE_SUMMER_MOMENTUM = true;
+export const ENABLE_SUMMER_MOMENTUM = false;
 export const STRIPE_SUMMER_MOMENTUM_URL = 'https://wrkpersonaltraining.mypthub.net/p/242126';
 
 export const ENABLE_SELF_GUIDED_PLANS = true;
