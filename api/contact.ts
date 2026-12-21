@@ -67,7 +67,7 @@ ${message}
     const rawGroupId = process.env.MAILERLITE_GROUP_ID || "";
     const MAILERLITE_GROUP_ID = rawGroupId.replace(/^"|"$/g, '').trim();
 
-    if (MAILERLITE_API_KEY) {
+    if (MAILERLITE_API_KEY && referralSource !== "/wrk30") {
       try {
         const fields: any = {
           name: name,
